@@ -6,6 +6,11 @@
 #include "target/core/src/graphics/gfdCmdBuffer.h"
 #include "target/core/src/graphics/gfdRenderOt.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
+#include "target/ps3/src/device/gfdDev_6.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "target/ps3/src/kernel/gfdSystem.h"
+#include "target/ps3/src/kernel/gfdThread.h"
+#include "target/core/src/graphics/gfdShaderCache.h"
 
 INCLUDE_ASM(gfdShaderInitialize);
 INCLUDE_ASM(gfdShaderVertexCreateFromID);
@@ -22,12 +27,11 @@ INCLUDE_ASM(gfdShaderInstanceRelease);
 // 2/8 words differ
 void gfdShaderClear(void)
 {
-    gfdGlobal *pGlobal = &gfdGlb;
-    pGlobal->gfdShaderCurVertex = NULL;
+    gfdGlobal *pGlobal = appResrcSysBase;
     pGlobal->gfdShaderCurFragment = NULL;
+    pGlobal->gfdShaderCurVertex = NULL;
     gfdDeviceShaderClear();
 }
-
 #else
 INCLUDE_ASM(gfdShaderClear);
 #endif

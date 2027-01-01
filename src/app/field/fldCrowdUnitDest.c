@@ -2,6 +2,10 @@
 #include "app/field/fldCrowdUnitDest.h"
 #include "app/field/fldCrowdCtrl.h"
 #include "app/field/fldCrowdUnit.h"
+#include "app/field/fldLocalCrowd.h"
+#include "app/field/fldProperty.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/utility/gfdItemArray.h"
 
 INCLUDE_ASM(fldCrowdUnitEffectUpdate);
 INCLUDE_ASM(fldCrowdCtrlTaskFree);
@@ -157,31 +161,55 @@ void fldCrowdUnitSetPathWait(fldResrcRecord_t *pRecord, s32 itemId, bool bWait)
 #else
 INCLUDE_ASM(fldCrowdUnitSetPathWait);
 #endif
-INCLUDE_ASM(fldCrowdUnitHasPending);
+
+bool fldCrowdUnitHasPending(fldResrcRecord_t *pRecord, s32 itemId)
+{
+    if (pRecord != NULL)
+    {
+        fldCrowdCtrlState *pState = pRecord->pEntry;
+        s32 i;
+        for (i = 0; i < pState->entryNum; i++)
+        {
+            if (pState->pEntries[i].itemId == itemId)
+            {
+                fldCrowdUnitPathNode *pNode = pState->pNodes[i];
+                s32 pending = 0;
+                if (pNode == NULL)
+                {
+                    return false;
+                }
+                while (pNode != NULL)
+                {
+                    pending += (pNode->flags & 0x200) == 0;
+                    pNode = pNode->pNext;
+                }
+                return pending != 0;
+            }
+        }
+        return false;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldLocalCheckCrowdPath);
 #ifdef NON_MATCHING
-// 14/60 words differ
+// 1/60 words differ
 void fldCrowdUnitRepop(fldResrcRecord_t *pRecord, s32 itemId)
 {
     if (pRecord != NULL)
     {
-        fldCrowdCtrlState *pEntry = pRecord->pEntry;
-        s64 num = pEntry->entryNum;
-        if ((s32)num >= 1)
+        fldCrowdCtrlState *pState = pRecord->pEntry;
+        s32 i;
+        for (i = 0; i < pState->entryNum; i++)
         {
-            fldCrowdUnitPathEntry_t *pPath = pEntry->pEntries;
-            for (s64 i = 0; i < num; i++)
+            if (pState->pEntries[i].itemId == itemId)
             {
-                if (pPath[i].itemId == itemId)
-                {
-                    pPath[i].state &= ~0x1000;
-                    break;
-                }
+                pState->pEntries[i].state &= ~0x1000;
+                return;
             }
         }
     }
 }
-
 #else
 INCLUDE_ASM(fldCrowdUnitRepop);
 #endif

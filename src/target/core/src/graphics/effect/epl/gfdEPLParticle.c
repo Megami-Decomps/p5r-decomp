@@ -10,6 +10,18 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/utility/gfdStream.h"
 #include "target/core/src/kernel/gfdAsset.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLTexture.h"
+#include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/core/src/graphics/gfdRender.h"
+#include "target/core/src/graphics/gfdRenderOt.h"
+#include "target/core/src/graphics/gfdRender_2.h"
+#include "target/core/src/graphics/gfdShader.h"
+#include "target/core/src/graphics/gfdShaderBind.h"
+#include "target/core/src/graphics/gfdTexture.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
+#include "target/core/src/utility/gfdMisc.h"
+#include "target/ps3/src/device/gfdDeviceJob.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
 
 void gfdEPLParticleRelease(gfdEPLParticle *pParticle)
 {

@@ -873,42 +873,55 @@ INCLUDE_ASM(datStore_shop);
 // 39/52 words differ
 u8 *datLoad_shop(u32 version, u32 flags, void *pStream)
 {
-    u8 *pCur = (u8 *)pStream;
-    fclPublicShopStock *pStock;
-    u64 advance;
-    u64 count;
-    fclPublicShopStock *pRecord;
+    u8 *pCursor = (u8 *)pStream;
 
     if (version >= 3)
     {
+        fclPublicShopStock *pStock;
+        u32 size;
+
         if (version <= 14)
         {
-            pStock = (flags & 0x8000) ? datGlobalTemporary.fclPublicShopStock_ : datGlb.fclPublicShopStock_;
+            if (flags & 0x8000)
+            {
+                pStock = datGlobalTemporary.fclPublicShopStock_;
+            }
+            else
+            {
+                pStock = datGlb.fclPublicShopStock_;
+            }
             datGlobalConvertLegacyShopStock(pStream, pStock);
-            advance = 6200;
+            size = 6200;
         }
         else
         {
-            pStock = (flags & 0x8000) ? datGlobalTemporary.fclPublicShopStock_ : datGlb.fclPublicShopStock_;
-            advance = 12200;
-            gfdDevMemCopy(pStock, pStream, advance);
+            if (flags & 0x8000)
+            {
+                pStock = datGlobalTemporary.fclPublicShopStock_;
+            }
+            else
+            {
+                pStock = datGlb.fclPublicShopStock_;
+            }
+            size = 12200;
+            gfdDevMemCopy(pStock, pStream, size);
             if (version <= 45)
             {
-                count = 100;
-                advance = 12200;
-                pRecord = pStock;
+                fclPublicShopStock *pRecord = pStock;
+                s32 i = 100;
+
                 do
                 {
                     datGlobalByteSwapRecord(&pRecord->head);
-                    count--;
+                    i--;
                     pRecord++;
-                } while (count != 0);
+                } while (i != 0);
             }
         }
         datGlobalBuildShopStock(pStock);
-        pCur += advance;
+        pCursor += size;
     }
-    return pCur;
+    return pCursor;
 }
 #else
 INCLUDE_ASM(datLoad_shop);
