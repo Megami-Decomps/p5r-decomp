@@ -205,7 +205,7 @@ void hh::needle::ContextSetVertexTextures(needleContextVertexTextures *ctx, u32 
         do
         {
             s64 texture = *textures;
-            s64 *pSlot = (s64 *)&ctx->stageState[412 + (u64)startSlot * 16];
+            s64 *pSlot = &ctx->slots[startSlot].texture;
             if (startSlot >= 16)
             {
                 AssertRaise(
@@ -236,7 +236,7 @@ void hh::needle::ContextSetVertexSamplers(needleContextVertexTextures *ctx, u32 
         do
         {
             s64 sampler = *samplers;
-            s64 *pSlot = (s64 *)&ctx->stageState[420 + (u64)startSlot * 16];
+            s64 *pSlot = &ctx->slots[startSlot].sampler;
             if (startSlot >= 16)
             {
                 AssertRaise(
@@ -271,7 +271,7 @@ void hh::needle::ContextSetPixelTextures(needleContextPixelTextures *ctx, u32 st
         do
         {
             s64 texture = *textures;
-            s64 *pSlot = (s64 *)&ctx->stageState[1436 + (u64)startSlot * 16];
+            s64 *pSlot = &ctx->slots[startSlot].texture;
             if (startSlot >= 16)
             {
                 AssertRaise(
@@ -302,7 +302,7 @@ void hh::needle::ContextSetPixelSamplers(needleContextPixelTextures *ctx, u32 st
         do
         {
             s64 sampler = *samplers;
-            s64 *pSlot = (s64 *)&ctx->stageState[1444 + (u64)startSlot * 16];
+            s64 *pSlot = &ctx->slots[startSlot].sampler;
             if (startSlot >= 16)
             {
                 AssertRaise(
@@ -337,7 +337,7 @@ void hh::needle::ContextSetComputeTextures(needleContextComputeTextures *ctx, u3
         do
         {
             s64 texture = *textures;
-            s64 *pSlot = (s64 *)&ctx->stageState[1692 + (u64)startSlot * 16];
+            s64 *pSlot = &ctx->slots[startSlot].texture;
             if (startSlot >= 16)
             {
                 AssertRaise(

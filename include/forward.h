@@ -14365,6 +14365,7 @@ typedef struct needleContextPixelTextures_tag needleContextPixelTextures;
 typedef struct needleContextPixelUnbind_tag needleContextPixelUnbind;
 typedef struct needleContextState_tag needleContextState;
 typedef struct needleContextTable_tag needleContextTable;
+typedef struct needleContextTextureSlot_tag needleContextTextureSlot;
 typedef struct needleContextUniformBlocks_tag needleContextUniformBlocks;
 typedef struct needleContextVertexBuffer_tag needleContextVertexBuffer;
 typedef struct needleContextVertexSampler_tag needleContextVertexSampler;

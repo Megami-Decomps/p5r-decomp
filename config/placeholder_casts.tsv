@@ -11,12 +11,7 @@ _ZN2hh6needle18SyncMemorySlotInitEP24needleTextureGfxDesc_tag	needleTextureGfxDe
 _ZN2hh6needle19HeapInitNoIntrusiveEP23needleHeapAllocator_tagli	needleHeapAllocator::bInverseFlag[8]	needleHeapNoIntrusiveState *
 _ZN2hh6needle19JobDispatchCallbackEP14needleJobt_tag	needleJobt::resultSlot[4]	u64 *
 _ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag	needleSceneState::unk24[4]	needleDevice11StateBlock *
-_ZN2hh6needle23ContextSetPixelSamplersEP30needleContextPixelTextures_tagjjPl	needleContextPixelTextures::stageState[i]	s64 *
-_ZN2hh6needle23ContextSetPixelTexturesEP30needleContextPixelTextures_tagjjPl	needleContextPixelTextures::stageState[i]	s64 *
 _ZN2hh6needle23RsdxResourceGarbageListD1Ev	hh::needle::RsdxResourceGarbageList::unk58[8]	nn::os::MutexType *
-_ZN2hh6needle24ContextSetVertexSamplersEP31needleContextVertexTextures_tagjjPl	needleContextVertexTextures::stageState[i]	s64 *
-_ZN2hh6needle24ContextSetVertexTexturesEP31needleContextVertexTextures_tagjjPl	needleContextVertexTextures::stageState[i]	s64 *
-_ZN2hh6needle25ContextSetComputeTexturesEP32needleContextComputeTextures_tagjjPl	needleContextComputeTextures::stageState[i]	s64 *
 _ZN2hh6needle28ContextBeginCommandRecordingEPNS0_19RsdxDevice11ContextE	hh::needle::RsdxDevice11Context::unk24[4]	needleDevice11StateBlock *
 _ZN2hh6needle4Text4ScanEPc	needleScanner::unk60[0]	s32 *
 _ZN2hh6needle8ImplDX1116TextureStreaming11SetCallbackElll	hh::needle::ImplDX11::TextureStreaming::m_unk38	nn::os::MutexType *

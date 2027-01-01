@@ -589,19 +589,33 @@ OFFSET_ASSERT(needleContextComputeShader, pDevice, 528);
 OFFSET_ASSERT(needleContextComputeShader, stateBytes, 536);
 OFFSET_ASSERT(needleContextComputeShader, pShader, 2528);
 
+/// Size 0x10.
+typedef struct needleContextTextureSlot_tag
+{
+    s64 texture; ///< 0x0
+    s64 sampler; ///< 0x8
+} needleContextTextureSlot;
+SIZE_ASSERT(needleContextTextureSlot, 16);
+OFFSET_ASSERT(needleContextTextureSlot, texture, 0);
+OFFSET_ASSERT(needleContextTextureSlot, sampler, 8);
+
 /// Size 0x830.
 typedef struct needleContextComputeTextures_tag
 {
     u8 pVtbl[128]; ///< 0x0
     s32 dirtyFlags; ///< 0x80
-    u8 stageState[1958]; ///< 0x84
+    u8 unk84[1692]; ///< 0x84
+    needleContextTextureSlot slots[16]; ///< 0x720
+    u8 unk820[10]; ///< 0x820
     s16 slotMask; ///< 0x82A
     u8 samplerSlotMask[4]; ///< 0x82C
 } needleContextComputeTextures;
 SIZE_ASSERT(needleContextComputeTextures, 2096);
 OFFSET_ASSERT(needleContextComputeTextures, pVtbl, 0);
 OFFSET_ASSERT(needleContextComputeTextures, dirtyFlags, 128);
-OFFSET_ASSERT(needleContextComputeTextures, stageState, 132);
+OFFSET_ASSERT(needleContextComputeTextures, unk84, 132);
+OFFSET_ASSERT(needleContextComputeTextures, slots, 1824);
+OFFSET_ASSERT(needleContextComputeTextures, unk820, 2080);
 OFFSET_ASSERT(needleContextComputeTextures, slotMask, 2090);
 OFFSET_ASSERT(needleContextComputeTextures, samplerSlotMask, 2092);
 
@@ -678,14 +692,18 @@ typedef struct needleContextPixelTextures_tag
 {
     u8 pVtbl[128]; ///< 0x0
     s32 dirtyFlags; ///< 0x80
-    u8 stageState[1956]; ///< 0x84
+    u8 unk84[1436]; ///< 0x84
+    needleContextTextureSlot slots[16]; ///< 0x620
+    u8 unk720[264]; ///< 0x720
     s16 slotMask; ///< 0x828
     u8 samplerSlotMask[6]; ///< 0x82A
 } needleContextPixelTextures;
 SIZE_ASSERT(needleContextPixelTextures, 2096);
 OFFSET_ASSERT(needleContextPixelTextures, pVtbl, 0);
 OFFSET_ASSERT(needleContextPixelTextures, dirtyFlags, 128);
-OFFSET_ASSERT(needleContextPixelTextures, stageState, 132);
+OFFSET_ASSERT(needleContextPixelTextures, unk84, 132);
+OFFSET_ASSERT(needleContextPixelTextures, slots, 1568);
+OFFSET_ASSERT(needleContextPixelTextures, unk720, 1824);
 OFFSET_ASSERT(needleContextPixelTextures, slotMask, 2088);
 OFFSET_ASSERT(needleContextPixelTextures, samplerSlotMask, 2090);
 
@@ -822,14 +840,18 @@ typedef struct needleContextVertexTextures_tag
 {
     u8 pVtbl[128]; ///< 0x0
     s32 dirtyFlags; ///< 0x80
-    u8 stageState[1948]; ///< 0x84
+    u8 unk84[412]; ///< 0x84
+    needleContextTextureSlot slots[16]; ///< 0x220
+    u8 unk320[1280]; ///< 0x320
     s16 slotMask; ///< 0x820
     u8 samplerSlotMask[6]; ///< 0x822
 } needleContextVertexTextures;
 SIZE_ASSERT(needleContextVertexTextures, 2088);
 OFFSET_ASSERT(needleContextVertexTextures, pVtbl, 0);
 OFFSET_ASSERT(needleContextVertexTextures, dirtyFlags, 128);
-OFFSET_ASSERT(needleContextVertexTextures, stageState, 132);
+OFFSET_ASSERT(needleContextVertexTextures, unk84, 132);
+OFFSET_ASSERT(needleContextVertexTextures, slots, 544);
+OFFSET_ASSERT(needleContextVertexTextures, unk320, 800);
 OFFSET_ASSERT(needleContextVertexTextures, slotMask, 2080);
 OFFSET_ASSERT(needleContextVertexTextures, samplerSlotMask, 2082);
 
