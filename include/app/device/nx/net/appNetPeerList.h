@@ -9,7 +9,7 @@ class appNetPeerList
 public:
     s32 m_bOpened; ///< 0x8
     u8 unk4[4]; ///< 0xC
-    s64 m_pBuffer; ///< 0x10
+    void *m_pBuffer; ///< 0x10
     u8 m_PiaState[40]; ///< 0x18
     u8 m_bPiaReady; ///< 0x40
     u8 m_unk41[255]; ///< 0x41

@@ -24,7 +24,34 @@ INCLUDE_ASM(_ZN3btl12TargetCursor10InitializeEv_0);
 INCLUDE_ASM(_ZN3btl12TargetCursorD2Ev);
 INCLUDE_ASM(_ZN3btl12TargetCursorD0Ev);
 INCLUDE_ASM(_ZN3btl12TargetCursor8SetParamEv_0);
-INCLUDE_ASM(_ZN3btl12TargetCursor13SetNeedleRandEv);
+void btl::TargetCursor::SetNeedleRand()
+{
+    m_Count = gfdRand() % 10 + 1;
+    for (s32 k = 0; k < 16; k++)
+    {
+        m_NeedleAngle[0][k] = gfdRand() % 360;
+        m_NeedleAngle[1][k] = gfdRand() % 360;
+        m_NeedleAngle[2][k] = gfdRand() % 360;
+        m_NeedleAngle[3][k] = gfdRand() % 360;
+        m_NeedleFlip[k] = gfdRand() & 1;
+    }
+    for (u64 i = 0; i < 128; i++)
+    {
+        u32 value = gfdRand() % 5;
+        m_CellTable[0][i] = value;
+        if (i >= 2 && value == 0 && m_CellTable[0][(u32)(i - 2)] == 0)
+        {
+            m_CellTable[0][i] = 1;
+        }
+        value = gfdRand() % 5;
+        m_CellTable[1][i] = value;
+        if (i >= 2 && value == 0 && m_CellTable[1][(u32)(i - 2)] == 0)
+        {
+            m_CellTable[1][i] = 1;
+        }
+    }
+    m_IsMoving = 0;
+}
 void btl::TargetCursor::SetType(u32 type)
 {
     m_Type = type;

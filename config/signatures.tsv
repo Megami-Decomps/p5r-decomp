@@ -5779,7 +5779,7 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 65FE4C	_ZN3btl12TargetCursor6RenderEPNS_7PackageEPN3gfw11PointerListEllc	__int64 btl::TargetCursor::Render(btl::TargetCursor *, btl::Package *, gfw::PointerList *, _QWORD, _QWORD, _QWORD)
 660C3C	btlGuiTargetSelectStart	void btlGuiTargetSelectStart(btlGuiTargetSelectWork_tag *, btl::Package *, gfw::SmartPointer *)
 660E10	_ZN3btl12TargetSelect5ResetEv	__int64 btl::TargetSelect::Reset(btl::TargetSelect *result)
-660E18	_ZN3btl12TargetCursorC1Ec	float btl::TargetCursor::TargetCursor(btl::TargetCursor *, long double, __int64, char)
+660E18	_ZN3btl12TargetCursorC1Ec	float btl::TargetCursor::TargetCursor(btl::TargetCursor *this, long double, __int64, char bEnable)
 660EAC	_ZN3btl12TargetCursor10InitializeEv_0	float _ZN3btl12TargetCursor10InitializeEv_0(btlTargetCursorState_tag *, long double)
 660F20	_ZN3btl12TargetCursorD2Ev	void btl::TargetCursor::~TargetCursor(__int64)
 660F24	_ZN3btl12TargetCursorD0Ev	__int64 btl::TargetCursor::~TargetCursor(__int64 a1)

@@ -29,8 +29,12 @@ public:
     s32 m_Radius; ///< 0x44
     u32 m_Count; ///< 0x48
     u32 m_Total; ///< 0x4C
-    u8 m_unk50[480]; ///< 0x50
-    s32 m_CellTable[273]; ///< 0x230
+    u8 m_unk50[32]; ///< 0x50
+    s32 m_NeedleAngle[4][16]; ///< 0x70
+    s32 m_unk170[32]; ///< 0x170
+    s32 m_NeedleFlip[16]; ///< 0x1F0
+    s32 m_CellTable[2][128]; ///< 0x230
+    s32 m_unk630[17]; ///< 0x630
     f32 m_Scale; ///< 0x674
     f32 m_Frame; ///< 0x678
     f32 m_Zoom; ///< 0x67C
@@ -100,7 +104,11 @@ OFFSET_ASSERT(btl::TargetCursor, m_Radius, 68);
 OFFSET_ASSERT(btl::TargetCursor, m_Count, 72);
 OFFSET_ASSERT(btl::TargetCursor, m_Total, 76);
 OFFSET_ASSERT(btl::TargetCursor, m_unk50, 80);
+OFFSET_ASSERT(btl::TargetCursor, m_NeedleAngle, 112);
+OFFSET_ASSERT(btl::TargetCursor, m_unk170, 368);
+OFFSET_ASSERT(btl::TargetCursor, m_NeedleFlip, 496);
 OFFSET_ASSERT(btl::TargetCursor, m_CellTable, 560);
+OFFSET_ASSERT(btl::TargetCursor, m_unk630, 1584);
 OFFSET_ASSERT(btl::TargetCursor, m_Scale, 1652);
 OFFSET_ASSERT(btl::TargetCursor, m_Frame, 1656);
 OFFSET_ASSERT(btl::TargetCursor, m_Zoom, 1660);
