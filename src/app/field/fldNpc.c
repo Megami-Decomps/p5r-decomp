@@ -104,6 +104,7 @@ void fldNpcCtrlPause(gfdTask *pNpc, bool bPause)
         pWork->state = pWork->prevState;
     }
 }
+
 INCLUDE_ASM(fldNpcCheckDataDivIndex);
 INCLUDE_ASM(fldNpcReload);
 INCLUDE_ASM(fldNpcSetSuspend);
@@ -181,6 +182,7 @@ bool fldNpcIsDone(gfdTask *pNpc)
     }
     return true;
 }
+
 INCLUDE_ASM(fldNpcTakeFirstUpdate);
 INCLUDE_ASM(fldNpcCheckAllReady);
 s64 fldNpcStateResume(gfdTask *pNpc)
@@ -196,6 +198,7 @@ s64 fldNpcStateResume(gfdTask *pNpc)
     }
     return fldNpcCheckAllReady(pNpc);
 }
+
 INCLUDE_ASM(fldNpcStateSearchId);
 INCLUDE_ASM(fldNpcSyncFade);
 INCLUDE_ASM(syncResrcBillBoardRead);

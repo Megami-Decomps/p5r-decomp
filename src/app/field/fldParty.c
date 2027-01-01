@@ -16,6 +16,7 @@
 #include "app/field/fldLocal_3.h"
 #include "app/field/fldMisc.h"
 #include "app/field/fldCamera.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldPartyInfoInit);
 void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
@@ -445,7 +446,34 @@ INCLUDE_ASM(searchCPos);
 INCLUDE_ASM(checkAvoid);
 INCLUDE_ASM(checkCPosAssign);
 INCLUDE_ASM(fldPartyCheckLockOnEnemyClear);
-INCLUDE_ASM(fldPartyCheckRayHit);
+bool fldPartyCheckRayHit(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathVector3 *pVec)
+{
+    fldHitGimmickRayResult result;
+    appResrcUnit *pUnits[4];
+    _VmathVector3 pos;
+    _VmathVector3 vec;
+    ResrcFieldMng_t *pMng;
+
+    if (pRes && (pRes->resId >> 58) == 11) {
+        pMng = (ResrcFieldMng_t *)pRes;
+    } else {
+        pMng = NULL;
+    }
+    pos.x = pPos->x;
+    pos.y = pPos->y;
+    pos.z = pPos->z;
+    vec.x = pVec->x;
+    vec.y = pVec->y;
+    vec.z = pVec->z;
+    if ((fldHitGimmickRayCheck_point(pMng, &pos, &vec, 100.0f, &result) & 1) && appResrcAnimationGetNumber((appResrcUnit *)result.pRes, 0) && result.id == 1) {
+        return true;
+    }
+    if (fldHitFindObjByPos((fldHitFieldResource *)pMng, &pos, &vec, 100.0f, &pUnits[0]) && appResrcAnimationGetNumber(pUnits[0], 0)) {
+        return true;
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldPartyCalcTurnVec);
 void fldPartySelectMoveSpd(fldPartyMoveWork *pWork)
 {

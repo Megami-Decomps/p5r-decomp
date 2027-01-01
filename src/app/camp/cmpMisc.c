@@ -26,6 +26,7 @@
 #include "app/camp/cmpSet.h"
 #include "app/event/evtTask.h"
 #include "app/shared/shdPersona.h"
+#include "app/camp/cmpDrawMoney.h"
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
@@ -392,7 +393,8 @@ void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *pEffect)
     cmpMiscQstScrWork *pWork = pEffect->pEffectWork;
     u32 flags = pWork->flags;
 
-    if ((flags & 5) == 1) {
+    if ((flags & 5) == 1)
+    {
         pWork->unk71c = 0;
         pWork->unk720 = 0;
         pWork->effectTime = 7.0f;
@@ -457,6 +459,7 @@ void cmpMiscSkillAddExEnd(gfdTask *pTask)
         }
     }
 }
+
 INCLUDE_ASM(cmpMiscGetSkillAddList);
 INCLUDE_ASM(scrCommand_FRIEND_SKILL_ADD);
 INCLUDE_ASM(scrCommand_CHK_FRIEND_SKILL_ADD);

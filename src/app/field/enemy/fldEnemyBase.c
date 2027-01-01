@@ -129,7 +129,33 @@ s32 fldEmyBaseWaitExit(fldEmyBaseUnit *pUnit)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 55/144 words differ
+s32 fldEmyBaseWaitTrans(fldEmyBaseInitUnit *pUnit)
+{
+    fldEmyBaseWaitTransWork *pWork = pUnit->pWork;
+    fldMainWork_t *pMainWork;
+    s32 state = 12;
+    if (!(pWork->flags & 0x10)) {
+        pMainWork = (fldMainWork_t *)pUnit->pMainWork;
+        state = fldEmyBaseCheckTrans(pMainWork, &pMainWork->emyInfo.pc.unit, (fldEmyBaseUnit *)pUnit);
+        if (state == -1) {
+            u16 unitState = fldUnitGetState((fldUnit_t *)pUnit);
+            if (pWork->curDist < pWork->maxDist || unitState == 10 || unitState == 13 || unitState == 52) {
+                return fldEnemyGetTransState((fldEnemyTransWork *)pMainWork, (fldEnemyUnit *)pUnit);
+            }
+            state = fldEmyMiscGetWalkState((fldEnemyNormalWork *)pUnit);
+            if (state == 0 && fldEnemyCheckEnable((fldEnemyEnableUnit *)pUnit) && !(pWork->flags & 0x80)) {
+                state = 12;
+            }
+        }
+    }
+    return state;
+}
+#else
 INCLUDE_ASM(fldEmyBaseWaitTrans);
+#endif
+
 INCLUDE_ASM(fldEmyBaseFindEntry);
 s64 fldEmyBaseSetValue(fldEmyBaseValue *pEmyBaseValue, f32 value)
 {
@@ -157,6 +183,7 @@ s32 fldEmyBaseFindTrans(fldEmyBaseInitUnit *pUnit)
     }
     return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pMainWork, (fldEnemyUnit *)pUnit);
 }
+
 INCLUDE_ASM(fldEmyBaseHearEntry);
 INCLUDE_ASM(fldEmyBaseHearRun);
 s32 fldEmyBaseHearExit(fldEmyBaseUnit *pUnit)
@@ -185,7 +212,36 @@ s32 fldEmyBaseGetTransState(fldEmyBaseInitUnit *pUnit)
     }
     return fldEnemyGetTransState((fldEnemyTransWork *)pUnit->pMainWork, (fldEnemyUnit *)pUnit);
 }
-INCLUDE_ASM(fldEmyBaseCheckApproachPos);
+
+bool fldEmyBaseCheckApproachPos(fldEmyBaseApproachUnit *pUnit)
+{
+    fldEmyBaseApproachPos *pLocal = pUnit->pLocal;
+    fldMainWork_t *pMainWork = pUnit->pMainWork;
+    _VmathVector3 pos;
+    _VmathVector3 tangent;
+    switch (pLocal->posKind) {
+    case 1: {
+        fldEnmyPath_t *pPath = fldLocalGetEnmyPath(pMainWork, pLocal->enmyIndex);
+        fldCurveFindPosition(pPath->pPath, &pos, &tangent, pLocal->pathPos);
+        break;
+    }
+    case 2: {
+        fldEnmySpawn_t *pSpawn = fldLocalGetEnmySpawn(pMainWork, pLocal->enmyIndex);
+        pos.x = pSpawn->center.x;
+        pos.y = pSpawn->center.y;
+        pos.z = pSpawn->center.z;
+        break;
+    }
+    default:
+        return true;
+    }
+    _VmathVector3 *pRot = (_VmathVector3 *)fldUnitGetRotation((fldUnit_t *)pUnit);
+    if (fldEmyMiscCheckLinePath_0(pMainWork, pRot, &pos) || fldEmyMiscCheckLinePath_0(pMainWork, &pos, pRot)) {
+        return false;
+    }
+    return !fldEmyMiscCheckCapsulePath(pMainWork, pRot, &pos, fldUnitClearCollisCtrl((fldUnit_t *)pUnit) * 0.9f);
+}
+
 INCLUDE_ASM(fldEmyBaseInStart);
 INCLUDE_ASM(fldEmyBaseNoopUpdate);
 INCLUDE_ASM(fldEmyBaseNoopDraw);
@@ -492,6 +548,7 @@ s32 fldEmyBaseNtcEntry(fldEmyBaseInitUnit *pUnit)
     pWork->entityUid = pWork->pEntity->uid;
     return 0;
 }
+
 INCLUDE_ASM(fldEmyBaseNtcRun);
 s32 fldEmyBaseNtcExit(fldEmyBaseUnit *pUnit)
 {

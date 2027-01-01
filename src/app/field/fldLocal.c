@@ -1573,6 +1573,7 @@ void fldLocalPopCmnScrStack(fldLocalCmnScrWork *pWork)
     pWork->count++;
     pWork->busy = 1;
 }
+
 s32 fldLocalIsScrSkip(fldLocalCmnScrWork *pWork)
 {
     return pWork->count && pWork->busy != 0;
@@ -1769,13 +1770,13 @@ void fldLocalSetBrightAdditionalAnim(appResrcUnit *pRes, f32 weight, u32 a3)
 {
     s32 number;
 
-    if ((pRes->stat & 1) != 0 && appResrcGetAdditionalAnimationCount(pRes) != 0) {
+    if ((pRes->stat & 1) != 0 && appResrcGetAdditionalAnimationCount(pRes) != 0)
+    {
         number = appResrcAnimationGetNumber(pRes, 7);
         appResrcAnimationSetWeight(pRes, 7, weight);
-        if (weight > 0.0f) {
-            if (number != 0) {
-                appResrcAdditionalAnimationSetTrack(pRes, 7, 0, 1, 0.0f, weight);
-            }
+        if (weight > 0.0f && number != 0)
+        {
+            appResrcAdditionalAnimationSetTrack(pRes, 7, 0, 1, 0.0f, weight);
         }
     }
 }

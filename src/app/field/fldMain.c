@@ -129,6 +129,7 @@ NOINLINE void fldMainSetMesMode(fldMainWork_t *pWork, bool bEnable)
         *pLockFlags &= ~1;
     }
 }
+
 INCLUDE_ASM(fldMainSetPause);
 NOINLINE void fldMenuSetLock(fldBacklogWork *pWork, bool bLock)
 {
@@ -179,32 +180,35 @@ NOINLINE void fldBacklogSetLock(fldBacklogWork *pWork, bool bLock)
 INCLUDE_ASM(fldEventSkipCheck);
 INCLUDE_ASM(fldMainReleaseResources);
 #ifdef NON_MATCHING
-// 7/36 words differ
+// 1/36 words differ
 s32 fldLocalGetEncountRate(void)
 {
     fldCmnParam *pParam = fldCmnGetParam();
-    u32 rate;
+    u32 percent;
 
-    if (!(fldLocalCheckLocalSaveFlag(2) & 1) && (u16)fldLocalGetSaveCount() >= pParam->saveNum)
+    if (!fldLocalCheckLocalSaveFlag(2) && (u16)fldLocalGetSaveCount() >= pParam->saveNum)
     {
         return 100;
     }
-    rate = (u8)fldLocalGetSavePercent();
-    if (fldLocalCheckSafeRoomFlag() & 1)
+    percent = (u8)fldLocalGetSavePercent();
+    if (fldLocalCheckSafeRoomFlag())
     {
-        rate = pParam->percentAdd + rate;
+        percent += pParam->percentAdd;
     }
-    if (fldLocalCheckEncountRateUpFlag() & 1)
+    if (fldLocalCheckEncountRateUpFlag())
     {
-        rate += pParam->saveMode;
+        percent = pParam->saveMode + percent;
     }
-    else if (fldLocalCheckEncountRateBaseFlag() & 1)
+    else if (fldLocalCheckEncountRateBaseFlag())
     {
-        rate += pParam->loadMode;
+        percent = pParam->loadMode + percent;
     }
-    return rate < 100 ? rate : 100;
+    if (percent >= 100)
+    {
+        return 100;
+    }
+    return percent;
 }
-
 #else
 INCLUDE_ASM(fldLocalGetEncountRate);
 #endif
@@ -213,6 +217,12 @@ INCLUDE_ASM(fldLocalGetEncountRate);
 // 52/64 words differ
 gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *pPanel)
 {
+    gfdTask *pTask;
+    gfdTask *pScript;
+    fldMainWork_t *pWork;
+    u16 roll;
+    fldRiskMeterCmnHeader *pCmn;
+
     if (!fldLocalGetScriptFlag())
     {
         return NULL;
@@ -225,21 +235,21 @@ gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *pPanel)
     {
         return NULL;
     }
-    u32 roll = fldMiscGetRandom(100);
-    if ((roll & 0xFFFF) > (u16)fldLocalGetEncountRate())
+    roll = fldMiscGetRandom(100);
+    if (roll > (u16)fldLocalGetEncountRate())
     {
         return NULL;
     }
     fclCombineSetSpecialMode(1);
     fldLocalSetFlag_0(2);
     fldLocalSetPercent(0);
-    fldMainWork_t *pBuffer = (fldMainWork_t *)gfdMemCalloc(1, sizeof(fldMainWork_t));
-    pBuffer->procUID = (s64)pPanel->pParentTask;
-    gfdTask *pTask = gfdTaskStartCore(pPanel->pParentTask, "fld_cmb_warning", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalPollEvent, NULL, (void(*)(gfdTask *))fldMainBufferFree, pBuffer, NULL);
-    fldRiskMeterCmnHeader *pHeader = fldRiskMeterGetCmnBlock();
-    gfdTask *pScript = fldScriptStart(8, *(void **)pHeader->unk0, pHeader->scriptId, 6);
+    pWork = (fldMainWork_t *)gfdMemCalloc(1, sizeof(fldMainWork_t));
+    pWork->procUID = (s64)pPanel->pParentTask;
+    pTask = gfdTaskStartCore(pPanel->pParentTask, "fld_cmb_warning", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalPollEvent, NULL, (void(*)(gfdTask *))fldMainBufferFree, pWork, NULL);
+    pCmn = fldRiskMeterGetCmnBlock();
+    pScript = fldScriptStart(8, *(void **)pCmn->unk0, pCmn->scriptId, 6);
     pPanel->pUnit = pScript;
-    if (pScript)
+    if (pScript != NULL)
     {
         pPanel->uid = pScript->uid;
     }
@@ -842,37 +852,52 @@ INCLUDE_ASM(fldMainFindAnimEntry);
 // 26/40 words differ
 fldMainLookupEntry *fldMainFindLookupEntry(fldMainLookupSrc *src)
 {
-    fldMainLookupEntry *pEntry = NULL;
-    if (src) {
-        if ((u64)src->key >> 58 == 11) {
-            fldMainLookupTable *pTable = fldMainGetLookupTable();
-            s32 hi = pTable->count - 1;
-            if (hi >= 0) {
-                u32 key = (((u64)src->key >> 4) & 0xFFFF0000) | (src->key & 0xFFF);
-                s32 lo = 0;
-                while (1) {
-                    s32 mid = (lo + hi) >> 1;
-                    pEntry = &pTable->entries[mid];
-                    u32 cur = (pEntry->hi << 16) | pEntry->lo;
-                    if (cur == key) {
-                        return pEntry;
-                    }
-                    if (cur < key) {
-                        lo = mid + 1;
-                    } else {
-                        hi = mid - 1;
-                    }
-                    if (lo > hi) {
-                        break;
-                    }
-                }
+    fldMainLookupTable *pTable;
+    fldMainLookupEntry *pEntry;
+    s32 hi;
+
+    if (src == NULL)
+    {
+        return NULL;
+    }
+    if ((u64)src->key >> 58 != 11)
+    {
+        return NULL;
+    }
+    pTable = fldMainGetLookupTable();
+    hi = pTable->count - 1;
+    if (hi >= 0)
+    {
+        u32 key = (((u64)src->key >> 4) & 0xFFFF0000) | (src->key & 0xFFF);
+        s32 lo = 0;
+
+        while (true)
+        {
+            s32 mid = (lo + hi) >> 1;
+            u32 cur;
+
+            pEntry = &pTable->entries[mid];
+            cur = (pEntry->hi << 16) | pEntry->lo;
+            if (cur == key)
+            {
+                return pEntry;
+            }
+            if (cur < key)
+            {
+                lo = mid + 1;
+            }
+            else
+            {
+                hi = mid - 1;
+            }
+            if (lo > hi)
+            {
+                break;
             }
         }
-        pEntry = NULL;
     }
-    return pEntry;
+    return NULL;
 }
-
 #else
 INCLUDE_ASM(fldMainFindLookupEntry);
 #endif
@@ -948,16 +973,17 @@ void fldMainSndRestore(void)
 
 INCLUDE_ASM(fldMainSetDngFilterFade);
 #ifdef NON_MATCHING
-// 2/20 words differ
+// matches with header fixes in relay rows
 f32 fldMainGetBattleRateA(void)
 {
-    if ((fldLocalCheckBattleFlag() & 1) && (fldLocalCheckMementosFlag() & 1)) {
-        s32 usedCount = fldStampGetUsedCount(0);
-        return (f32)(u16)fldMenuDataGetRateA(usedCount) / 100.0f;
-    }
-    return 1.0f;
-}
+    f32 rate = 1.0f;
 
+    if (fldLocalCheckBattleFlag() && fldLocalCheckMementosFlag())
+    {
+        rate = (f32)(u16)fldMenuDataGetRateA(fldStampGetUsedCount(0)) / 100.0f;
+    }
+    return rate;
+}
 #else
 INCLUDE_ASM(fldMainGetBattleRateA);
 #endif

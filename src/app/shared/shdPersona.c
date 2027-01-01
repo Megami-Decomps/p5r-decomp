@@ -149,17 +149,18 @@ INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
 bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *pTask)
 {
     shdPersonaStatusHandle *pStatus = (shdPersonaStatusHandle *)pTask->pState->pStatus;
+    shdPersonaSkillSlotInfo *pInfo;
 
     if (pStatus == NULL)
     {
         return false;
     }
-    shdPersonaSkillSlotInfo *pInfo = pStatus->pOwner;
+    pInfo = pStatus->pOwner;
     if (pInfo->pNext == 0 || pInfo->flags == 0 || pInfo->isOpen == 0)
     {
         return false;
     }
-    return (pInfo->attr & 0x80) ? false : true;
+    return (pInfo->attr & 0x80) == 0;
 }
 #else
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
@@ -290,7 +291,64 @@ void shdPersonaStatusSyncNoop()
 }
 
 INCLUDE_ASM(shdPersonaInitDispColor);
-INCLUDE_ASM(shdPersonaGetCameraDistScale);
+f32 shdPersonaGetCameraDistScale(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
+    shdPersonaTaskSub *pSub = pWork->pPersonaTask;
+    f32 scale = 1.0f;
+
+    if (pSub != NULL)
+    {
+        shdPersonaTaskData *pData = pSub->pPersonaWork;
+        u32 personaId = pData->personaId;
+        shdPersonaDispData *pDispData = pData->pDispData;
+        shdPersonaDispData *pDisp;
+
+        if (pData->dataMode == 2)
+        {
+            shdPersonaDispTable *pDispTable = pData->pDispTable;
+
+            if (pDispData == NULL || pDispTable == NULL)
+            {
+                return scale;
+            }
+            u32 modelIndex = (u16)datTableGetModelIndex(personaId);
+            if (modelIndex >= 464)
+            {
+                pDisp = &pDispTable->pExtraRecords[modelIndex - 464];
+            }
+            else if (modelIndex >= 161 && modelIndex - 141 <= 209)
+            {
+                pDisp = &pDispTable->records[modelIndex - 141];
+            }
+            else
+            {
+                pDisp = &pDispData[modelIndex];
+            }
+        }
+        else
+        {
+            if (pDispData == NULL)
+            {
+                return scale;
+            }
+            pDisp = &pDispData[personaId];
+        }
+        if (pDisp != NULL)
+        {
+            f32 camDist = pDisp->camDist;
+            gfdCommonVec3 defPos;
+
+            shdModelUIGetDefCameraPos(&defPos);
+            f32 range = camDist - defPos.z;
+            f32 base = 0.0f - defPos.z;
+
+            scale = 1.0f / (base / range);
+        }
+    }
+    return scale;
+}
+
 INCLUDE_ASM(shdPersonaSetOwnerArgs);
 INCLUDE_ASM(shdPersonaStatusGetDispCtlProc);
 INCLUDE_ASM(shdPersonaMouseWorkCreate);
@@ -488,6 +546,7 @@ void shdPersonaSkillSwapSeqSetCursor(gfdTask *pTask)
     }
     pSeq->state = 3;
 }
+
 INCLUDE_ASM(shdPersonaSetStatusFlag);
 INCLUDE_ASM(shdPersonaListMenuRelease);
 INCLUDE_ASM(shdPersonaListMenuDelete);

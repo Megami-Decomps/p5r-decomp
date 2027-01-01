@@ -55,6 +55,7 @@ void fldEnemyInfoRelease(fldUnit_t *pUnit)
     fldUnitRelease(pUnit);
     fldUnitReleaseResources(pUnit);
 }
+
 void fldEnemyResrcSetup(appResrcUnit **resrc, appResrcUnit *node, appResrcUnit *mesh)
 {
     fldEnemyResrc *pResrc = (fldEnemyResrc *)resrc;
@@ -106,25 +107,7 @@ INCLUDE_ASM(fldEnemySetWaitAll);
 // 31/44 words differ
 void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
 {
-    if (bIn & 1)
-    {
-        if (!(pEnemy->flags & 0x40))
-        {
-            if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8)
-            {
-                fldFSMSetState(&pEnemy->fsm, 7);
-            }
-        }
-        else
-        {
-            if (fadeUpdateStep() == 4)
-            {
-                fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
-            }
-            fldFSMSetState(&pEnemy->fsm, 9);
-        }
-    }
-    else
+    if (!(bIn & 1))
     {
         if (fadeUpdateStep() == 4)
         {
@@ -134,6 +117,20 @@ void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
         {
             fldFSMSetState(&pEnemy->fsm, 10);
         }
+        return;
+    }
+    if (pEnemy->flags & 0x40)
+    {
+        if (fadeUpdateStep() == 4)
+        {
+            fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
+        }
+        fldFSMSetState(&pEnemy->fsm, 9);
+        return;
+    }
+    if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8)
+    {
+        fldFSMSetState(&pEnemy->fsm, 7);
     }
 }
 #else
@@ -223,7 +220,41 @@ char fldEnemyCheckNearSymbol(gfdTask *id, _VmathVector3 *pPos)
 INCLUDE_ASM(fldEnemyCheckNearSymbol);
 #endif
 
+#ifdef NON_MATCHING
+// 3/44 words differ
+char fldEnemyCheckFindRange(gfdTask *id, _VmathVector3 *pPos)
+{
+    fldEnemyTable *pTable = (fldEnemyTable *)id->workData;
+    fldMainEnemySlot *pSlot = (fldMainEnemySlot *)&pTable->playerParty;
+    s32 remain = 20;
+
+    for (;; pSlot++)
+    {
+        if (fldUnitCheckValidAndFlagged((fldPartySlot *)pSlot))
+        {
+            bool bCheck = (pSlot->unit.miscFlags & 1) != 0;
+
+            if (!bCheck)
+            {
+                fldEnemyCheckParam *pParam = (fldEnemyCheckParam *)pSlot->unit.pEmyInfo;
+
+                bCheck = (((s32(*)(fldMainEnemySlot *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(pSlot) & 1) != 0;
+            }
+            if (bCheck && fldEmyMiscCheckViewArea((fldMainWork_t *)pTable, pPos, &pSlot->info))
+            {
+                return 1;
+            }
+        }
+        if (--remain == 0)
+        {
+            return 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldEnemyCheckFindRange);
+#endif
+
 s32 fldEnemyCheckCondition(fldEnemyCheckEntry *pEntry)
 {
     if (pEntry->flags & 1)
@@ -341,7 +372,7 @@ void fldEnemySetColor(fldUnit_t *pUnit, u32 *pColor)
 }
 
 #ifdef NON_MATCHING
-// 18/32 words differ
+// 15/32 words differ
 bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
 {
     fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
@@ -354,10 +385,8 @@ bool fldEnemyCheckLockOnEnable(fldEmyInfo_t *pInfo)
     {
         return false;
     }
-    bool bBlocked = fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo);
-    return !bBlocked;
+    return ~fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo) & 1;
 }
-
 #else
 INCLUDE_ASM(fldEnemyCheckLockOnEnable);
 #endif
@@ -368,7 +397,6 @@ bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
 {
     fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
     fldEnemyActiveFlags *pActive = (fldEnemyActiveFlags *)pAi->pParam;
-    s32 blocked;
 
     if (fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo))
     {
@@ -386,10 +414,8 @@ bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
     {
         return false;
     }
-    blocked = ((s32(*)(fldEmyInfo_t *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pInfo);
-    return (blocked & 1) == 0;
+    return ~fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo) & 1;
 }
-
 #else
 INCLUDE_ASM(fldEnemyCheckWalk);
 #endif
@@ -422,12 +448,11 @@ bool fldEnemyCheckStateSearch(fldEnemyStateOwner *pOwner)
 // 14/28 words differ
 bool fldEnemyCheckVision(fldEnemyAi *pAi)
 {
-    if (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pAi) & 1)
+    if ((fldEnemyCheckTable[(u16)pAi->pParam->checkId]((fldEmyInfo_t *)pAi) & 1) == 0)
     {
-        return false;
+        return !fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId]((fldEmyInfo_t *)pAi);
     }
-    s32 blocked = fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pAi);
-    return (blocked & 1) == 0;
+    return false;
 }
 #else
 INCLUDE_ASM(fldEnemyCheckVision);

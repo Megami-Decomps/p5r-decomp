@@ -1476,6 +1476,7 @@ none:
     scrSetIntReturnValue(-1);
     return 1;
 }
+
 INCLUDE_ASM(fldScript_FLD_PC_ID_GET_RESHND);
 INCLUDE_ASM(fldScript_FLD_PC_ID_GET_CURRENT_RESHND);
 INCLUDE_ASM(fldScript_FLD_PC_GET_ID);
@@ -1977,32 +1978,28 @@ s32 fldScript_FLD_SET_SUBJECT_MODE(void)
 {
     s32 timer = scrGetScriptTimer();
     fldMainWork_t *pWork = fldScrGetMainWork();
-    s32 result;
     gfdTask *pTask;
+    s32 result;
 
-    if (pWork != NULL) {
-        if (timer != 0) {
-            if (fldLocalIsCrsFadeEnded(pWork)) {
-                result = 1;
-                pWork->resource.q[4] = 0;
-                pWork->crsFadeUID = 0;
-            } else {
-                result = 0;
-            }
-        } else {
-            result = 0;
-            pTask = fldSubjectModeSet(scrGetIntPara(0) != 0);
-            if (pTask != NULL) {
-                pWork->resource.q[4] = (s64)pTask;
-                pWork->crsFadeUID = pTask->uid;
-            }
+    if (pWork == NULL) {
+        return 1;
+    }
+    result = 0;
+    if (timer != 0) {
+        if (fldLocalIsCrsFadeEnded(pWork)) {
+            result = 1;
+            pWork->resource.q[4] = 0;
+            pWork->crsFadeUID = 0;
         }
-    } else {
-        result = 1;
+        return result;
+    }
+    pTask = fldSubjectModeSet(scrGetIntPara(0) != 0);
+    if (pTask != NULL) {
+        pWork->resource.q[4] = (s64)pTask;
+        pWork->crsFadeUID = pTask->uid;
     }
     return result;
 }
-
 #else
 INCLUDE_ASM(fldScript_FLD_SET_SUBJECT_MODE);
 #endif
@@ -2131,6 +2128,7 @@ s32 fldScript_FLD_OPEN_DOOR_FADE(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
     fldTaskSlot *pSlot;
+    fldBGObjDoorOpenFadeStart_ret_t *pDoor;
 
     if (pWork == NULL) {
         scrSetIntReturnValue(0);
@@ -2138,19 +2136,15 @@ s32 fldScript_FLD_OPEN_DOOR_FADE(void)
     }
     pSlot = &pWork->doorTask;
     if (scrGetScriptTimer() == 0) {
-        fldBGObjDoorOpenFadeStart_ret_t *pDoor = fldBGObjDoorOpenFadeStart(*(gfdTask **)&pWork->resource.q[0], pWork->pBGObjRes);
-
+        pDoor = fldBGObjDoorOpenFadeStart(pWork->resource.pFieldTask, pWork->pBGObjRes);
         pSlot->pTask = (gfdTask *)pDoor;
         if (pDoor != NULL) {
             pSlot->taskUid = pDoor->taskUid;
         }
         return 0;
     }
-    if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1) {
-        if (fldBGObjGetDoorFlag((fldBGObjDoorWork *)pSlot->pTask) & 1) {
-            return 1;
-        }
-        return 0;
+    if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid)) {
+        return (fldBGObjGetDoorFlag((fldBGObjDoorWork *)pSlot->pTask) & 1) != 0;
     }
     pSlot->taskUid = 0;
     pSlot->pTask = NULL;
@@ -2219,36 +2213,38 @@ s32 fldScript_FLD_OPEN_ORD_DOOR(void)
     fldMainWork_t *pWork = fldScrGetMainWork();
     fldTaskSlot *pSlot;
     fldBGObjOrdDoorOpenStart_ret_t *pDoor;
-    s32 sh;
+    appResrcUnit *pRes;
+    u32 sh;
+    s32 ret = 0;
 
     if (pWork == NULL) {
         return 1;
     }
     pSlot = &pWork->doorTask;
-    if (scrGetScriptTimer() == 0) {
-        sh = scrGetIntPara(0);
-        if (sh < 0) {
-            pDoor = fldBGObjOrdDoorOpenStart(*(gfdTask **)&pWork->resource.q[0], NULL);
+    if (scrGetScriptTimer() != 0) {
+        if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid)) {
+            if (fldBGObjGetDoorFlag((fldBGObjDoorWork *)pSlot->pTask) & 1) {
+                ret = 1;
+            }
         } else {
-            appResrcUnit *pRes = appResrcSearchSH(sh);
-
-            pDoor = fldBGObjOrdDoorOpenStart(*(gfdTask **)&pWork->resource.q[0], pRes);
+            pSlot->taskUid = 0;
+            pSlot->pTask = NULL;
+            ret = 1;
         }
-        pSlot->pTask = (gfdTask *)pDoor;
-        if (pDoor != NULL) {
-            pSlot->taskUid = pDoor->taskUid;
-        }
-        return 0;
+        return ret;
     }
-    if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1) {
-        if (fldBGObjGetDoorFlag((fldBGObjDoorWork *)pSlot->pTask) & 1) {
-            return 1;
-        }
-        return 0;
+    sh = scrGetIntPara(0);
+    if ((s32)sh < 0) {
+        pRes = NULL;
+    } else {
+        pRes = appResrcSearchSH(sh);
     }
-    pSlot->taskUid = 0;
-    pSlot->pTask = NULL;
-    return 1;
+    pDoor = fldBGObjOrdDoorOpenStart(pWork->resource.pFieldTask, pRes);
+    pSlot->pTask = (gfdTask *)pDoor;
+    if (pDoor != NULL) {
+        pSlot->taskUid = pDoor->taskUid;
+    }
+    return ret;
 }
 #else
 INCLUDE_ASM(fldScript_FLD_OPEN_ORD_DOOR);
@@ -2378,34 +2374,30 @@ s32 fldScript_FLD_GET_SCH_OBJ_BEGIN(void)
     fldMainWork_t *pWork = fldScrGetMainWork();
     appResrcUnit *pRes;
     gfdTask *pTask;
-    s32 result;
-    s32 sh;
+    u32 sh;
 
     if (pWork == NULL) {
         return 1;
     }
     if (scrGetScriptTimer() != 0) {
-        if (fldLocalIsCrsFadeEnded(pWork)) {
-            result = 1;
-            pWork->resource.q[4] = 0;
-            pWork->crsFadeUID = 0;
-        } else {
+        if (!fldLocalIsCrsFadeEnded(pWork)) {
             return 0;
         }
-    } else {
-        sh = scrGetIntPara(0);
-        if (sh < 0) {
-            pRes = NULL;
-        } else {
-            pRes = appResrcSearchSH(sh);
-        }
-        pWork->pBGObjRes = pRes;
-        pTask = fldScrSchObjBeginStart(*(gfdTask **)&pWork->resource.q[0], pRes, 0);
-        pWork->resource.q[4] = (s64)pTask;
-        pWork->crsFadeUID = pTask->uid;
-        return 0;
+        pWork->resource.q[4] = 0;
+        pWork->crsFadeUID = 0;
+        return 1;
     }
-    return result;
+    sh = scrGetIntPara(0);
+    if ((s32)sh < 0) {
+        pRes = NULL;
+    } else {
+        pRes = appResrcSearchSH(sh);
+    }
+    pWork->pBGObjRes = pRes;
+    pTask = fldScrSchObjBeginStart(pWork->resource.pFieldTask, pRes, 0);
+    pWork->resource.q[4] = (s64)pTask;
+    pWork->crsFadeUID = pTask->uid;
+    return 0;
 }
 #else
 INCLUDE_ASM(fldScript_FLD_GET_SCH_OBJ_BEGIN);
@@ -4066,7 +4058,7 @@ s64 fldScript_FLD_SET_DBG_ATDNG_PROGRESS()
 // 31/52 words differ
 s32 fldScript_FLD_SET_CELLPHONE(void)
 {
-    s32 enable = scrGetIntPara(0);
+    s32 param = scrGetIntPara(0);
     fldMainWork_t *pWork = fldScrGetMainWork();
     fldUnit_t *pUnit;
     u16 state;
@@ -4075,31 +4067,28 @@ s32 fldScript_FLD_SET_CELLPHONE(void)
         return 1;
     }
     pUnit = &pWork->emyInfo.pc.unit;
-    if (!scrGetScriptTimer()) {
-        fldUnitUpdateAnimState(pUnit);
-        state = fldUnitGetState(pUnit);
-        if (enable) {
-            if (state == 24) {
-                return 1;
-            }
-        } else {
-            if (state != 24) {
-                return 1;
-            }
+    if (scrGetScriptTimer() != 0) {
+        if (fldUnitCheckAnimBlending(pUnit) & 1) {
+            return 0;
         }
-        return 0;
+        if (param != 0) {
+            fldUnitSetStateImd(pUnit, 24);
+        } else {
+            fldUnitSetWaitState_0((fldUnitWaitWork *)pUnit);
+        }
+        return 1;
     }
-    if (fldUnitCheckAnimBlending(pUnit) & 1) {
-        return 0;
+    fldUnitUpdateAnimState(pUnit);
+    state = fldUnitGetState(pUnit);
+    if (param != 0) {
+        if (state == 24) {
+            return 1;
+        }
+    } else if (state != 24) {
+        return 1;
     }
-    if (enable) {
-        fldUnitSetStateImd(pUnit, 24);
-    } else {
-        fldUnitSetWaitState_0((fldUnitWaitWork *)pUnit);
-    }
-    return 1;
+    return 0;
 }
-
 #else
 INCLUDE_ASM(fldScript_FLD_SET_CELLPHONE);
 #endif
