@@ -13,6 +13,13 @@
 #include "app/field/fldCurve.h"
 #include "app/field/fldDungeon.h"
 #include "app/field/fldScript.h"
+#include "app/field/fldScrMisc.h"
+#include "app/field/fldLocalShop.h"
+#include "app/field/fldLocal_2.h"
+#include "app/field/fldMain.h"
+#include "app/field/panel/fldPanel.h"
+#include "app/resource/resrcApp.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldScript_FLD_SE_PLAY);
 INCLUDE_ASM(fldScript_FLD_COMSE_PLAY);
@@ -22,10 +29,27 @@ s64 fldScript_FLD_COMSE_STOP(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_BG_WEATHER_EFF_VISIBLE);
+s64 fldScript_FLD_BG_WEATHER_EFF_VISIBLE(void)
+{
+    appResrcFieldMng *pMng = fldScrGetFieldMngResrc();
+
+    if (pMng != NULL)
+    {
+        appResrcFieldSetWeatherVisible((appResrcUnit *)pMng, scrGetIntPara(0) != 0);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_REQ_DOOR_SE);
 INCLUDE_ASM(fldScript_FLD_SET_MOUSE);
-INCLUDE_ASM(fldScript_FLD_CHECK_MOUSE);
+s64 fldScript_FLD_CHECK_MOUSE(void)
+{
+    bool bBad = fldLocalCheckPlayerBadStatus();
+
+    scrSetIntReturnValue(bBad & 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_NPC_EXIST_GROUP_VALUE);
 INCLUDE_ASM(fldScript_FLD_NPC_EXIST_GROUP_VALUE_MD);
 INCLUDE_ASM(fldScript_FLD_GET_PC_PARAM_ADD);
@@ -90,10 +114,61 @@ INCLUDE_ASM(fldScript_FLD_CHECK_USE_REST);
 INCLUDE_ASM(fldScript_FLD_USE_REST);
 INCLUDE_ASM(fldScript_FLD_CHECK_REST_ITEM);
 INCLUDE_ASM(fldScript_FLD_GET_REST_ITEM_ID);
-INCLUDE_ASM(fldScript_KFEVT_TBL_GET_MAJOR);
-INCLUDE_ASM(fldScript_KFEVT_TBL_GET_MINOR);
-INCLUDE_ASM(fldScript_KFEVT_TBL_GET_DIV);
+s64 fldScript_KFEVT_TBL_GET_MAJOR(void)
+{
+    u16 majorId = scrGetIntPara(0);
+    u16 minorId = scrGetIntPara(1);
+    u8 divId = scrGetIntPara(2);
+    s16 major = 0;
+    u8 minor = 0;
+    u8 division = 0;
+
+    fldLocalGetKfEvtInfo(majorId, minorId, divId, &major, &minor, &division);
+    scrSetIntReturnValue((u16)major);
+    return 1;
+}
+
+s64 fldScript_KFEVT_TBL_GET_MINOR(void)
+{
+    u16 majorId = scrGetIntPara(0);
+    u16 minorId = scrGetIntPara(1);
+    u8 divId = scrGetIntPara(2);
+    s16 major = 0;
+    u8 minor = 0;
+    u8 division = 0;
+
+    fldLocalGetKfEvtInfo(majorId, minorId, divId, &major, &minor, &division);
+    scrSetIntReturnValue(minor);
+    return 1;
+}
+
+s64 fldScript_KFEVT_TBL_GET_DIV(void)
+{
+    u16 majorId = scrGetIntPara(0);
+    u16 minorId = scrGetIntPara(1);
+    u8 divId = scrGetIntPara(2);
+    s16 major = 0;
+    u8 minor = 0;
+    u8 division = 0;
+
+    fldLocalGetKfEvtInfo(majorId, minorId, divId, &major, &minor, &division);
+    scrSetIntReturnValue(division);
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 fldScript_FLD_CHECK_SAVE_ENABLE(s64 saveArg)
+{
+    bool bEnable = fldMainFieldSaveCheck(saveArg);
+
+    scrSetIntReturnValue(bEnable & 1);
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_CHECK_SAVE_ENABLE);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_SET_SAVE_COUNTER);
 INCLUDE_ASM(scrCommand_CALL_STAMP_SAVE);
 INCLUDE_ASM(scrCommand_CALL_CLEAR_SAVE);
@@ -114,12 +189,22 @@ s64 fldScript_FLD_ALERT_RAPID_DISP_PLACENO(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_ALERT_SET_KEEP_FLAG);
+s64 fldScript_FLD_ALERT_SET_KEEP_FLAG(void)
+{
+    cldAlertSetKeep(scrGetIntPara(0) == 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_BG_CASH_REMOVE);
 INCLUDE_ASM(fldScript_FLD_SETBANK_BGENV_VOICE);
 INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LIFE);
 INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_LOOP);
-INCLUDE_ASM(fldScript_FLD_PANEL_EXTRA_END_REQ);
+s64 fldScript_FLD_PANEL_EXTRA_END_REQ(void)
+{
+    fldExtraPanelEndReq(1);
+    return 1;
+}
+
 s64 fldScript_FLD_PANEL_EXTRA_END_REQ_RAPID(void)
 {
     fldExtraPanelEndReq(0);
@@ -133,14 +218,60 @@ INCLUDE_ASM(fldScript_CALL_ALERT_CHANGE);
 INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_HIGHLIGHT);
 INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_UNDISP);
 INCLUDE_ASM(fldScript_FLD_PANEL_GUIDE_UNDISP_CHECK);
-INCLUDE_ASM(fldScript_FLD_SET_DARK_ZONE);
-INCLUDE_ASM(fldScript_FLD_CHECK_DARK_ZONE);
+s64 fldScript_FLD_SET_DARK_ZONE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldLocalUpdateDarkZoneLight((fldLocalLightWork *)pWork, scrGetIntPara(0) != 0);
+    }
+    return 1;
+}
+
+s64 fldScript_FLD_CHECK_DARK_ZONE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    scrSetIntReturnValue(fldLocalSyncBGSetup(pWork) & 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_ANOTHER_ENV);
 INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_TYPE);
 INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_VISIBLE);
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_CHECK_VISIBLE);
+s64 fldScript_FLD_PANEL_COIN_CHECK_VISIBLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    scrSetIntReturnValue(fldPanelCheckCoinVisible(pWork->bgBit.tasks.pMissionPanel) & 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_PANEL_COIN_SET_ENABLE);
-INCLUDE_ASM(fldScript_FLD_PANEL_COIN_CHECK_ENABLE);
+s64 fldScript_FLD_PANEL_COIN_CHECK_ENABLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL)
+    {
+        scrSetIntReturnValue(0);
+        return 1;
+    }
+    scrSetIntReturnValue(fldPanelCheckCoinEnable(pWork->bgBit.tasks.pMissionPanel) & 1);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_PTY_PANEL_SET_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_SET_PARTY_LOOKAT);
 INCLUDE_ASM(fldScript_FLD_SET_PARTY_LOOKAT_POS);
@@ -161,8 +292,28 @@ INCLUDE_ASM(fldScript_FLD_GET_REWARD_NUM_PARAMUP_FUNC);
 INCLUDE_ASM(fldScript_FLD_GET_REWARD_ID_PARAMUP_FUNC);
 INCLUDE_ASM(fldScript_FLD_GET_TYPE_PARAMUP_REWARD_ID);
 INCLUDE_ASM(fldScript_FLD_GET_VALUE_PARAMUP_REWARD_ID);
-INCLUDE_ASM(fldScript_FLD_SET_BACK_LOG_LOCK);
-INCLUDE_ASM(fldScript_FLD_SET_MOVE_LOCK);
+s64 fldScript_FLD_SET_BACK_LOG_LOCK(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldBacklogSetLock((fldBacklogWork *)pWork, scrGetIntPara(0) != 0);
+    }
+    return 1;
+}
+
+s64 fldScript_FLD_SET_MOVE_LOCK(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldLocalSetMoveLock((fldLocalMoveLockWork *)pWork, scrGetIntPara(0) != 0);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SET_PAD_LOCK);
 INCLUDE_ASM(fldScript_FLD_CHECK_RAY_HIT);
 INCLUDE_ASM(fldScript_FLD_MY_PALACE_ENTER);

@@ -141,8 +141,18 @@ s32 scrCommand_BIT_OFF(void)
 
 INCLUDE_ASM(scrCommand_BIT_SYNC);
 INCLUDE_ASM(scrCommand_NPC_BIT_CHK);
-INCLUDE_ASM(scrCommand_NPC_BIT_ON);
-INCLUDE_ASM(scrCommand_NPC_BIT_OFF);
+s64 scrCommand_NPC_BIT_ON(void)
+{
+    datGlobalSetNpcBit(scrGetIntPara(0), true);
+    return 1;
+}
+
+s64 scrCommand_NPC_BIT_OFF(void)
+{
+    datGlobalSetNpcBit(scrGetIntPara(0), false);
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE);
 INCLUDE_ASM(scrCommand_NPC_EXIST_VALUE_MD);
 INCLUDE_ASM(scrCommand_TBL_365_VALUE);
@@ -471,7 +481,16 @@ INCLUDE_ASM(scrCommand_MDL_GET_MINOR_ID);
 INCLUDE_ASM(scrCommand_MDL_GET_SUB_ID);
 INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_SE);
 INCLUDE_ASM(scrCommand_MDL_ANIM_LINK_STOP_SE);
-INCLUDE_ASM(scrCommand_MDL_ANIM_UNLINK_SE);
+s64 scrCommand_MDL_ANIM_UNLINK_SE(void)
+{
+    appResrcUnit *pUnit = appResrcSearchSH(scrGetIntPara(0));
+
+    if (pUnit != NULL) {
+        resrcSoundMeshUnlinkSe(pUnit);
+    }
+    return 1;
+}
+
 s32 scrCommand_CAMERA_READ(void)
 {
     s32 major = scrGetIntPara(0);
@@ -760,8 +779,60 @@ s64 scrCommand_GET_DAY_WEATHER_DETAIL(void)
 INCLUDE_ASM(scrCommand_GET_DAY_WEATHER_DETAIL);
 #endif
 
+#ifdef NON_MATCHING
+// 28/48 words differ
+s64 scrCommand_CHK_EXIST_WEATHER(void)
+{
+    s16 calDay = cldGetCalDay();
+    s32 start = scrGetIntPara(0) + calDay;
+    s16 calDay2 = cldGetCalDay();
+    s32 end = scrGetIntPara(1) + calDay2;
+    s32 arg = scrGetIntPara(2);
+    s32 from = end > start ? end : start;
+    s32 to = end > start ? start : end;
+    bool bExist = false;
+
+    if (from <= to) {
+        s32 weather = arg;
+
+        if (weather == cldGetDayWeather(from, 0) || weather == cldGetDayWeather(from, 2) || weather == cldGetDayWeather(from, 5)) {
+            bExist = true;
+        }
+    }
+    scrSetIntReturnValue(bExist);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER);
+#endif
+
+#ifdef NON_MATCHING
+// 28/48 words differ
+s64 scrCommand_CHK_EXIST_WEATHER_DETAIL(void)
+{
+    s16 calDay = cldGetCalDay();
+    s32 start = scrGetIntPara(0) + calDay;
+    s16 calDay2 = cldGetCalDay();
+    s32 end = scrGetIntPara(1) + calDay2;
+    s32 arg = scrGetIntPara(2);
+    s32 from = end > start ? end : start;
+    s32 to = end > start ? start : end;
+    bool bExist = false;
+
+    if (from <= to) {
+        s32 weather = arg;
+
+        if (weather == cldGetTenki(from, 0) || weather == cldGetTenki(from, 2) || weather == cldGetTenki(from, 5)) {
+            bExist = true;
+        }
+    }
+    scrSetIntReturnValue(bExist);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_CHK_EXIST_WEATHER_DETAIL);
+#endif
+
 s64 scrCommand_DAY_DISP()
 {
     s32 frame = scrGetIntPara(0);
@@ -902,7 +973,12 @@ s32 scrCommand_SET_SP(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_GET_OPERATION);
+s64 scrCommand_GET_OPERATION(void)
+{
+    scrSetIntReturnValue(datGetOperation(datGetPlayerUnit(scrGetIntPara(0))));
+    return 1;
+}
+
 s64 scrCommand_SET_OPERATION(void)
 {
     datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
@@ -1010,10 +1086,20 @@ s64 scrCommand_SET_HUMAN_LV()
 }
 
 INCLUDE_ASM(scrCommand_GET_PLAYER_LV);
-INCLUDE_ASM(scrCommand_GET_EQUIP_PERSONA_ID);
+s64 scrCommand_GET_EQUIP_PERSONA_ID(void)
+{
+    scrSetIntReturnValue(datPersonaGetID(scrGetIntPara(0)));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_SET_PERSONA_LV);
 INCLUDE_ASM(scrCommand_CLEAR_PERSONA_STOCK);
-INCLUDE_ASM(scrCommand_ADD_PERSONA_STOCK);
+s64 scrCommand_ADD_PERSONA_STOCK(void)
+{
+    datPersonaStockAdd(1, scrGetIntPara(0));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_SET_EQUIP_PERSONA);
 INCLUDE_ASM(scrCommand_ADD_PERSONA_SKILL);
 INCLUDE_ASM(scrCommand_REMOVE_PERSONA_SKILL);
@@ -1306,7 +1392,12 @@ s64 scrCommand_COMENV_STOP(void)
 INCLUDE_ASM(scrCommand_VOICE1_PLAY);
 INCLUDE_ASM(scrCommand_VOICE1_SYNC);
 INCLUDE_ASM(scrCommand_VOICE1_STOP);
-INCLUDE_ASM(scrCommand_VOICE2_PLAY);
+s64 scrCommand_VOICE2_PLAY(void)
+{
+    soundAppPlayerPlayVoice(1, scrGetIntPara(0));
+    return 1;
+}
+
 INCLUDE_ASM(scrCommand_VOICE2_SYNC);
 INCLUDE_ASM(scrCommand_VOICE2_STOP);
 INCLUDE_ASM(scrCommand_VOICE3_PLAY);
@@ -1455,7 +1546,12 @@ s64 scrCommand_CLEAR_WEATHER(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_GET_CLOTH_TYPE);
+s64 scrCommand_GET_CLOTH_TYPE(void)
+{
+    scrSetIntReturnValue(cldIsCurDayAvailable() & 1);
+    return 1;
+}
+
 s64 scrCommand_TEST_TEX_READ(void)
 {
     s32 idx = scrGetIntPara(0);
@@ -1600,7 +1696,39 @@ s64 scrCommand_DBG_PUTS()
 
 INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SETUP);
 INCLUDE_ASM(scrCommand_SND_VOICE_FACILITY_SYNC);
+#ifdef NON_MATCHING
+// 16/48 words differ
+s64 scrCommand_SND_VOICE_DLYEVT_SETUP(void)
+{
+    soundManagerLoadRequest req;
+    char awbName[128];
+    char acbName[128];
+    s32 id0 = scrGetIntPara(0);
+    s32 id1 = scrGetIntPara(1);
+    bool bJa = shdBitCHK(id1) & 1;
+    const char *pAcbFormat;
+    const char *pAwbFormat;
+
+    if (bJa) {
+        pAcbFormat = "sound_ja/event/e%03d_%03d.acb";
+    } else {
+        pAcbFormat = "sound/event/e%03d_%03d.acb";
+    }
+    if (bJa) {
+        pAwbFormat = "sound_ja/event/e%03d_%03d.awb";
+    } else {
+        pAwbFormat = "sound/event/e%03d_%03d.awb";
+    }
+    j_sprintf_got(acbName, pAcbFormat, id0, id1);
+    j_sprintf_got(awbName, pAwbFormat, id0, id1);
+    setParamReadTypeAcbAwb(60, &req, acbName, awbName, -1, 0);
+    reqSndMngReadFile(&req);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_SND_VOICE_DLYEVT_SETUP);
+#endif
+
 s32 scrCommand_SND_VOICE_DLYEVT_SYNC(void)
 {
     if (chkSndMngReadFile(60) & 1) {
@@ -1617,7 +1745,39 @@ s64 scrCommand_SND_VOICE_DLYEVT_FREE()
     return 1;
 }
 
+#ifdef NON_MATCHING
+// 16/48 words differ
+s64 scrCommand_SND_VOICE_DNGEVT_SETUP(void)
+{
+    soundManagerLoadRequest req;
+    char awbName[128];
+    char acbName[128];
+    s32 id0 = scrGetIntPara(0);
+    s32 id1 = scrGetIntPara(1);
+    bool bJa = shdBitCHK(id1) & 1;
+    const char *pAcbFormat;
+    const char *pAwbFormat;
+
+    if (bJa) {
+        pAcbFormat = "sound_ja/event/e%03d_%03d.acb";
+    } else {
+        pAcbFormat = "sound/event/e%03d_%03d.acb";
+    }
+    if (bJa) {
+        pAwbFormat = "sound_ja/event/e%03d_%03d.awb";
+    } else {
+        pAwbFormat = "sound/event/e%03d_%03d.awb";
+    }
+    j_sprintf_got(acbName, pAcbFormat, id0, id1);
+    j_sprintf_got(awbName, pAwbFormat, id0, id1);
+    setParamReadTypeAcbAwb(60, &req, acbName, awbName, -1, 0);
+    reqSndMngReadFile(&req);
+    return 1;
+}
+#else
 INCLUDE_ASM(scrCommand_SND_VOICE_DNGEVT_SETUP);
+#endif
+
 s32 scrCommand_SND_VOICE_DNGEVT_SYNC(void)
 {
     if (chkSndMngReadFile(60) & 1) {
@@ -1651,7 +1811,14 @@ s64 scrCommand_ADD_MAXHP_UP(void)
 INCLUDE_ASM(scrCommand_ADD_MAXHP_UP);
 #endif
 
-INCLUDE_ASM(scrCommand_GET_MAXHP_UP);
+s64 scrCommand_GET_MAXHP_UP(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+
+    scrSetIntReturnValue(pUnit->refArg);
+    return 1;
+}
+
 s64 scrCommand_ADD_MAXSP_UP(void)
 {
     u32 pcID = scrGetIntPara(0);
@@ -1663,7 +1830,14 @@ s64 scrCommand_ADD_MAXSP_UP(void)
     return 1;
 }
 
-INCLUDE_ASM(scrCommand_GET_MAXSP_UP);
+s64 scrCommand_GET_MAXSP_UP(void)
+{
+    datUnit *pUnit = datGetPlayerUnit(scrGetIntPara(0));
+
+    scrSetIntReturnValue(pUnit->refFlags);
+    return 1;
+}
+
 s64 scrCommand_NPC_QUEST_GET_NUM(void)
 {
     scrSetIntReturnValue(resrcNpcQuestGetNum());

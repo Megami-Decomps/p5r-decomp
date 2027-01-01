@@ -34,6 +34,9 @@
 #include "new"
 #include "app/field/fldLocalPanel_2.h"
 #include "app/battle/gui/btlGuiAuthenticCommand.h"
+#include "app/camp/cmpItem.h"
+#include "app/field/fldLocalPanel_3.h"
+#include "app/field/panel/fldPanelSafetyRoom.h"
 
 INCLUDE_ASM(fldPanelInitSelectButton);
 #ifdef NON_MATCHING
@@ -113,7 +116,13 @@ void fldPanelShutdown(gfdTask *id)
     gfdMemFree(pWork);
 }
 
-INCLUDE_ASM(fldPanelSetLock);
+s64 fldPanelSetLock(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    pWork->flags |= 0x4000;
+    return fldPanelKillTasks((fldPanelTaskSet *)pWork);
+}
+
 INCLUDE_ASM(fldPanelKillTasks);
 bool fldPanelCheckHidden(gfdTask *pTask)
 {
@@ -199,7 +208,15 @@ bool fldPanelRoadmapSyncCheck(gfdTask *pTask)
 
 
 INCLUDE_ASM(fldPanelRoadmapChange);
-INCLUDE_ASM(fldPanelRoadmapClose);
+s64 fldPanelRoadmapClose(gfdTask *pTask)
+{
+    fldPanelUpdateWorkData *pWork = (fldPanelUpdateWorkData *)pTask->workData;
+    if (pWork->phase == 1) {
+        return fldPanelRoadmapScaleSet((gfdTask *)pWork->pChildTask, 1);
+    }
+    return (s64)pTask;
+}
+
 INCLUDE_ASM(fldPanelRoadmapRequestRefresh);
 INCLUDE_ASM(fldPanelRoadmapStop);
 INCLUDE_ASM(fldPanelResetMap);

@@ -8,6 +8,8 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/device/nx/net/nxNet.h"
 #include "lib/pia/session/MeshProtocol.h"
+#include "sdk/rocrt.h"
+#include "lib/needle/needle/ResourceArray.h"
 
 INCLUDE_ASM(nxNetQueueStateInit);
 INCLUDE_ASM(nxNetTextBufferClear);

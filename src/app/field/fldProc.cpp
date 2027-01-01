@@ -3,6 +3,7 @@
 #include "app/data/datUnit.h"
 #include "app/data/datGlobal.h"
 #include "app/field/fldSoundPlay.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(fldProcBattleStartSelect);
 INCLUDE_ASM(fldProcBattleAddEntry);

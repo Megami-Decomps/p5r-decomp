@@ -2,6 +2,7 @@
 #include "app/battle/boss/btlBossController.h"
 #include "app/data/datUnit.h"
 #include "app/battle/btlUnit.h"
+#include "app/battle/boss/btlBoss_LOKI.h"
 
 INCLUDE_ASM(_ZN17btlBossController10InitializeEPN3btl7PackageE);
 

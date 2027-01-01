@@ -7,6 +7,7 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/device/appSave.h"
 #include "app/system/shared/shdList.h"
+#include "app/data/datGlobal.h"
 
 appStorageDevice_s *appStorageDeviceCreate(s32 size)
 {
@@ -23,7 +24,11 @@ appStorageDeviceGetUserData_ret_t *appStorageDeviceGetUserData(appStorageDevice_
     return pDevice->pUserData;
 }
 
-INCLUDE_ASM(appStorageDataGetPtr);
+s64 appStorageDataGetPtr(appStorageData *pData)
+{
+    return pData->pBuffer;
+}
+
 s32 appStorageDataGetSize(appStorageData * pParam)
 {
     return pParam->size;
@@ -254,13 +259,123 @@ void appStorageReadEnd(appResrcFieldTexTask *pTask)
 }
 
 INCLUDE_ASM(appStorageListWorkRelease);
+#ifdef NON_MATCHING
+// 57/116 words differ
+s64 appStorageMountCalc(gfdTask *pTask)
+{
+    s32 *pFlags = (s32 *)pTask->workData;
+    iitem_s *pItem = list_getHead(*(ilist_s **)appStorage);
+    s32 lastResult = 0;
+    s64 ret = -1;
+
+    if (pItem == NULL)
+    {
+        return 0;
+    }
+    for (;;)
+    {
+        appStorageMountList *pMount = (appStorageMountList *)list_getParentList(pItem);
+        s32 flags = pMount->flags;
+
+        if (flags & 0x20000)
+        {
+            pMount->flags = (flags & 0xFFFDFFFD) | 2;
+            appStorageMountBegin(pMount->pDevice);
+            flags = pMount->flags;
+        }
+        if (flags & 2)
+        {
+            s32 result = appStorageMountPoll(pMount->pDevice);
+
+            if (result == 0)
+            {
+                ret = 0;
+                break;
+            }
+            *pFlags = (result == 1) ? 1 : 0x80000000;
+            lastResult = result;
+            pMount->flags &= ~2;
+            if (result == -1)
+            {
+                break;
+            }
+        }
+        pItem = pItem->pNext;
+        if (pItem == NULL)
+        {
+            if (lastResult == 0)
+            {
+                ret = 0;
+            }
+            break;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM(appStorageMountCalc);
+#endif
+
 void appFreeWorkDataA(gfdTask *pTask)
 {
     gfdMemFree(pTask->workData);
 }
 
+#ifdef NON_MATCHING
+// 7/56 words differ
+s64 appStorageStartupCalc(gfdTask *pTask)
+{
+    s32 *pFlags = (s32 *)pTask->workData;
+    iitem_s *pItem = list_getHead(*(ilist_s **)appStorage);
+    s32 lastResult = 0;
+    s64 ret = -1;
+
+    if (pItem == NULL)
+    {
+        return 0;
+    }
+    for (;;)
+    {
+        appStorageMountList *pMount = (appStorageMountList *)list_getParentList(pItem);
+        s32 flags = pMount->flags;
+
+        if (flags & 0x40000)
+        {
+            pMount->flags = (flags & 0xFFFBFFFB) | 4;
+            appStorageStartupBegin(pMount->pDevice);
+            flags = pMount->flags;
+        }
+        if (flags & 4)
+        {
+            s32 result = appStorageStartupPoll(pMount->pDevice);
+
+            if (result == 0)
+            {
+                return 0;
+            }
+            *pFlags = (result == 1) ? 1 : 0x80000000;
+            lastResult = result;
+            pMount->flags &= ~4;
+            if (result == -1)
+            {
+                return ret;
+            }
+        }
+        pItem = pItem->pNext;
+        if (pItem == NULL)
+        {
+            if (lastResult == 0)
+            {
+                return 0;
+            }
+            return -1;
+        }
+    }
+}
+#else
 INCLUDE_ASM(appStorageStartupCalc);
+#endif
+
 INCLUDE_ASM(appStorageStartupRelease);
 INCLUDE_ASM(appStorageSlotLoadCalc);
 void appStorageSlotSaveRelease(appStorageSlotSaveReleaseTask *pTask)
@@ -280,10 +395,55 @@ void appFreeBuffer48(appFreeBufferTask *pTask)
     gfdMemFree((void *)pTask->pBuffer);
 }
 
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 appSaveDataCreateBufferEx(s64 a1, u32 *pSize)
+{
+    s64 size = 0;
+    s64 result = appSaveDataSerialize(&size);
+
+    *pSize = size;
+    return result;
+}
+#else
 INCLUDE_ASM(appSaveDataCreateBufferEx);
+#endif
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 appSaveDataParseBufferAndRefresh(s64 a1, s64 a2, s64 a3)
+{
+    appSaveDataParse(a2 - 4, (s32)a3);
+    return appCueTableUpdateFlags((appResrcHold *)*datGlobalGameDataPtr);
+}
+#else
 INCLUDE_ASM(appSaveDataParseBufferAndRefresh);
+#endif
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 appSaveDataCreateSystemBufferEx(s64 a1, u32 *pSize)
+{
+    s64 size = 0;
+    s64 result = appSaveDataSerializeSystem(&size);
+
+    *pSize = size;
+    return result;
+}
+#else
 INCLUDE_ASM(appSaveDataCreateSystemBufferEx);
+#endif
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 gameBufferReleaseFromPayload(s64 a1, s64 a2, s64 a3)
+{
+    return appSaveDataParseSystem(a2 - 4, (s32)a3);
+}
+#else
 INCLUDE_ASM(gameBufferReleaseFromPayload);
+#endif
+
 INCLUDE_ASM(pack_global_save_data);
 INCLUDE_ASM(appSaveDataPackGlobal);
 INCLUDE_ASM(saveDataCreatePack);

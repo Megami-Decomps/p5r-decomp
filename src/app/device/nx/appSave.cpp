@@ -8,6 +8,7 @@
 #include "app/unknown/gfdRsdx.h"
 #include "app/device/nx/savedata/appSave_3.h"
 #include "lib/nn/gfx/detail.h"
+#include "lib/needle/nxOs.h"
 
 void saveDataInitHeader(saveDataHeaderInit *pHeader)
 {
@@ -32,18 +33,53 @@ bool appSaveDataHeaderIsValid(appSaveDataSaveHeader *pHeader, u64 size)
 }
 
 INCLUDE_ASM(nxSaveHeaderVerify);
-INCLUDE_ASM(appSaveDataHeaderGetDataOffset);
-INCLUDE_ASM(appSaveSrcGetPayloadSize);
+s64 appSaveDataHeaderGetDataOffset(nxSavedataBlock *pBlock)
+{
+    return (u16)pBlock->headerSize;
+}
+
+s64 appSaveSrcGetPayloadSize(saveDataHeaderBodySize *pHeader)
+{
+    return (u32)pHeader->bodySize;
+}
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 appSaveDataHeaderGetData(nxSavedataBlock *pBlock)
+{
+    s64 base = (s64)pBlock;
+    return base + (u16)pBlock->headerSize;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetData);
+#endif
+
 INCLUDE_ASM(appSaveDataInflateEntry);
 s32 appSaveSrcIsSizeLimited(appSaveSourceFlags * a0)
 {
     return (a0->flags >> 1) & 1;
 }
 
-INCLUDE_ASM(appSaveSrcGetLimitOffset);
-INCLUDE_ASM(appSaveSrcGetLimitSize);
+s64 appSaveSrcGetLimitOffset(saveDataHeaderCompressedSize *pHeader)
+{
+    return (u32)pHeader->compressedSize;
+}
+
+s64 appSaveSrcGetLimitSize(nxSavedataBlock *pBlock)
+{
+    return (u32)pBlock->tailSize;
+}
+
+#ifdef NON_MATCHING
+// 1/3 words differ
+s64 appSaveDataHeaderGetBody(nxSavedataBlock *pBlock)
+{
+    return (s64)pBlock + (u16)pBlock->headerSize;
+}
+#else
 INCLUDE_ASM(appSaveDataHeaderGetBody);
+#endif
+
 void saveDataSetHeaderBodySize(nxSavedataBlock *pBlock, s32 size)
 {
     pBlock->payloadSize = size;
@@ -131,14 +167,34 @@ s32 appSaveSrcGetParam(saveDataHeaderCrc *pHeader)
     return pHeader->crc;
 }
 
-INCLUDE_ASM(saveDataSetHeaderTimestamp);
-INCLUDE_ASM(appSaveSrcGetId);
+void saveDataSetHeaderTimestamp(saveDataHeaderTimestamp *pHeader, s64 timestamp)
+{
+    pHeader->timestamp = timestamp;
+}
+
+s64 appSaveSrcGetId(saveDataHeaderTimestamp *pHeader)
+{
+    return pHeader->timestamp;
+}
+
 INCLUDE_ASM(saveDataSetHeaderTitle);
-INCLUDE_ASM(appSaveSrcGetTitle);
+s64 appSaveSrcGetTitle(s64 headerAddr)
+{
+    return headerAddr + 32;
+}
+
 INCLUDE_ASM(saveDataSetHeaderSubtitle);
-INCLUDE_ASM(appSaveSrcGetSubTitle);
+s64 appSaveSrcGetSubTitle(s64 headerAddr)
+{
+    return headerAddr + 160;
+}
+
 INCLUDE_ASM(saveDataSetHeaderDetail);
-INCLUDE_ASM(appSaveSrcGetDescription);
+s64 appSaveSrcGetDescription(s64 headerAddr)
+{
+    return headerAddr + 288;
+}
+
 s32 appSaveSrcGetFlagA(appSaveSourceFlagA *pSrc)
 {
     return (s8)pSrc->flag;
@@ -247,7 +303,11 @@ NOINLINE bool appSaveDataHeaderIsEmpty(appSaveDataBufferHeader *pHeader)
 }
 
 INCLUDE_ASM(fldHeaderSetDigest);
-INCLUDE_ASM(appSaveDataHeaderGetIvPtr);
+s64 appSaveDataHeaderGetIvPtr(s64 headerAddr)
+{
+    return headerAddr + 16;
+}
+
 s64 appSaveDataHeaderGetIvSize(nxSavedataBlock *)
 {
     return 16;
