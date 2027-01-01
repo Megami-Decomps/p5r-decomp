@@ -230,9 +230,9 @@ INCLUDE_ASM(itfButtonGuideGetIconId);
 
 INCLUDE_ASM(itfButtonGuideGetMaskIconId);
 INCLUDE_ASM(appButtonGuideUpdateSpriteFlags);
-s64 fldPanelStampEntryUpdate(fldModelSlotLink *pLink)
+void *fldPanelStampEntryUpdate(fldGameData *pGame)
 {
-    return pLink->pNext;
+    return pGame->pTable;
 }
 
 s32 fldCameraInputGetState(fldRainBlockList *pList)
@@ -397,7 +397,7 @@ sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot)
 }
 
 
-s64 fldPanelStampEntryInit(fldModelSlotLink *pLink)
+void *fldPanelStampEntryInit(fldGameData *pGame)
 {
-    return pLink->pNext;
+    return pGame->pTable;
 }

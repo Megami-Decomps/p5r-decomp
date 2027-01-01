@@ -166,7 +166,7 @@ OFFSET_ASSERT(appSaveReadState, state, 36);
 typedef struct appSerialFieldCopyAndCloseCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyAndCloseCtx;
 SIZE_ASSERT(appSerialFieldCopyAndCloseCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyAndCloseCtx, unk0, 0);
@@ -176,7 +176,7 @@ OFFSET_ASSERT(appSerialFieldCopyAndCloseCtx, pFieldSource, 8);
 typedef struct appSerialFieldCopyByTypeBCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyByTypeBCtx;
 SIZE_ASSERT(appSerialFieldCopyByTypeBCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyByTypeBCtx, unk0, 0);
@@ -186,7 +186,7 @@ OFFSET_ASSERT(appSerialFieldCopyByTypeBCtx, pFieldSource, 8);
 typedef struct appSerialFieldCopyByTypeCCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyByTypeCCtx;
 SIZE_ASSERT(appSerialFieldCopyByTypeCCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyByTypeCCtx, unk0, 0);
@@ -196,7 +196,7 @@ OFFSET_ASSERT(appSerialFieldCopyByTypeCCtx, pFieldSource, 8);
 typedef struct appSerialFieldCopyByTypeCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyByTypeCtx;
 SIZE_ASSERT(appSerialFieldCopyByTypeCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyByTypeCtx, unk0, 0);
@@ -206,7 +206,7 @@ OFFSET_ASSERT(appSerialFieldCopyByTypeCtx, pFieldSource, 8);
 typedef struct appSerialFieldCopyOrClearCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyOrClearCtx;
 SIZE_ASSERT(appSerialFieldCopyOrClearCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyOrClearCtx, unk0, 0);
@@ -216,7 +216,7 @@ OFFSET_ASSERT(appSerialFieldCopyOrClearCtx, pFieldSource, 8);
 typedef struct appSerialFieldCopyOrNotifyCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyOrNotifyCtx;
 SIZE_ASSERT(appSerialFieldCopyOrNotifyCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyOrNotifyCtx, unk0, 0);
@@ -226,11 +226,42 @@ OFFSET_ASSERT(appSerialFieldCopyOrNotifyCtx, pFieldSource, 8);
 typedef struct appSerialFieldCopyUnlessEndCtx_tag
 {
     u8 unk0[8]; ///< 0x0
-    s64 pFieldSource; ///< 0x8
+    appSerialFieldLookup *pFieldSource; ///< 0x8
 } appSerialFieldCopyUnlessEndCtx;
 SIZE_ASSERT(appSerialFieldCopyUnlessEndCtx, 16);
 OFFSET_ASSERT(appSerialFieldCopyUnlessEndCtx, unk0, 0);
 OFFSET_ASSERT(appSerialFieldCopyUnlessEndCtx, pFieldSource, 8);
+
+/// Size 0x8.
+class appSerialFieldLookup
+{
+public:
+    virtual ~appSerialFieldLookup();
+};
+SIZE_ASSERT(appSerialFieldLookup, 8);
+
+/// Size 0x18.
+class appSerialFieldParam
+{
+public:
+    u8 unk8[8]; ///< 0x8
+    u32 m_Id; ///< 0x10
+    u8 unk14[4]; ///< 0x14
+
+    virtual ~appSerialFieldParam();
+};
+SIZE_ASSERT(appSerialFieldParam, 24);
+OFFSET_ASSERT(appSerialFieldParam, unk8, 8);
+OFFSET_ASSERT(appSerialFieldParam, m_Id, 16);
+OFFSET_ASSERT(appSerialFieldParam, unk14, 20);
+
+/// Size 0x8.
+class appSerialFieldSourceBase
+{
+public:
+    virtual ~appSerialFieldSourceBase();
+};
+SIZE_ASSERT(appSerialFieldSourceBase, 8);
 
 /// Size 0x10.
 struct sub_1093D00_ret_t
@@ -264,21 +295,21 @@ OFFSET_ASSERT(sub_1093D00_ret_t_8_t_0_t, unk20, 32);
 
 extern "C" {
 s32 appSerialListWriteWithCallback(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyUnlessEnd(appSerialFieldCopyUnlessEndCtx *a0, u32 *a1);
+bool appSerialFieldCopyUnlessEnd(appSerialFieldCopyUnlessEndCtx *pCtx, appSerialFieldParam *pParam);
 sub_1093D00_ret_t *appSerialGetInstanceAbort(s64 a1);
 s32 appSerialReadBindAlpha(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyAndClose(appSerialFieldCopyAndCloseCtx *a0, u32 *a1);
+bool appSerialFieldCopyAndClose(appSerialFieldCopyAndCloseCtx *pCtx, appSerialFieldParam *pParam);
 s32 appSerialReadBindBeta(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyByType(appSerialFieldCopyByTypeCtx *a0, u32 *a1);
+bool appSerialFieldCopyByType(appSerialFieldCopyByTypeCtx *pCtx, appSerialFieldParam *pParam);
 void appSerialNoOp(s64 a0);
 s32 appSerialReadBindGamma(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyOrNotify(appSerialFieldCopyOrNotifyCtx *a0, u32 *a1);
+bool appSerialFieldCopyOrNotify(appSerialFieldCopyOrNotifyCtx *pCtx, appSerialFieldParam *pParam);
 s32 appSerialReadBindDelta(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyByTypeB(appSerialFieldCopyByTypeBCtx *a0, u32 *a1);
+bool appSerialFieldCopyByTypeB(appSerialFieldCopyByTypeBCtx *pCtx, appSerialFieldParam *pParam);
 s32 appSerialReadBindEpsilon(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyOrClear(appSerialFieldCopyOrClearCtx *a0, u32 *a1);
+bool appSerialFieldCopyOrClear(appSerialFieldCopyOrClearCtx *pCtx, appSerialFieldParam *pParam);
 s32 appSerialReadBindZeta(s64 a0, appSaveReadState *a1);
-s64 appSerialFieldCopyByTypeC(appSerialFieldCopyByTypeCCtx *a0, u32 *a1);
+bool appSerialFieldCopyByTypeC(appSerialFieldCopyByTypeCCtx *pCtx, appSerialFieldParam *pParam);
 extern s64(*appSerialWriteHandlerAlpha)(void *, u32 *) HIDDEN;
 extern s64(*appSerialReadHandlerAlpha)(void *, u32 *) HIDDEN;
 extern s64(*appSerialReadHandlerBeta)(void *, u32 *) HIDDEN;

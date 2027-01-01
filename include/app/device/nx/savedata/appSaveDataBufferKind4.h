@@ -48,7 +48,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(s64 a0, u64 a1);
+    virtual appSaveDataBufferKind4 *SetBuffer(s64 pBuffer, u64 size);
     virtual s64 GetValue();
     virtual s64 GetSize();
     virtual bool Read();
@@ -69,5 +69,5 @@ public:
 };
 
 extern "C" {
-s64 appDeviceCompareEntryKey(appEntryKeyLeft *a0, appEntryKeyRight *a1);
+s32 appDeviceCompareEntryKey(appEntryKeyLeft *pLeft, appEntryKeyRight *pRight);
 }

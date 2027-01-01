@@ -182,7 +182,8 @@ OFFSET_ASSERT(fldAppDataSlot, pCallback, 24);
 /// Size 0x188.
 typedef struct fldGameData_tag
 {
-    u8 unk0[48]; ///< 0x0
+    u8 unk0[40]; ///< 0x0
+    void *pTable; ///< 0x28
     u8 *pFlags; ///< 0x30
     u8 unk38[332]; ///< 0x38
     u8 isEnabled; ///< 0x184
@@ -190,6 +191,7 @@ typedef struct fldGameData_tag
 } fldGameData;
 SIZE_ASSERT(fldGameData, 392);
 OFFSET_ASSERT(fldGameData, unk0, 0);
+OFFSET_ASSERT(fldGameData, pTable, 40);
 OFFSET_ASSERT(fldGameData, pFlags, 48);
 OFFSET_ASSERT(fldGameData, unk38, 56);
 OFFSET_ASSERT(fldGameData, isEnabled, 388);
@@ -344,7 +346,7 @@ extern "C" {
 #endif
 s32 fldPanelStampGetSize(s64 a1, s64 a2);
 void fldPanelStampGetCount(s64 a0, s32 a1, s16 a2);
-void fldPanelStampTableGetEntry(s64 a1, s64 a2);
+void fldPanelStampTableGetEntry(void *pTable, void *pDst);
 #ifdef __cplusplus
 s64 fldPanelStampTableInit(gameSlotPool *a0, s64 a1);
 #else
@@ -359,11 +361,7 @@ s64 fldPanelStampTableLoad(void *a0, s64 a1);
 void fldPanelStampTableFree(s64 a0, s64 a1);
 s64 fldPanelStampTableSave(s64 a1);
 s64 fldPanelStampTableUpdate(s64 a1);
-#ifdef __cplusplus
-s64 fldPanelStampTableRebuild(gameSlotPool *a0);
-#else
-s64 fldPanelStampTableRebuild(void *a0);
-#endif
+s64 fldPanelStampTableRebuild(void *pPool, void *pBuf);
 s32 appInputCompareState(s64 a0, void *a1);
 s32 appInputCheckAllUnbound(s64 a1);
 void appInputInitDefaultTable(void);
@@ -386,7 +384,7 @@ s32 sprInputPadMaskToButtonId(s64 a1);
 s32 itfButtonGuideGetIconId(void *pIconTable, s32 padType, s32 index);
 s32 itfButtonGuideGetMaskIconId(s32 padType, u16 mask);
 s64 appButtonGuideUpdateSpriteFlags(appButtonGuideSprites *a0, appButtonGuideBase *a1);
-s64 fldPanelStampEntryUpdate(fldModelSlotLink *pLink);
+void *fldPanelStampEntryUpdate(fldGameData *pGame);
 s32 fldCameraInputGetState(fldRainBlockList *a0);
 void appButtonGuideCreate(void);
 s64 appButtonGuideDestroy(void);
@@ -406,7 +404,7 @@ s64 itfButtonGuideIconsLoad(itfButtonGuideIconSet *a0);
 s32 fldModelSlotGetId(s64 a1, s64 a2);
 s32 fldModelSlotLinkGetResId(fldModelSlotLink *pLink, s64 slot);
 sub_CDE5CC_ret_t *gfdGetAppObject(gfdAppCtx *pCtx, s64 slot);
-s64 fldPanelStampEntryInit(fldModelSlotLink *pLink);
+void *fldPanelStampEntryInit(fldGameData *pGame);
 extern u32 itfButtonGuideMaskIconOffsets[16] HIDDEN;
 extern u8 sprInputPadMaskToButtonIdJumpTable HIDDEN;
 extern void ***gameDialogVtblPtr HIDDEN;

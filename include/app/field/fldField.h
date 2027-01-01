@@ -131,6 +131,76 @@ typedef struct fldActionObj_tag
 SIZE_ASSERT(fldActionObj, 8);
 OFFSET_ASSERT(fldActionObj, pExt, 0);
 
+/// Size 0x10.
+typedef struct fldFieldLink_tag
+{
+    fldFieldNode *pNext; ///< 0x0
+    fldFieldNode *pPrev; ///< 0x8
+} fldFieldLink;
+SIZE_ASSERT(fldFieldLink, 16);
+OFFSET_ASSERT(fldFieldLink, pNext, 0);
+OFFSET_ASSERT(fldFieldLink, pPrev, 8);
+
+/// Size 0x70.
+typedef struct fldFieldNodeList_tag
+{
+    fldNodeAllocOps *pAllocOps; ///< 0x0
+    fldFieldLink head; ///< 0x8
+    s32 count; ///< 0x18
+    u8 unk1c[12]; ///< 0x1C
+    fldFieldNode *pSubHead; ///< 0x28
+    u8 unk30[64]; ///< 0x30
+} fldFieldNodeList;
+SIZE_ASSERT(fldFieldNodeList, 112);
+OFFSET_ASSERT(fldFieldNodeList, pAllocOps, 0);
+OFFSET_ASSERT(fldFieldNodeList, head, 8);
+OFFSET_ASSERT(fldFieldNodeList, count, 24);
+OFFSET_ASSERT(fldFieldNodeList, unk1c, 28);
+OFFSET_ASSERT(fldFieldNodeList, pSubHead, 40);
+OFFSET_ASSERT(fldFieldNodeList, unk30, 48);
+
+/// Size 0x78.
+typedef struct fldFieldNodeOwner_tag
+{
+    void *pVtbl; ///< 0x0
+    fldFieldNodeList list; ///< 0x8
+} fldFieldNodeOwner;
+SIZE_ASSERT(fldFieldNodeOwner, 120);
+OFFSET_ASSERT(fldFieldNodeOwner, pVtbl, 0);
+OFFSET_ASSERT(fldFieldNodeOwner, list, 8);
+
+/// Size 0x38.
+typedef struct fldFieldNode_tag
+{
+    fldFieldLink link; ///< 0x0
+    u8 marked; ///< 0x10
+    u8 unk11[3]; ///< 0x11
+    s32 lockCount; ///< 0x14
+    s32 id; ///< 0x18
+    s32 countA; ///< 0x1C
+    s32 countB; ///< 0x20
+    s16 targetId; ///< 0x24
+    u8 unk26[2]; ///< 0x26
+    void *pData; ///< 0x28
+    u16 state; ///< 0x30
+    u8 unk32[2]; ///< 0x32
+    s32 timer; ///< 0x34
+} fldFieldNode;
+SIZE_ASSERT(fldFieldNode, 56);
+OFFSET_ASSERT(fldFieldNode, link, 0);
+OFFSET_ASSERT(fldFieldNode, marked, 16);
+OFFSET_ASSERT(fldFieldNode, unk11, 17);
+OFFSET_ASSERT(fldFieldNode, lockCount, 20);
+OFFSET_ASSERT(fldFieldNode, id, 24);
+OFFSET_ASSERT(fldFieldNode, countA, 28);
+OFFSET_ASSERT(fldFieldNode, countB, 32);
+OFFSET_ASSERT(fldFieldNode, targetId, 36);
+OFFSET_ASSERT(fldFieldNode, unk26, 38);
+OFFSET_ASSERT(fldFieldNode, pData, 40);
+OFFSET_ASSERT(fldFieldNode, state, 48);
+OFFSET_ASSERT(fldFieldNode, unk32, 50);
+OFFSET_ASSERT(fldFieldNode, timer, 52);
+
 /// Size 0x20.
 typedef struct fldParticipant_tag
 {
@@ -257,9 +327,9 @@ s64 fldFieldAddOnceNode(void *a0, fldWaitCtx *a1);
 #endif
 s64 fldFieldAddTripleNode(btlFieldProcOwner *a0, fldRouteCtx *a1);
 #ifdef __cplusplus
-s64 fldFieldNewNode(btlFieldObjectGame *a0);
+fldFieldNode *fldFieldNewNode(btlFieldObjectGame *a0, fldFieldNodeOwner *pOwner);
 #else
-s64 fldFieldNewNode(void *a0);
+fldFieldNode *fldFieldNewNode(void *a0, fldFieldNodeOwner *pOwner);
 #endif
 #ifdef __cplusplus
 s64 fldFieldSelectFormation(btlFieldObjectGame *a0, btl::Package *a1, datUnit *a2);

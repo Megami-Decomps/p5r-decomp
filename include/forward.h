@@ -7269,6 +7269,7 @@ typedef struct cmpMiscBgRequest_tag cmpMiscBgRequest;
 typedef struct cmpMiscFullscreenTexture_tag cmpMiscFullscreenTexture;
 typedef struct cmpMiscMemberList_tag cmpMiscMemberList;
 typedef struct cmpMiscMemberSet_tag cmpMiscMemberSet;
+typedef struct cmpMiscMenuItem_tag cmpMiscMenuItem;
 typedef struct cmpMiscMenuLayout_tag cmpMiscMenuLayout;
 typedef struct cmpMiscMenuWork_tag cmpMiscMenuWork;
 typedef struct cmpMiscParamBlock_tag cmpMiscParamBlock;
@@ -9925,6 +9926,10 @@ typedef struct fldFbnFile_tag fldFbnFile;
 typedef struct fldFbnMaskHeader_tag fldFbnMaskHeader;
 typedef struct fldFbnPos_tag fldFbnPos;
 typedef struct fldFieldInfo_tag fldFieldInfo;
+typedef struct fldFieldLink_tag fldFieldLink;
+typedef struct fldFieldNodeList_tag fldFieldNodeList;
+typedef struct fldFieldNodeOwner_tag fldFieldNodeOwner;
+typedef struct fldFieldNode_tag fldFieldNode;
 typedef struct fldFieldObjAdd_tag fldFieldObjAdd;
 typedef struct fldFieldObjClear_tag fldFieldObjClear;
 typedef struct fldFieldObjCreate_tag fldFieldObjCreate;
@@ -14416,6 +14421,7 @@ typedef struct needleDrawParams_t needleDrawParams_t;
 typedef struct needleDrawParams_tag needleDrawParams;
 typedef struct needleDrawRange_tag needleDrawRange;
 typedef struct needleDrawResourceSet_tag needleDrawResourceSet;
+typedef struct needleDrawStateCache_tag needleDrawStateCache;
 typedef struct needleDrawStateImpl_tag needleDrawStateImpl;
 typedef struct needleDrawStateRef_tag needleDrawStateRef;
 typedef struct needleDrawState_tag needleDrawState;
@@ -14588,6 +14594,8 @@ typedef struct needleQueryObjectRtv_tag needleQueryObjectRtv;
 typedef struct needleQueryObjectSrv_tag needleQueryObjectSrv;
 typedef struct needleQueueParams_tag needleQueueParams;
 typedef struct needleRasterizerState_tag needleRasterizerState;
+typedef struct needleReceiverParams_tag needleReceiverParams;
+typedef struct needleReceiverPool_tag needleReceiverPool;
 typedef struct needleRecordFirst_tag needleRecordFirst;
 typedef struct needleRecordFourth_tag needleRecordFourth;
 typedef struct needleRecordSecond_tag needleRecordSecond;
@@ -14831,7 +14839,7 @@ typedef struct needleTlsfTreeHeap_tag needleTlsfTreeHeap;
 typedef struct needleTlsfTreeNode_tag needleTlsfTreeNode;
 typedef struct needleTlsf_tag needleTlsf;
 typedef struct needleUniformBlockRef_tag needleUniformBlockRef;
-typedef struct needleVertexBufferRef_tag needleVertexBufferRef;
+typedef struct needleVertexBufferObject_tag needleVertexBufferObject;
 typedef struct needleVertexCommandList_tag needleVertexCommandList;
 typedef struct needleVertexContext_tag needleVertexContext;
 typedef struct needleVertexDeclarationObject_tag needleVertexDeclarationObject;
@@ -16316,6 +16324,9 @@ class appSavedataStreamDeflate;
 class appSavedataStreamInflate;
 class appScheduleSaveRecord;
 class appScheduleSaveTable;
+class appSerialFieldLookup;
+class appSerialFieldParam;
+class appSerialFieldSourceBase;
 class appShopSave;
 class appSkillCardSave;
 class appSoundAppData;
@@ -17610,6 +17621,7 @@ namespace hh { namespace needle { namespace ImplDX11 { class PixelShader; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class PredicationObjectContainerDX11; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class RenderTargetView; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class RenderingDeviceContextDX11; } } }
+namespace hh { namespace needle { namespace ImplDX11 { struct RenderingDeviceContextImpl; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class RenderingDeviceDX11; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class ShaderMaterialContainerDX11Impl; } } }
 namespace hh { namespace needle { namespace ImplDX11 { class StreamingTexture; } } }
@@ -17722,6 +17734,7 @@ namespace movie { class MediaData; }
 typedef class needleRefBody_tag needleRefBody;
 class needleRenderContext;
 typedef class needleSyncMemoryDescriptor_tag needleSyncMemoryDescriptor;
+typedef class needleVertexBufferRef_tag needleVertexBufferRef;
 typedef class netDataStorePostJobBase_tag netDataStorePostJobBase;
 class netWrapperBuffer;
 class netWrapperItemList;

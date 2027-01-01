@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ImplDX11/RenderingDeviceContextDX11.h"
 #include "lib/needle/needle/ResourceArray.h"
 
 namespace hh { namespace needle { 
@@ -631,6 +632,20 @@ OFFSET_ASSERT(needleDrawResourceSet, pResourceEntries, 40);
 OFFSET_ASSERT(needleDrawResourceSet, resourceEntryCount, 48);
 OFFSET_ASSERT(needleDrawResourceSet, pStageTable, 80);
 
+/// Size 0x3820.
+typedef struct needleDrawStateCache_tag
+{
+    u8 unk0[14352]; ///< 0x0
+    s64 pPendingCommand; ///< 0x3810
+    s32 pendingCount; ///< 0x3818
+    u8 unk381c[4]; ///< 0x381C
+} needleDrawStateCache;
+SIZE_ASSERT(needleDrawStateCache, 14368);
+OFFSET_ASSERT(needleDrawStateCache, unk0, 0);
+OFFSET_ASSERT(needleDrawStateCache, pPendingCommand, 14352);
+OFFSET_ASSERT(needleDrawStateCache, pendingCount, 14360);
+OFFSET_ASSERT(needleDrawStateCache, unk381c, 14364);
+
 /// Size 0x368.
 typedef struct needleDrawStateImpl_tag
 {
@@ -882,20 +897,30 @@ OFFSET_ASSERT(needleStateKeyPass, stateExtra, 8);
 /// Size 0x16B8.
 typedef struct needleStateKeyReceiver_tag
 {
-    u8 pVtbl[1984]; ///< 0x0
-    s64 stateBits; ///< 0x7C0
-    s64 stateExtra; ///< 0x7C8
-    u8 stateMask[3808]; ///< 0x7D0
-    s32 dirtyFlags; ///< 0x16B0
-    u8 dirtyFlagsExt[4]; ///< 0x16B4
+    u8 unk0[8]; ///< 0x0
+    needleDrawStateCache *pDrawState; ///< 0x8
+    u8 unk10[1872]; ///< 0x10
+    u32 dirtyFlags; ///< 0x760
+    u8 unk764[28]; ///< 0x764
+    needleReceiverPool pool; ///< 0x780
+    needleRenderStateOutPair renderState; ///< 0x7A0
+    needleBitMask bitMask; ///< 0x7B0
+    u8 unk7c0[232]; ///< 0x7C0
+    needleReceiverParams params; ///< 0x8A8
+    u8 unk8b0[3592]; ///< 0x8B0
 } needleStateKeyReceiver;
 SIZE_ASSERT(needleStateKeyReceiver, 5816);
-OFFSET_ASSERT(needleStateKeyReceiver, pVtbl, 0);
-OFFSET_ASSERT(needleStateKeyReceiver, stateBits, 1984);
-OFFSET_ASSERT(needleStateKeyReceiver, stateExtra, 1992);
-OFFSET_ASSERT(needleStateKeyReceiver, stateMask, 2000);
-OFFSET_ASSERT(needleStateKeyReceiver, dirtyFlags, 5808);
-OFFSET_ASSERT(needleStateKeyReceiver, dirtyFlagsExt, 5812);
+OFFSET_ASSERT(needleStateKeyReceiver, unk0, 0);
+OFFSET_ASSERT(needleStateKeyReceiver, pDrawState, 8);
+OFFSET_ASSERT(needleStateKeyReceiver, unk10, 16);
+OFFSET_ASSERT(needleStateKeyReceiver, dirtyFlags, 1888);
+OFFSET_ASSERT(needleStateKeyReceiver, unk764, 1892);
+OFFSET_ASSERT(needleStateKeyReceiver, pool, 1920);
+OFFSET_ASSERT(needleStateKeyReceiver, renderState, 1952);
+OFFSET_ASSERT(needleStateKeyReceiver, bitMask, 1968);
+OFFSET_ASSERT(needleStateKeyReceiver, unk7c0, 1984);
+OFFSET_ASSERT(needleStateKeyReceiver, params, 2216);
+OFFSET_ASSERT(needleStateKeyReceiver, unk8b0, 2224);
 
 /// Size 0x10.
 typedef struct needleStateKeySrc_tag

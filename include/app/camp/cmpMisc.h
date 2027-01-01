@@ -68,6 +68,28 @@ OFFSET_ASSERT(cmpMiscMemberSet, marginY, 36);
 OFFSET_ASSERT(cmpMiscMemberSet, spacing, 40);
 OFFSET_ASSERT(cmpMiscMemberSet, kind, 44);
 
+/// Size 0x34.
+typedef struct cmpMiscMenuItem_tag
+{
+    u8 unk0[16]; ///< 0x0
+    f32 x; ///< 0x10
+    u8 unk14[8]; ///< 0x14
+    f32 y; ///< 0x1C
+    u8 unk20[8]; ///< 0x20
+    f32 rate; ///< 0x28
+    f32 start; ///< 0x2C
+    f32 end; ///< 0x30
+} cmpMiscMenuItem;
+SIZE_ASSERT(cmpMiscMenuItem, 52);
+OFFSET_ASSERT(cmpMiscMenuItem, unk0, 0);
+OFFSET_ASSERT(cmpMiscMenuItem, x, 16);
+OFFSET_ASSERT(cmpMiscMenuItem, unk14, 20);
+OFFSET_ASSERT(cmpMiscMenuItem, y, 28);
+OFFSET_ASSERT(cmpMiscMenuItem, unk20, 32);
+OFFSET_ASSERT(cmpMiscMenuItem, rate, 40);
+OFFSET_ASSERT(cmpMiscMenuItem, start, 44);
+OFFSET_ASSERT(cmpMiscMenuItem, end, 48);
+
 /// Size 0x798.
 typedef struct cmpMiscMenuLayout_tag
 {
@@ -609,11 +631,11 @@ extern "C" {
 #endif
 bool cmpMiscParamBlockUpdate(cmpMiscParamBlock *pBlock);
 s32 cmpMiscGetMenuItemFlag(void *a0, u16 a1);
-f32 cmpMiscGetMenuItemX(s64 a1, s64 a2);
-f32 cmpMiscGetMenuItemY(s64 a1, s64 a2);
-f32 cmpMiscGetMenuItemStart(s64 a0, u16 a1);
-f32 cmpMiscGetMenuItemEnd(s64 a0, u16 a1);
-f32 cmpMiscGetMenuItemRate(s64 a0, u16 a1);
+f32 cmpMiscGetMenuItemX(cmpMiscMenuItem *pItems, u16 idx);
+f32 cmpMiscGetMenuItemY(cmpMiscMenuItem *pItems, u16 idx);
+f32 cmpMiscGetMenuItemStart(cmpMiscMenuItem *pItems, u16 idx);
+f32 cmpMiscGetMenuItemEnd(cmpMiscMenuItem *pItems, u16 idx);
+f32 cmpMiscGetMenuItemRate(cmpMiscMenuItem *pItems, u16 idx);
 f32 cmpMiscGetTableCount(s32 a0, u8 a1, u8 a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8, f32 a9);
 f32 cmpMiscGetTableString(s32 a0, u8 a1, u8 a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8, f32 a9);
 void cmpFlagDraw(cmpMiscParamBlock *a0, gfdTexture *a1);
@@ -637,7 +659,7 @@ char cmpMiscCheckTraestCost(void);
 s32 cmpMiscSetExit(void);
 s64 cmpMiscSetExitNoSE_0(void);
 bool cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos);
-s64 cmpMiscGetQuestFlagPtr(s64 a1);
+void *cmpMiscGetQuestFlagPtr(s32 idx);
 bool cmpMiscCheckQuestCond(s32 id, u16 kind);
 void cmpMiscSetQuestState(s32 id, u16 kind, u8 on);
 s64 cmpMiscGetTableEntry(s64 a1);
@@ -646,13 +668,13 @@ s32 evtEditorCheckClipboardCopyLatestCharaCamera(s64 a1);
 s32 cmpMiscGetQuestNum(s64 a1);
 s32 cmpMiscGetQuestStateValue(s64 id);
 s32 cmpMiscIsQuestActive(s64 a1);
-s64 cmpMiscGetDataEntryPtr(s64 a1);
+void *cmpMiscGetDataEntryPtr(s32 idx);
 s32 cmpMiscGetDataCount(void);
 s32 cmpCommand_QUEST_OFFER(void);
 s32 cmpCommand_QUEST_END(void);
 s32 cmpCommand_QUEST_CHECK_OFFER(void);
 s32 cmpCommand_QUEST_CHECK_END(void);
-s64 fclScript_MISSION_GET_STATE(void);
+s32 fclScript_MISSION_GET_STATE(void);
 s64 fclScript_MISSION_SET_STATE(void);
 s64 fclScript_MISSION_GET_RANK(void);
 s64 fclScript_MISSION_UPDATE_EVERY_DAY(void);
@@ -700,9 +722,9 @@ s64 scrCommand_CHK_NEXT_SKILL_ADD(void);
 void cmpMiscCreateTable(void *pData, s32 size);
 char *cmpMiscGetPersonaParam(s32 no);
 s64 cmpMiscGetListEntryPtr(s64 a1);
-s64 cmpMiscGetConfigItem(s64 a1);
+void *cmpMiscGetConfigItem(s32 idx);
 s64 cmpMiscGetDetailEntryPtr(s64 a1);
-s64 cmpMiscGetQuestEntryPtr(s64 a1);
+void *cmpMiscGetQuestEntryPtr(s32 idx);
 cmpMisc_7EBEC0_ret_t *cmpMiscGetCalTable(void);
 s32 cmpMiscGetCalTableCount(void);
 s64 cmpMiscGetHelpEntryPtr(s64 a1);
@@ -711,7 +733,7 @@ s32 cmpMiscGetCalDayKind(s64 a1, s64 a2);
 s64 cmpMiscCreateEquipSortTable(void);
 s32 cmpMiscGetItemCategoryFlags(s64 category);
 s32 cmpMiscGetItemRecordSize(void);
-s64 cmpMiscGetItemCategoryEntries(s64 category);
+s64 cmpMiscGetItemCategoryEntries(s32 category);
 u32 cmpMiscGetItemCategoryCount(s64 category);
 void cmpMiscInitCategories(void);
 s64 cmpMiscGetEquipCategoryEntries(s64 category);
@@ -723,13 +745,13 @@ void cmpMiscGetMemberEquipTable(void *pTable);
 s32 cmpSkillCheckFlag(s64 a1);
 s16 *cmpGetShortTableEntry(s64 index);
 u32 cmpGetRecordCount(void);
-s64 cmpRecordGetEntryPtr(s64 a1);
-s64 cmpMiscGetBlockTableEntry(s64 a1);
+void *cmpRecordGetEntryPtr(s32 idx);
+void *cmpMiscGetBlockTableEntry(s32 idx);
 s32 cmpNameTableGetCount(void);
-cmpNameEntry *cmpNameTableGetEntryPtr(s64 a0);
-s64 cmpDataGetString(s64 a1);
+cmpNameEntry *cmpNameTableGetEntryPtr(s32 idx);
+void *cmpDataGetString(s32 idx);
 void *cmpGetCampData(void);
-s64 fclMoneyPanelGetValue(void);
+u32 fclMoneyPanelGetValue(void);
 gfdTask *cmpStartCheckPersonTask(gfdTask *result, u16 *a1, s16 a2, s16 a3, s16 a4);
 s64 cmpPersonaStatusProc(gfdTask *a0) HIDDEN;
 s64 fclMenuTaskDestroy(gfdTask *a0) HIDDEN;
