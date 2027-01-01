@@ -286,11 +286,9 @@ bool fldLocalCheckSupportMsgEnable(void)
 // 5/8 words differ
 void fldLocalSetSupportMsgEnable(char bEnable)
 {
-    fldLocalBtlEndFadeState *pState = &fldLocalStatus;
-    u32 flags = pState->flags;
-    pState->flags = (flags & ~1u) | ((bEnable & 1) == 0);
+    fldLocalStatus.flags &= ~1u;
+    fldLocalStatus.flags |= (bEnable & 1) == 0;
 }
-
 #else
 INCLUDE_ASM(fldLocalSetSupportMsgEnable);
 #endif
@@ -976,27 +974,28 @@ INCLUDE_ASM(fldLocalCheckATDungeon);
 
 INCLUDE_ASM(fldLocalCheckATDngFloorBit3);
 #ifdef NON_MATCHING
-// 18/40 words differ
+// 7/20 words differ
 u16 fldCmnGetATDngPack(u32 dngId)
 {
     fldLocal_B7FA00_ret_t *pTable = fldLocalGetATDngFloorTable(dngId);
-    u32 count = pTable->floorCount;
-    u32 i = 0;
-    u8 *pFloor = &pTable[2].unk5[1];
+    u32 floorCount = pTable->floorCount;
+    u32 i;
 
-    if (!count) {
+    if (floorCount == 0)
+    {
         return 0xFFFF;
     }
-    do {
-        if (*pFloor & 4) {
-            return i;
-        }
+    i = 0;
+    while ((pTable->floors[i].flags & 4) == 0)
+    {
         i++;
-        pFloor += 30;
-    } while (i < count);
-    return count - 1;
+        if (i >= floorCount)
+        {
+            return floorCount - 1;
+        }
+    }
+    return i;
 }
-
 #else
 INCLUDE_ASM(fldCmnGetATDngPack);
 #endif
@@ -1005,9 +1004,12 @@ INCLUDE_ASM(fldCmnGetATDngPack);
 // 2/20 words differ
 bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork)
 {
-    return (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1) != 0 && fldLocalClampATDngFloorId((u16)pWork->floorId) != 0;
+    if (fldLocalCheckATDungeon((fldLocalMainWorkView *)pWork) & 1)
+    {
+        return fldLocalClampATDngFloorId(pWork->floorId) != 0;
+    }
+    return false;
 }
-
 #else
 INCLUDE_ASM(fldLocalCheckATDngFloorActive);
 #endif
@@ -1294,31 +1296,28 @@ INCLUDE_ASM(fldLocalCheckDungeonCulling);
 INCLUDE_ASM(fldLocalCheckFieldCulling);
 INCLUDE_ASM(fldLocalCullingMeshSubmit);
 #ifdef NON_MATCHING
-// 13/28 words differ
+// 11/28 words differ
 _VmathVector3 *fldLocalPcUnitGet(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
-    fldMainWork_t *pWork;
-    gfdTask *pCamera;
+    fldLocalCameraControl *pCtrl;
     u32 mode;
-    bool bFree;
 
-    if (!pTask) {
-        return 0;
+    if (pTask != NULL)
+    {
+        pCtrl = (fldLocalCameraControl *)pTask->workData;
+        if (pCtrl->pCamTask == NULL)
+        {
+            return fldUnitGetSavePosition(&pCtrl->unit);
+        }
+        mode = fldCameraModeGet(pCtrl->pCamTask);
+        if (mode > 9 || ((1 << mode) & 0x230) == 0)
+        {
+            return fldUnitGetSavePosition(&pCtrl->unit);
+        }
     }
-    pWork = (fldMainWork_t *)pTask->workData;
-    pCamera = *(gfdTask **)&pWork->resource.q[1];
-    bFree = true;
-    if (pCamera) {
-        mode = fldCameraModeGet(pCamera);
-        bFree = mode > 9 || !((1 << mode) & 0x230);
-    }
-    if (bFree) {
-        return fldUnitGetSavePosition(&pWork->emyInfo.pc.unit);
-    }
-    return 0;
+    return NULL;
 }
-
 #else
 INCLUDE_ASM(fldLocalPcUnitGet);
 #endif

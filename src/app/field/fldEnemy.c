@@ -107,30 +107,28 @@ INCLUDE_ASM(fldEnemySetWaitAll);
 // 31/44 words differ
 void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
 {
-    if (!(bIn & 1))
+    if (bIn & 1)
     {
-        if (fadeUpdateStep() == 4)
+        if (pEnemy->flags & 0x40)
         {
-            fldFSMSetState(&pEnemy->fsm, 8);
+            if (fadeUpdateStep() == 4)
+            {
+                fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
+            }
+            fldFSMSetState(&pEnemy->fsm, 9);
         }
-        else
+        else if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8)
         {
-            fldFSMSetState(&pEnemy->fsm, 10);
+            fldFSMSetState(&pEnemy->fsm, 7);
         }
-        return;
     }
-    if (pEnemy->flags & 0x40)
+    else if (fadeUpdateStep() == 4)
     {
-        if (fadeUpdateStep() == 4)
-        {
-            fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
-        }
-        fldFSMSetState(&pEnemy->fsm, 9);
-        return;
+        fldFSMSetState(&pEnemy->fsm, 8);
     }
-    if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8)
+    else
     {
-        fldFSMSetState(&pEnemy->fsm, 7);
+        fldFSMSetState(&pEnemy->fsm, 10);
     }
 }
 #else
@@ -225,31 +223,21 @@ INCLUDE_ASM(fldEnemyCheckNearSymbol);
 char fldEnemyCheckFindRange(gfdTask *id, _VmathVector3 *pPos)
 {
     fldEnemyTable *pTable = (fldEnemyTable *)id->workData;
-    fldMainEnemySlot *pSlot = (fldMainEnemySlot *)&pTable->playerParty;
+    fldMainEnemySlot *pSlot;
     s32 remain = 20;
 
-    for (;; pSlot++)
+    for (pSlot = (fldMainEnemySlot *)&pTable->playerParty;
+         !fldUnitCheckValidAndFlagged((fldPartySlot *)pSlot) || (!(pSlot->unit.miscFlags & 1) &&
+         !(((s32(*)(fldMainEnemySlot *))fldEnemyCheckFuncTable[(u16)((fldEnemyCheckParam *)pSlot->unit.pEmyInfo)->funcIndex])(pSlot) & 1)) ||
+         !fldEmyMiscCheckViewArea((fldMainWork_t *)pTable, pPos, &pSlot->info);
+         pSlot++)
     {
-        if (fldUnitCheckValidAndFlagged((fldPartySlot *)pSlot))
-        {
-            bool bCheck = (pSlot->unit.miscFlags & 1) != 0;
-
-            if (!bCheck)
-            {
-                fldEnemyCheckParam *pParam = (fldEnemyCheckParam *)pSlot->unit.pEmyInfo;
-
-                bCheck = (((s32(*)(fldMainEnemySlot *))fldEnemyCheckFuncTable[(u16)pParam->funcIndex])(pSlot) & 1) != 0;
-            }
-            if (bCheck && fldEmyMiscCheckViewArea((fldMainWork_t *)pTable, pPos, &pSlot->info))
-            {
-                return 1;
-            }
-        }
-        if (--remain == 0)
+        if (!--remain)
         {
             return 0;
         }
     }
+    return 1;
 }
 #else
 INCLUDE_ASM(fldEnemyCheckFindRange);
@@ -392,29 +380,18 @@ INCLUDE_ASM(fldEnemyCheckLockOnEnable);
 #endif
 
 #ifdef NON_MATCHING
-// 17/40 words differ
+// 20/52 words differ
 bool fldEnemyCheckWalk(fldEmyInfo_t *pInfo)
 {
     fldEnemyAi *pAi = (fldEnemyAi *)pInfo;
     fldEnemyActiveFlags *pActive = (fldEnemyActiveFlags *)pAi->pParam;
+    fldEnemyAiParam *pParam;
 
-    if (fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo))
-    {
-        return false;
-    }
-    if (pAi->pParam && (pAi->pParam->checkId == 3 || pAi->pParam->checkId == 5))
-    {
-        return false;
-    }
-    if (pActive && (pActive->flags & 0x18))
-    {
-        return false;
-    }
-    if (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pInfo) & 1)
-    {
-        return false;
-    }
-    return ~fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo) & 1;
+    return !fldEmyMiscCheckDisable((fldEmyMiscModeUnit *)pInfo) &&
+           (!(pParam = pAi->pParam) || (pParam->checkId != 3 && pParam->checkId != 5)) &&
+           (!pActive || !(pActive->flags & 0x18)) &&
+           (fldEnemyCheckTable[(u16)pParam->checkId](pInfo) & 1) == 0 &&
+           (~fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pInfo) & 1);
 }
 #else
 INCLUDE_ASM(fldEnemyCheckWalk);

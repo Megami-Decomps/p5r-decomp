@@ -15,7 +15,6 @@ btl::event::CutsceneCmd_Cam_upshot::CutsceneCmd_Cam_upshot()
     m_fRotBase = 0.0f;
     m_nCameraIdx = 0;
 }
-
 #else
 INCLUDE_ASM(_ZN3btl5event22CutsceneCmd_Cam_upshotC1Ev);
 #endif

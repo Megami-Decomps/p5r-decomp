@@ -82,14 +82,18 @@ char fldScnChangeDungeonSync(void *pData)
 }
 
 #ifdef NON_MATCHING
-// 56/60 words differ
+// 9/60 words differ
 void fldProcCameraSetup(fldProcFadeState *pState)
 {
+    gfdCamera *pCamera;
     _VmathPoint3 eye;
     _VmathPoint3 target;
     _VmathVector3 up;
+    f32 width;
+    f32 height;
+    f32 angle;
 
-    gfdCamera *pCamera = gfdRenderGetSceneCamera(1);
+    pCamera = gfdRenderGetSceneCamera(1);
     eye.x = 0.0f;
     eye.y = 65.0f;
     eye.z = 140.0f;
@@ -102,13 +106,12 @@ void fldProcCameraSetup(fldProcFadeState *pState)
     gfdCameraMakeViewTransform(pCamera, &eye, &target, &up);
     gfdCameraSetNearClipPlane(pCamera, 10.0f);
     gfdCameraSetFarClipPlane(pCamera, 1000000.0f);
-    f32 width = (f32)gfdDeviceRenderGetScreenWidth();
-    s32 height = gfdDeviceRenderGetScreenHeight();
-    f32 halfAngle = j_atanf_got(((f32)height * 0.5f) / ((width * 0.5f) / 0.46631f));
-    gfdCameraSetFovy(pCamera, (halfAngle + halfAngle) * 57.296f);
+    width = (f32)gfdDeviceRenderGetScreenWidth();
+    height = (f32)gfdDeviceRenderGetScreenHeight();
+    angle = j_atanf_got((height * 0.5f) / ((width * 0.5f) / 0.46630767f));
+    gfdCameraSetFovy(pCamera, (angle + angle) * 57.29578f);
     pState->flags |= 0x800;
 }
-
 #else
 INCLUDE_ASM(fldProcCameraSetup);
 #endif

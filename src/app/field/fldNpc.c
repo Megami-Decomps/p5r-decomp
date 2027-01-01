@@ -105,7 +105,32 @@ void fldNpcCtrlPause(gfdTask *pNpc, bool bPause)
     }
 }
 
-INCLUDE_ASM(fldNpcCheckDataDivIndex);
+bool fldNpcCheckDataDivIndex(gfdTask *pTask, s32 id, s32 sub, s32 type, s32 mode, s32 flags)
+{
+    if (pTask != NULL)
+    {
+        fldNpcWork *pWork = (fldNpcWork *)pTask->workData;
+
+        if (pWork->dataDivId == id)
+        {
+            if (pWork->dataDivSub == sub)
+            {
+                if (pWork->dataDivType == type)
+                {
+                    if (pWork->dataDivMode == mode)
+                    {
+                        if (pWork->dataDivFlags == flags)
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
 INCLUDE_ASM(fldNpcReload);
 INCLUDE_ASM(fldNpcSetSuspend);
 INCLUDE_ASM(fldNpcCtrlRemoveAllResource);
@@ -203,6 +228,7 @@ bool fldNpcTakeFirstUpdate(gfdTask *pTask)
     }
     return result;
 }
+
 INCLUDE_ASM(fldNpcCheckAllReady);
 s64 fldNpcStateResume(gfdTask *pNpc)
 {
@@ -398,7 +424,37 @@ INCLUDE_ASM(fldNpcSetVisibleAll);
 INCLUDE_ASM(fldNpcSetRiskFlower);
 INCLUDE_ASM(fldNpcCtrlStopChaser);
 INCLUDE_ASM(fldNpcCtrlStartChaser);
+#ifdef NON_MATCHING
+// 21/28 words differ
+char fldNpcCtrlCheckChaseStat(gfdTask *id, u32 scriptID)
+{
+    if (id != NULL)
+    {
+        fldNpcWork *pWork = (fldNpcWork *)id->workData;
+        s64 num = pWork->queueNum;
+
+        if (num >= 1 && pWork->pSlotsMain != NULL)
+        {
+            s64 i;
+
+            for (i = 0; i < num; i++)
+            {
+                fldNpcSlot *pSlot = &pWork->pSlotsMain[i];
+
+                if (pSlot->pEntryData != NULL && (pSlot->flags & 0x400000000000000ull) == 0 &&
+                    pSlot->pResrcUnit->scriptId == scriptID)
+                {
+                    return (pSlot->flags >> 28) & 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM(fldNpcCtrlCheckChaseStat);
+#endif
+
 INCLUDE_ASM(fldNpcCtrlSetLookAt);
 INCLUDE_ASM(fldNpcCtrlPrgAnimCtrl);
 INCLUDE_ASM(fldNpcSetPathNode);

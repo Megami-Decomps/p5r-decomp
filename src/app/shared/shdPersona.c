@@ -149,18 +149,16 @@ INCLUDE_ASM(shdPersonaTaskSetScreenTexture);
 bool shdPersonaChkSkillSlotValid(shdPersonaSkillSlotTask *pTask)
 {
     shdPersonaStatusHandle *pStatus = (shdPersonaStatusHandle *)pTask->pState->pStatus;
-    shdPersonaSkillSlotInfo *pInfo;
+    bool bValid = false;
 
-    if (pStatus == NULL)
-    {
-        return false;
+    if (pStatus) {
+        shdPersonaSkillSlotInfo *pOwner = pStatus->pOwner;
+
+        if (pOwner->pNext && pOwner->flags && pOwner->isOpen) {
+            bValid = !(pOwner->attr & 0x80);
+        }
     }
-    pInfo = pStatus->pOwner;
-    if (pInfo->pNext == 0 || pInfo->flags == 0 || pInfo->isOpen == 0)
-    {
-        return false;
-    }
-    return (pInfo->attr & 0x80) == 0;
+    return bValid;
 }
 #else
 INCLUDE_ASM(shdPersonaChkSkillSlotValid);
@@ -371,10 +369,10 @@ gfdTask *shdPersonaLvUpStart(gfdTask *pParent)
 {
     gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
 
-    if (pTask == NULL)
-    {
+    if (!pTask) {
         void *pWork = gfdMemCalloc(1, 588);
-        return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))shdPersonaLvUpUpdate, NULL, (void (*)(gfdTask *))shdPersonaLvUpFree, pWork, NULL);
+
+        return gfdTaskStartCore(pParent, "SHD_PERSONA_LVUP_EFF", 16, 0, 0, 0, shdPersonaLvUpUpdate, NULL, shdPersonaLvUpFree, pWork, NULL);
     }
     return pTask;
 }
@@ -393,9 +391,10 @@ s64 shdPersonaLvUpFree(gfdTask * a0)
 s32 shdPersonaLvUpChkEnd(void)
 {
     gfdTask *pTask = gfdTaskFindByName("SHD_PERSONA_LVUP_EFF");
-    if (pTask != NULL)
-    {
+
+    if (pTask) {
         shdPersonaLvUpTaskWork *pWork = (shdPersonaLvUpTaskWork *)pTask->workData;
+
         return pWork->endFlags & 1;
     }
     return 1;
@@ -798,38 +797,36 @@ INCLUDE_ASM(fclCmbRootSetSlotEnable);
 INCLUDE_ASM(fldPersonaStatusArgCheckFlag);
 INCLUDE_ASM(fclPersonaPanelCheckInput);
 #ifdef NON_MATCHING
-// 28/44 words differ
+// 23/44 words differ
 bool fclPersonaStatusDrawCheckCancel(fclPersonaStatusDraw *pDraw)
 {
-    bool bCancel;
+    bool bCancel = false;
 
-    if (pDraw->pState != NULL)
-    {
+    if (pDraw->pState) {
         bCancel = fldPersonaStatusCheckCancel(pDraw->pState);
     }
-    else
-    {
-        bCancel = false;
-    }
-    if (pDraw->pParent != 0)
-    {
-        fldPersonaStatusPanelState *pChild;
+    if (pDraw->pParent) {
+        utlRefCounted2 *pChild;
 
-        cmpTaskRefGetChild(pDraw->pParent, &pChild);
-        if (!bCancel && pChild != NULL)
-        {
-            bCancel = fldPersonaStatusCheckCancel(pChild);
+        cmpTaskRefGetChild(pDraw->pParent, (u64 *)&pChild);
+        if (bCancel | (pChild == NULL)) {
+            bCancel |= pChild != NULL;
+        } else {
+            bCancel = fldPersonaStatusCheckCancel((fldPersonaStatusPanelState *)pChild);
         }
-        if (pChild != NULL)
-        {
-            utlRefCountedRelease((utlRefCounted2 *)pChild);
+        if (pChild) {
+            utlRefCountedRelease(pChild);
         }
     }
-    if (!bCancel && pDraw->pPanel != NULL)
     {
-        bCancel = fclPersonaStatusChkCancel(pDraw->pPanel);
+        fclPersonaStatusPanel *pPanel = pDraw->pPanel;
+        bool bResult = bCancel | (pPanel != NULL);
+
+        if (!bCancel && pPanel) {
+            bResult = fclPersonaStatusChkCancel(pPanel);
+        }
+        return bResult;
     }
-    return bCancel;
 }
 #else
 INCLUDE_ASM(fclPersonaStatusDrawCheckCancel);

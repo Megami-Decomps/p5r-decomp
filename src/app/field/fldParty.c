@@ -83,6 +83,7 @@ void fldPartyClearCoverState(gfdTask *pTask)
         }
     }
 }
+
 void fldPartyNop()
 {
 }
@@ -98,6 +99,7 @@ void fldPartySyncCoverState(gfdTask *pTask)
         }
     }
 }
+
 INCLUDE_ASM(fldPartyReqFrameOut);
 INCLUDE_ASM(fldPartySetFsmDefault);
 INCLUDE_ASM(fldPartyFsmRestart);
@@ -372,6 +374,7 @@ s32 accessRun(fldPartyAccessRunState *pState, f32 deltaTime)
     }
     return 0;
 }
+
 s32 accessExit(fldPartyTaskWork *pWork)
 {
     if (fldLocalCheckTaskRun(pWork->pTask, pWork->taskUid) & 1)
@@ -417,7 +420,41 @@ s32 coverExit(fldPartySlotUnit *pUnit)
 
 INCLUDE_ASM(coverTrans);
 INCLUDE_ASM(behindEntry);
+#ifdef NON_MATCHING
+// 34/52 words differ
+s32 behindRun(fldPartyBehindState *pState, f32 deltaTime)
+{
+    fldPartyBehindWork *pWork = pState->pCurWork;
+    f32 offset = pWork->offset;
+    fldPartyMgr *pMgr = pState->pMainWork;
+    _VmathVector3 *pPos;
+    _VmathPoint3 eye;
+    _VmathPoint3 look;
+    _VmathVector3 dir;
+
+    if (offset >= 0.16666667f)
+    {
+        pPos = &pWork->dstVec;
+    }
+    else
+    {
+        offset += deltaTime;
+        pWork->offset = offset;
+        fldVec3Modulate(&dir, fldCalcRateDec(offset, 0.0f, 0.16666667f), &pWork->srcVec, &pWork->dstVec);
+        pPos = &dir;
+    }
+    fldUnitSetPosition((fldUnit_t *)pState, pPos);
+    fldCameraGetPoint(pMgr->pCameraTask, &eye, &look);
+    dir.x = look.x - eye.x;
+    dir.y = look.y - eye.y;
+    dir.z = look.z - eye.z;
+    fldUnitGetRotation((fldUnit_t *)pState);
+    return 0;
+}
+#else
 INCLUDE_ASM(behindRun);
+#endif
+
 s32 behindExit(fldPartySlotUnit *pUnit)
 {
     fldPartyExitWork *pState = pUnit->pState;
@@ -428,7 +465,35 @@ s32 behindExit(fldPartySlotUnit *pUnit)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 28/40 words differ
+s32 behindTrans(fldPartyBehindState *pState)
+{
+    fldUnit_t *pUnit;
+
+    if (!(pState->pCurWork->offset >= 0.16666667f))
+    {
+        return -1;
+    }
+    pUnit = &pState->pMainWork->pcUnit;
+    if (fldPCCheckCoverMoved((fldPCInfo_t *)pUnit) & 1)
+    {
+        return 1;
+    }
+    if (fldPCIsStealth((fldPCStealthWork *)pUnit) & 1)
+    {
+        return -1;
+    }
+    if (!fldPCCheckFrameOut((fldPCHiddenWork *)pUnit))
+    {
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM(behindTrans);
+#endif
+
 INCLUDE_ASM(fldPartyStartRunEffect);
 s32 fldPartyNoopInit(void)
 {

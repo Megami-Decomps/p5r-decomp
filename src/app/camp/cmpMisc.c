@@ -38,7 +38,40 @@ INCLUDE_ASM(cmpMiscGetMenuItemRate);
 INCLUDE_ASM(cmpMiscGetTableCount);
 INCLUDE_ASM(cmpMiscGetTableString);
 INCLUDE_ASM(cmpFlagDraw);
+#ifdef NON_MATCHING
+// 52/68 words differ
+f32 cmpDrawStatusSpr(s32 statusId, u32 color, u8 alpha, f32 x, f32 y, f32 depth, f32 scale, f32 rotate)
+{
+    sprWork_s *pSpr = cmpCmnGetSpr(0);
+    s32 index = statusId;
+    u32 spriteId;
+    f32 width;
+    f32 halfWidth;
+    f32 height;
+
+    if (datPersonaCheckSkillFlag())
+    {
+        switch (statusId)
+        {
+        case 2:
+            index = 31;
+            break;
+        case 18:
+            index = 32;
+            break;
+        }
+    }
+    spriteId = CMP_STATUS_SPR_IDS[index];
+    width = j_cmpSpriteScreenX(pSpr, spriteId);
+    halfWidth = width * 0.5f;
+    height = cmpDrawSprGetHeight(pSpr, spriteId);
+    j_cmpDrawScreenSprite(pSpr, spriteId, color >> 24, color >> 16, color >> 8, alpha, halfWidth + x, height * 0.5f + y, depth, scale, scale, rotate);
+    return width;
+}
+#else
 INCLUDE_ASM(cmpDrawStatusSpr);
+#endif
+
 #ifdef NON_MATCHING
 // 19/28 words differ
 f32 cmpGetStatusSprWidth(s64 statusId)
@@ -409,7 +442,7 @@ void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *pEffect)
         pWork->startFlag = 0;
         pWork->alphaStart = -170.0f;
         pWork->alphaEnd = -500.0f;
-        pWork->flags = (flags & ~6u) | 4;
+        pWork->flags = (flags & ~6) | 4;
         pWork->scaleX = 70.0f;
         pWork->scaleY = 70.0f;
     }
