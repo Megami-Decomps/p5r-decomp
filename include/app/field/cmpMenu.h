@@ -159,7 +159,7 @@ typedef struct cmpMenuSlideWork_tag
     u8 unk0[39236]; ///< 0x0
     f32 slideTimer; ///< 0x9944
     f32 duration; ///< 0x9948
-    u8 unk994c[4]; ///< 0x994C
+    f32 slideOffset; ///< 0x994C
     s32 enabled; ///< 0x9950
     u8 unk9954[4]; ///< 0x9954
 } cmpMenuSlideWork;
@@ -167,7 +167,7 @@ SIZE_ASSERT(cmpMenuSlideWork, 39256);
 OFFSET_ASSERT(cmpMenuSlideWork, unk0, 0);
 OFFSET_ASSERT(cmpMenuSlideWork, slideTimer, 39236);
 OFFSET_ASSERT(cmpMenuSlideWork, duration, 39240);
-OFFSET_ASSERT(cmpMenuSlideWork, unk994c, 39244);
+OFFSET_ASSERT(cmpMenuSlideWork, slideOffset, 39244);
 OFFSET_ASSERT(cmpMenuSlideWork, enabled, 39248);
 OFFSET_ASSERT(cmpMenuSlideWork, unk9954, 39252);
 

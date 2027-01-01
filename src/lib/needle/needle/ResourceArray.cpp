@@ -346,7 +346,7 @@ s64 hh::needle::InsertListNode(needleListHead *pHead, needleListNode *pNode)
     if (next) {
         *next = (s64)pNode;
     }
-    *(s64 *)pNode->pPrev = (s64)pHead;
+    pNode->pPrev = (s64)pHead;
     pNode->pNext = (s64)next;
     pHead->pNext = (s64)pNode;
     return (s64)pHead;

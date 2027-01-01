@@ -58,7 +58,7 @@ s64 hh::needle::Rsdx11Shader::GetResource()
 
 s64 hh::needle::Rsdx11Shader::GetAllocator()
 {
-    return *(s64 *)unk110;
+    return m_Allocator;
 }
 
 INCLUDE_ASM(_ZN2hh6needle22nxOsTextureCopyMipDataEP24needleGfxDeviceSetup_taglll);

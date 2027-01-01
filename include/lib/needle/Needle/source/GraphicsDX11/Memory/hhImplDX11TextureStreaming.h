@@ -293,7 +293,8 @@ typedef struct needleTextureStreamingState_tag
     s64 pQueueHead; ///< 0x10
     s64 pQueueTail; ///< 0x18
     s64 pPending; ///< 0x20
-    u8 unk28[8]; ///< 0x28
+    s32 queueCount; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
     s64 budget; ///< 0x30
     u8 unk38[64]; ///< 0x38
     s64 pLoading; ///< 0x78
@@ -308,7 +309,8 @@ OFFSET_ASSERT(needleTextureStreamingState, unk8, 8);
 OFFSET_ASSERT(needleTextureStreamingState, pQueueHead, 16);
 OFFSET_ASSERT(needleTextureStreamingState, pQueueTail, 24);
 OFFSET_ASSERT(needleTextureStreamingState, pPending, 32);
-OFFSET_ASSERT(needleTextureStreamingState, unk28, 40);
+OFFSET_ASSERT(needleTextureStreamingState, queueCount, 40);
+OFFSET_ASSERT(needleTextureStreamingState, unk2c, 44);
 OFFSET_ASSERT(needleTextureStreamingState, budget, 48);
 OFFSET_ASSERT(needleTextureStreamingState, unk38, 56);
 OFFSET_ASSERT(needleTextureStreamingState, pLoading, 120);

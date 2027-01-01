@@ -156,7 +156,7 @@ bool appNetPeerList::IsOpen()
 
 s32 appNetPeerList::Open()
 {
-    *reinterpret_cast<s32 *>(m_bOpened) = 1;
+    m_bOpened = 1;
     return 0;
 }
 

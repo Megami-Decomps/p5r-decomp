@@ -388,14 +388,16 @@ typedef struct needleJobt_tag
 {
     u8 unk0[456]; ///< 0x0
     s32 state; ///< 0x1C8
-    u8 resultSlot[12]; ///< 0x1CC
+    u8 unk1cc[4]; ///< 0x1CC
+    u64 result; ///< 0x1D0
     s64 pFunc; ///< 0x1D8
     s64 funcArg; ///< 0x1E0
 } needleJobt;
 SIZE_ASSERT(needleJobt, 488);
 OFFSET_ASSERT(needleJobt, unk0, 0);
 OFFSET_ASSERT(needleJobt, state, 456);
-OFFSET_ASSERT(needleJobt, resultSlot, 460);
+OFFSET_ASSERT(needleJobt, unk1cc, 460);
+OFFSET_ASSERT(needleJobt, result, 464);
 OFFSET_ASSERT(needleJobt, pFunc, 472);
 OFFSET_ASSERT(needleJobt, funcArg, 480);
 

@@ -14,7 +14,7 @@ public:
     needleResource *m_pResourceB; ///< 0x18
     nn::gfx::detail::ShaderImpl<> m_Shader; ///< 0x20
     void *m_pContainer; ///< 0x108
-    u8 unk110[8]; ///< 0x110
+    s64 m_Allocator; ///< 0x110
 
     virtual s64 GetResource();
     virtual ~Rsdx11Shader();
@@ -27,7 +27,7 @@ OFFSET_ASSERT(hh::needle::Rsdx11Shader, m_pResourceA, 16);
 OFFSET_ASSERT(hh::needle::Rsdx11Shader, m_pResourceB, 24);
 OFFSET_ASSERT(hh::needle::Rsdx11Shader, m_Shader, 32);
 OFFSET_ASSERT(hh::needle::Rsdx11Shader, m_pContainer, 264);
-OFFSET_ASSERT(hh::needle::Rsdx11Shader, unk110, 272);
+OFFSET_ASSERT(hh::needle::Rsdx11Shader, m_Allocator, 272);
 
 extern "C" {
 extern void *hhNeedleResourceShaderGarbageList;

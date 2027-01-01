@@ -610,7 +610,8 @@ public:
     btlParticipateMark *m_pMark; ///< 0x7A20
     s64 m_pSubHolder; ///< 0x7A28
     s64 m_Modifier; ///< 0x7A30
-    u8 m_pModifierState[8]; ///< 0x7A38
+    u32 m_BaseAmount; ///< 0x7A38
+    u8 unk7a34[4]; ///< 0x7A3C
     s64 m_pNodeListVtbl; ///< 0x7A40
     s64 m_pListNext; ///< 0x7A48
     s64 m_pListPrev; ///< 0x7A50
@@ -757,7 +758,8 @@ OFFSET_ASSERT(btl::action::Participate, m_pSlot, 31256);
 OFFSET_ASSERT(btl::action::Participate, m_pMark, 31264);
 OFFSET_ASSERT(btl::action::Participate, m_pSubHolder, 31272);
 OFFSET_ASSERT(btl::action::Participate, m_Modifier, 31280);
-OFFSET_ASSERT(btl::action::Participate, m_pModifierState, 31288);
+OFFSET_ASSERT(btl::action::Participate, m_BaseAmount, 31288);
+OFFSET_ASSERT(btl::action::Participate, unk7a34, 31292);
 OFFSET_ASSERT(btl::action::Participate, m_pNodeListVtbl, 31296);
 OFFSET_ASSERT(btl::action::Participate, m_pListNext, 31304);
 OFFSET_ASSERT(btl::action::Participate, m_pListPrev, 31312);

@@ -626,7 +626,7 @@ fclVintageShopTask::~fclVintageShopTask()
         } while (i != 0);
     }
     m_unk68 = 0;
-    s64 *pEntryStatus = (s64 *)m_unk70;
+    s64 *pEntryStatus = &m_EntryState;
     if ((s32)*pEntryStatus >= 0)
     {
         if (m_unk78 && m_unk60)
@@ -650,7 +650,7 @@ fclVintageShopTask::~fclVintageShopTask()
         } while (j != 0);
     }
     m_unk48 = 0;
-    s64 *pRefStatus = (s64 *)m_unk50;
+    s64 *pRefStatus = &m_RefState;
     if ((s32)*pRefStatus >= 0)
     {
         if (m_unk58 && m_unk40)

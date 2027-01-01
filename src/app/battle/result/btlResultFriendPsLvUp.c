@@ -28,8 +28,7 @@ void btlResultFriendPsLvUpSetEndState(btlResultFriendPsLvUp *pLvUp)
 
 s32 btlResultFriendPsLvUpCheckRun(btlResultFriendPsLvUp *pLvUp)
 {
-    u16 *flags = (u16 *)pLvUp->pData->unk0;
-    return *flags & 1;
+    return pLvUp->pData->flags & 1;
 }
 
 void btlResultFriendPsLvUpRenderCallback(void *pData, btlResultFriendPsLvUpRenderArg *pRender)

@@ -32,7 +32,7 @@ void hh::needle::SystemMemoryFree(void *p)
 void hh::needle::HeapInitMeasureInfo(needleHeapMeasureInfo *info)
 {
     *info = needleHeapMeasureInfo();
-    hh::needle::GetAllocatableMemorySize((u64 *)info->pRemainSize);
+    hh::needle::GetAllocatableMemorySize(&info->remainSize);
 }
 
 #else
@@ -116,8 +116,8 @@ u64 hh::needle::HeapReserveSize(needleHeapReserveState *state, s64 size)
     if (!size || size < 0)
     {
         reserve = state->reserveSize;
-        avail = *(u64 *)state->pRemainSize - reserve;
-        if (*(u64 *)state->pRemainSize < reserve)
+        avail = state->remainSize - reserve;
+        if (state->remainSize < reserve)
         {
             avail = 0;
         }

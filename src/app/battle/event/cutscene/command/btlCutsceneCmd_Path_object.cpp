@@ -11,10 +11,7 @@ btl::event::CutsceneCmd_Path_object::CutsceneCmd_Path_object()
     m_type = 85;
     m_Speed = 1.0f;
     m_fStart = 0.0f;
-    m_ElapsedTime[0] = 0;
-    m_ElapsedTime[1] = 0;
-    m_ElapsedTime[2] = 0;
-    m_ElapsedTime[3] = 0;
+    m_ElapsedTime = 0.0f;
     m_fEnd = 0.0f;
     m_StateFlags[2] = 1;
     m_StateFlags[0] = 0;
@@ -114,7 +111,7 @@ void btl::event::CutsceneCmd_Path_object::AfterCall(btl::event::CutsceneCmdPacka
 {
     if (m_StateFlags[1] != 0 && m_StateFlags[3] == 0)
     {
-        Run(pPackage, *(f32 *)m_ElapsedTime);
+        Run(pPackage, m_ElapsedTime);
     }
     m_StateFlags[3] = 0;
 }

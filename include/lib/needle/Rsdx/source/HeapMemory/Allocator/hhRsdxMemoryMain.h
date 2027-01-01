@@ -531,7 +531,7 @@ OFFSET_ASSERT(needleHeapFixPool, poolSize, 400);
 /// Size 0x40.
 typedef struct needleHeapMeasureInfo_tag
 {
-    u8 pRemainSize[8]; ///< 0x0
+    u64 remainSize; ///< 0x0
     s64 requestHeaderSize; ///< 0x8
     s32 heapCount; ///< 0x10
     u8 flags[12]; ///< 0x14
@@ -541,7 +541,7 @@ typedef struct needleHeapMeasureInfo_tag
     s64 pHeapHeaders; ///< 0x38
 } needleHeapMeasureInfo;
 SIZE_ASSERT(needleHeapMeasureInfo, 64);
-OFFSET_ASSERT(needleHeapMeasureInfo, pRemainSize, 0);
+OFFSET_ASSERT(needleHeapMeasureInfo, remainSize, 0);
 OFFSET_ASSERT(needleHeapMeasureInfo, requestHeaderSize, 8);
 OFFSET_ASSERT(needleHeapMeasureInfo, heapCount, 16);
 OFFSET_ASSERT(needleHeapMeasureInfo, flags, 20);

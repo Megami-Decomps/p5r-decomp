@@ -6,7 +6,7 @@
 
 namespace btl { namespace event { 
 /// Size 0xD0.
-class alignas(16) CutsceneCmd_Path_object : public CutsceneCmd_Path
+class CutsceneCmd_Path_object : public CutsceneCmd_Path
 {
 public:
     u8 m_unk84[20]; ///< 0x84
@@ -18,10 +18,11 @@ public:
     u8 m_unkac[4]; ///< 0xAC
     f32 m_Speed; ///< 0xB0
     f32 m_fStart; ///< 0xB4
-    u8 m_ElapsedTime[4]; ///< 0xB8
+    f32 m_ElapsedTime; ///< 0xB8
     f32 m_fEnd; ///< 0xBC
     u8 m_StateFlags[4]; ///< 0xC0
     u8 m_bHasRotateNode; ///< 0xC4
+    u8 unkc5[11]; ///< 0xC5
 
     virtual ~CutsceneCmd_Path_object();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
@@ -46,6 +47,7 @@ OFFSET_ASSERT(btl::event::CutsceneCmd_Path_object, m_ElapsedTime, 184);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Path_object, m_fEnd, 188);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Path_object, m_StateFlags, 192);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Path_object, m_bHasRotateNode, 196);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Path_object, unkc5, 197);
 
 namespace btl { namespace tools { 
 /// Size 0xC8.

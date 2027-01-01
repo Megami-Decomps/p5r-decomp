@@ -1022,11 +1022,11 @@ public:
     s64 m_unk38; ///< 0x38
     fclVintageShopRefList *m_unk40; ///< 0x40
     s64 m_unk48; ///< 0x48
-    u8 m_unk50[8]; ///< 0x50
+    s64 m_RefState; ///< 0x50
     fclVintageShopListOwner *m_unk58; ///< 0x58
     fclVintageShopEntryList *m_unk60; ///< 0x60
     s64 m_unk68; ///< 0x68
-    u8 m_unk70[8]; ///< 0x70
+    s64 m_EntryState; ///< 0x70
     fclVintageShopAllocatorVtbl *m_unk78; ///< 0x78
 
     virtual u32 *dtor();
@@ -1046,11 +1046,11 @@ OFFSET_ASSERT(fclVintageShopTask, m_unk30, 48);
 OFFSET_ASSERT(fclVintageShopTask, m_unk38, 56);
 OFFSET_ASSERT(fclVintageShopTask, m_unk40, 64);
 OFFSET_ASSERT(fclVintageShopTask, m_unk48, 72);
-OFFSET_ASSERT(fclVintageShopTask, m_unk50, 80);
+OFFSET_ASSERT(fclVintageShopTask, m_RefState, 80);
 OFFSET_ASSERT(fclVintageShopTask, m_unk58, 88);
 OFFSET_ASSERT(fclVintageShopTask, m_unk60, 96);
 OFFSET_ASSERT(fclVintageShopTask, m_unk68, 104);
-OFFSET_ASSERT(fclVintageShopTask, m_unk70, 112);
+OFFSET_ASSERT(fclVintageShopTask, m_EntryState, 112);
 OFFSET_ASSERT(fclVintageShopTask, m_unk78, 120);
 #endif
 

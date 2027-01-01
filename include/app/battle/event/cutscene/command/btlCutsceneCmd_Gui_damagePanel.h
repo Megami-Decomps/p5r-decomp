@@ -10,8 +10,9 @@ class CutsceneCmd_Gui_damagePanel : public CutsceneCmd_Base
 {
 public:
     s32 m_Mode; ///< 0x58
-    u8 m_HpRate[4]; ///< 0x5C
+    f32 m_HpRate; ///< 0x5C
     f32 m_DamageValue; ///< 0x60
+    u8 unk64[4]; ///< 0x64
 
     virtual ~CutsceneCmd_Gui_damagePanel();
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const*a_pHeader);
@@ -24,6 +25,7 @@ SIZE_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_Mode, 88);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_HpRate, 92);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, m_DamageValue, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Gui_damagePanel, unk64, 100);
 
 extern "C" {
 extern const char *btlCutsceneCmdCamPanData HIDDEN;

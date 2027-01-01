@@ -10,7 +10,7 @@ namespace btl {
 class Damage : public Sprite
 {
 public:
-    u8 m_Value[4]; ///< 0x20
+    s32 m_Value; ///< 0x20
     s32 m_DigitCount; ///< 0x24
     u8 m_bActive; ///< 0x28
     u8 m_bReady; ///< 0x29

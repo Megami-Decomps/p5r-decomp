@@ -6,11 +6,13 @@
 /// Size 0x8.
 typedef struct btlResultFriendPsLvUpData_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u16 flags; ///< 0x0
+    u8 unk2[2]; ///< 0x2
     s32 lvUpType; ///< 0x4
 } btlResultFriendPsLvUpData;
 SIZE_ASSERT(btlResultFriendPsLvUpData, 8);
-OFFSET_ASSERT(btlResultFriendPsLvUpData, unk0, 0);
+OFFSET_ASSERT(btlResultFriendPsLvUpData, flags, 0);
+OFFSET_ASSERT(btlResultFriendPsLvUpData, unk2, 2);
 OFFSET_ASSERT(btlResultFriendPsLvUpData, lvUpType, 4);
 
 /// Size 0x20.

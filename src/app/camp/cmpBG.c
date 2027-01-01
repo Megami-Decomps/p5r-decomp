@@ -346,7 +346,7 @@ char cmpBGOutAnimeStart(cmpBGWork_t *pWork)
     }
     pWork->flags |= 0x400;
     pWork->saved = 0;
-    cmpEffectSpawnMisc((f32 *)pWork->unk3930, 1);
+    cmpEffectSpawnMisc(pWork->effectParts, 1);
     return 1;
 }
 

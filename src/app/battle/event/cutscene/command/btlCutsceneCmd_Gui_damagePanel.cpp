@@ -4,10 +4,7 @@
 
 btl::event::CutsceneCmd_Gui_damagePanel::CutsceneCmd_Gui_damagePanel()
 {
-    m_HpRate[0] = 0;
-    m_HpRate[1] = 0;
-    m_HpRate[2] = 0;
-    m_HpRate[3] = 0;
+    m_HpRate = 0.0f;
     m_DamageValue = 0.0f;
     m_type = 104;
     m_Mode = 0;
@@ -22,10 +19,9 @@ void btl::event::CutsceneCmd_Gui_damagePanel::Read(void *&a_pData, const btl::ev
 {
     ReadBaseData(a_pData);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_Mode, 4, 1);
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, m_HpRate, 4, 1);
-    f32 *pHpRate = reinterpret_cast<f32 *>(m_HpRate);
-    if (*pHpRate > -0.0001f && *pHpRate < 0.0001f) {
-        *pHpRate = 0.0f;
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_HpRate, 4, 1);
+    if (m_HpRate > -0.0001f && m_HpRate < 0.0001f) {
+        m_HpRate = 0.0f;
     }
     btl::event::CutsceneDataReader::ReadEndianAdjust32(a_pData, &m_DamageValue, 4, 1);
     if (m_DamageValue > -0.0001f && m_DamageValue < 0.0001f) {

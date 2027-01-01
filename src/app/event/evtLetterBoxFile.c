@@ -21,7 +21,7 @@ void evtFileWriteUIntPair(void *pBuffer, evtFileUIntPairWriteSrc *pFileUIntPairW
 
     pValue = pFileUIntPairWriteSrc->pSequenceFlags;
     index = 0;
-    evtMiscSetUInt32(pBuffer, &index, *(u32 *)pValue->unk0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pValue->first, endianType);
     evtMiscSetUInt32(pBuffer, &index, pValue->unk4, endianType);
 }
 

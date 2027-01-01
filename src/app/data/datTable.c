@@ -500,10 +500,9 @@ s32 datTableGetTalkInfoCount(void)
 datTableGroupHeader *datTableFindGroup(u32 groupId)
 {
     u16 key = groupId;
-    u16 *pHeader = (u16 *)datTableBase->unk0;
     u8 *pBase = (u8 *)datTableBase;
 
-    return (datTableGroupHeader *)j_bsearch_got(&key, pBase + pHeader[2], pHeader[0], 6, (s32(*)(const void *, const void *))datTableCompareIdFirst);
+    return (datTableGroupHeader *)j_bsearch_got(&key, pBase + datTableBase->groupOffset, datTableBase->groupCount, 6, (s32(*)(const void *, const void *))datTableCompareIdFirst);
 }
 
 datTableFlagEntry *datTableGetFlagEntry(u16 index)

@@ -5,7 +5,7 @@
 void btlBossBase::Initialize(btl::Package *pkg)
 {
     reinterpret_cast<btl::Boss *>(this)->btl::Boss::Initialize(pkg);
-    *reinterpret_cast<u32 *>(m_DamageRate) = 0x3E8F5C29;
+    m_DamageRate = 0.28f;
     pkg->m_Flags.LookAt = 0;
     pkg->m_Flags.Launcher = 0;
 }

@@ -7,7 +7,8 @@
 class appNetPeerList
 {
 public:
-    u8 m_bOpened[8]; ///< 0x8
+    s32 m_bOpened; ///< 0x8
+    u8 unk4[4]; ///< 0xC
     s64 m_pBuffer; ///< 0x10
     u8 m_PiaState[40]; ///< 0x18
     u8 m_bPiaReady; ///< 0x40
@@ -84,6 +85,7 @@ public:
 };
 SIZE_ASSERT(appNetPeerList, 4304);
 OFFSET_ASSERT(appNetPeerList, m_bOpened, 8);
+OFFSET_ASSERT(appNetPeerList, unk4, 12);
 OFFSET_ASSERT(appNetPeerList, m_pBuffer, 16);
 OFFSET_ASSERT(appNetPeerList, m_PiaState, 24);
 OFFSET_ASSERT(appNetPeerList, m_bPiaReady, 64);

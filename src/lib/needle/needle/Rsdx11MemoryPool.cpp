@@ -580,6 +580,6 @@ void hh::needle::JobDispatchCallback(needleJobt *pJob)
     if (pJob->state == 2)
     {
         u32 result = reinterpret_cast<u32 (*)(s64)>(pJob->pFunc)(pJob->funcArg);
-        *reinterpret_cast<u64 *>(&pJob->resultSlot[4]) = result;
+        pJob->result = result;
     }
 }

@@ -751,7 +751,7 @@ typedef struct cmpBGWork_tag
     u8 unk16dc[8780]; ///< 0x16DC
     f32 posX; ///< 0x3928
     f32 posY; ///< 0x392C
-    u8 unk3930[208]; ///< 0x3930
+    f32 effectParts[52]; ///< 0x3930
     s32 saved; ///< 0x3A00
     u8 unk3a04[20]; ///< 0x3A04
     gfdTexture *pTexture; ///< 0x3A18
@@ -797,7 +797,7 @@ OFFSET_ASSERT(cmpBGWork_t, timeVal, 5848);
 OFFSET_ASSERT(cmpBGWork_t, unk16dc, 5852);
 OFFSET_ASSERT(cmpBGWork_t, posX, 14632);
 OFFSET_ASSERT(cmpBGWork_t, posY, 14636);
-OFFSET_ASSERT(cmpBGWork_t, unk3930, 14640);
+OFFSET_ASSERT(cmpBGWork_t, effectParts, 14640);
 OFFSET_ASSERT(cmpBGWork_t, saved, 14848);
 OFFSET_ASSERT(cmpBGWork_t, unk3a04, 14852);
 OFFSET_ASSERT(cmpBGWork_t, pTexture, 14872);

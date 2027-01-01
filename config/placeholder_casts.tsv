@@ -1,24 +1,13 @@
 # function, access, cast type of each placeholder member cast the placeholder-cast rule only warns on
-_ZN11btlBossBase10InitializeEPN3btl7PackageE	btlBossBase::m_DamageRate	u32 *
 _ZN12appNetDevice8HasErrorEv	appNetDevice::m_ErrorVariant[3]	nn::err::ErrorResultVariant *
 _ZN12appNetDevice8SetResetEv	appNetDevice::m_unk8[4]	s32 *
-_ZN14appNetPeerList4OpenEv	appNetPeerList::m_bOpened	s32 *
-_ZN14gameScaleTableC1EP16utlAllocator_tag	gameScaleTable::unk10[0]	s32 *
-_ZN14gameScaleTableC1EP16utlAllocator_tag	gameScaleTable::unk10[32]	f32 *
-_ZN15btlCameraInterp11GetDurationEv	btlCameraInterp::m_pFrames	u32 *
-_ZN18fclVintageShopTaskD1Ev	fclVintageShopTask::m_unk50	s64 *
-_ZN18fclVintageShopTaskD1Ev	fclVintageShopTask::m_unk70	s64 *
 _ZN2hh6needle10ResetStateEP25needleDevice11Context_tag	needleDevice11Context::unk24[4]	needleDevice11StateBlock *
 _ZN2hh6needle11StartThreadEP22needleThreadHandle_tag	needleThreadHandle::unk0[8]	nn::os::ThreadType *
-_ZN2hh6needle12Rsdx11Shader12GetAllocatorEv	hh::needle::Rsdx11Shader::unk110	s64 *
 _ZN2hh6needle13InitAllocatorEP23needleAllocatorInit_tag	needleAllocatorInit::unk2638[88]	u64 *
 _ZN2hh6needle13ThreadCleanupEP30needleTextureStreamingBody_tag	needleTextureStreamingBody::unk28[16]	nn::os::MutexType *
 _ZN2hh6needle14FrameQueuePushEP26needleFrameQueueHandle_tag	hh::needle::RsdxResourceGarbageList::unk58[8]	nn::os::MutexType *
-_ZN2hh6needle14InsertListNodeEP18needleListHead_tagP18needleListNode_tag	needleListNode::pPrev	s64 *
-_ZN2hh6needle15HeapReserveSizeEP26needleHeapReserveState_tagl	needleHeapReserveState::pRemainSize	u64 *
 _ZN2hh6needle17TestAndSetFlagAt0EP20needleAtomicFlag_tag	needleAtomicFlag::unk0[8]	u32 *
 _ZN2hh6needle18SyncMemorySlotInitEP24needleTextureGfxDesc_tag	needleTextureGfxDesc::unk2c	s64 *
-_ZN2hh6needle19HeapInitMeasureInfoEP25needleHeapMeasureInfo_tag	needleHeapMeasureInfo::pRemainSize	u64 *
 _ZN2hh6needle19HeapInitNoIntrusiveEP23needleHeapAllocator_tagli	needleHeapAllocator::bInverseFlag[8]	needleHeapNoIntrusiveState *
 _ZN2hh6needle19JobDispatchCallbackEP14needleJobt_tag	needleJobt::resultSlot[4]	u64 *
 _ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag	needleSceneState::unk24[4]	needleDevice11StateBlock *
@@ -30,7 +19,6 @@ _ZN2hh6needle24ContextSetVertexTexturesEP31needleContextVertexTextures_tagjjPl	n
 _ZN2hh6needle25ContextSetComputeTexturesEP32needleContextComputeTextures_tagjjPl	needleContextComputeTextures::stageState[i]	s64 *
 _ZN2hh6needle28ContextBeginCommandRecordingEPNS0_19RsdxDevice11ContextE	hh::needle::RsdxDevice11Context::unk24[4]	needleDevice11StateBlock *
 _ZN2hh6needle4Text4ScanEPc	needleScanner::unk60[0]	s32 *
-_ZN2hh6needle8ImplDX1116StreamingTexture11UpdateStateEv	needleTextureStreamingState::unk28	s32 *
 _ZN2hh6needle8ImplDX1116TextureStreaming11SetCallbackElll	hh::needle::ImplDX11::TextureStreaming::m_unk38	nn::os::MutexType *
 _ZN2hh6needle8ListInitEP24needleCommandContext_tag	needleCommandContext::unk0	u64 *
 _ZN3btl4Talk14UpdateCutSceneEPNS_7PackageEf	btl::Package::m_unk988	gfw::SmartPointer<btl::event::CutscenePlayer> *
@@ -46,11 +34,7 @@ _ZN3btl5event19CutsceneCmd_BCDPlay8AfterRunEPNS0_18CutsceneCmdPackageE	btl::even
 _ZN3btl5event19CutsceneCmd_Env_DOF3RunEPNS0_18CutsceneCmdPackageEf	btl::event::CutsceneCmd_Env_DOF::m_param	btlEnvParamValue *
 _ZN3btl5event19CutsceneCmd_Env_DOF4ReadERPvPKNS0_18CutsceneDataHeaderE	btl::event::CutsceneCmd_Env_DOF::m_param[24]	f32 *
 _ZN3btl5event19CutsceneCmd_Env_DOF4ReadERPvPKNS0_18CutsceneDataHeaderE	btl::event::CutsceneCmd_Env_DOF::m_param[4]	f32 *
-_ZN3btl5event23CutsceneCmd_Path_object9AfterCallEPNS0_18CutsceneCmdPackageE	btl::event::CutsceneCmd_Path_object::m_ElapsedTime	f32 *
-_ZN3btl5event27CutsceneCmd_Gui_damagePanel4ReadERPvPKNS0_18CutsceneDataHeaderE	btl::event::CutsceneCmd_Gui_damagePanel::m_HpRate	f32 *
 _ZN3btl6Damage10SetScatterEP12_VmathPoint3	btl::Damage::m_unk130	f32 *
-_ZN3btl6Damage6SetHitEP12_VmathPoint3ibb	btl::Damage::m_Value	s32 *
-_ZN3btl6action11Participate13GetBaseAmountEv	btl::action::Participate::m_pModifierState	u32 *
 _ZN3btl6action11Participate15IsExpireSupportEv	btl::Action::m_unk220	const u16 *
 _ZN3btl9Formation5ResetEv	btl::Formation::m_unk9	u16 *
 _ZN3btl9FormationC1Ev	btl::Formation::field_8	u32 *
@@ -67,7 +51,6 @@ btlCameraShakeStart	btlCameraShake::pState	u64 *
 btlFormationInit	btl::Formation::field_8	u32 *
 btlPersonaDeleteUpdate	btlPersonaDeleteUpdateWork::localPersonaWork[16]	datPersonaWork *
 btlPersonaDeleteUpdate	btlPersonaDeleteUpdateWork::stockIds	s16 *
-btlResultFriendPsLvUpCheckRun	btlResultFriendPsLvUpData::unk0	u16 *
 btlResultGetLvUpState	btlResultWork_t::unkea[2]	sub_677A50_ret_t *
 btlShuffleSlotTable	btlGuiChallengeLayout::unk4c[i]	s32 *
 btlWorkSelectEntry	btlCameraShake::pState	s32 *
@@ -76,7 +59,6 @@ cmmEventCheckKeyframesDone	cmmEventOpenLongWork::unk5cc	cmmEventKeyframe *
 cmpAnimSyncCampStatus	_cmp_status_draw_type::unk120	_cmpSeqBase_t *
 cmpAnimSyncCampStatus	_cmp_status_draw_type::unk12e[18]	_cmpSeqBase_t *
 cmpArbetiSelectGet	?[1].unk0[4]	fldButtonQueryState *
-cmpBGOutAnimeStart	cmpBGWork_t::unk3930	f32 *
 cmpCalendarDayGet	?[1].unk0[4]	fldButtonQueryState *
 cmpCardMenuUpdate	cmpCardMenuWork::unk0[8]	cmpCommuMenuWork *
 cmpChatListUpdateInput	cmpChatListPersonaView::unk11[183]	fldButtonQueryState *
@@ -87,16 +69,12 @@ cmpEquipChgEquip	_cmp_equip_draw_type::unk4c[i]	u16 *
 cmpItemLRChg	_cmp_item_draw_type::randOrder.unk2[22]	s16 *
 cmpItemLRChg	_cmp_item_draw_type::randOrder.unk2[46]	s16 *
 cmpListWorkFree	cmpMenuDrawParamWork::unk8[8]	cmpListBufferWork *
-cmpMenuSlideOffsetUpdate	cmpMenuSlideWork::unk994c	f32 *
 cmpMiscSyncAllSeqs	cmpCommuMenuWork::unk98	_cmpSeqBase_t *
 cmpMiscTaskDestroy	cmpCommuWork::unk0[24]	cmpMiscQuestClear *
 cmpPartyDetailUpdateBlend	cmpPartyDetailWork::unkb9[167]	cmpStateBaseWork *
 cmpSystemSeqPollSubState	cmpSystemSeqSubState::unk0[3704]	cmpMiscParamBlock *
-datTableFindGroup	datTableHeader::unk0	u16 *
 evtEnvDofParamsGet	evtEnvDofParamsData::unk0	s32 *
 evtEnvDofParamsGet	evtEnvDofParamsData::unk0	u64 *
-evtFileWriteUIntPair	evtFileWriteUIntPairValue::unk0	u32 *
-evtHandleParamOutput	evtHandleOutputItem::unk0	u32 *
 evtTaskCreateFromPath	evtTaskWork::unk0[4]	s64 *
 fclCmbMisc_CreateGblWork	fclCmbMiscGblWork_t::races[i].unk0	s16 *
 fclCmbMisc_ReqSearch	fclCmbMiscGblWork_t::searchWork	_fclCmbSearchWork_t *
@@ -106,7 +84,6 @@ fclCmbRootCameraUpdate	fclCmbRootState::unk2fc[4]	u64 *
 fclCombineResultConfInit	fclCombineResultCursorWork::unk1d[3]	datPersonaWork *
 fclCommonCheckHelp	fclShopBaseHelpFlagTable::unk1[i]	u32 *
 fclDartsBatonTouchUpdateTweens	fclDartsRankDrawState::unk60	fldMissionAcceTween *
-fclMenuInputEnableTableClear	fclMenuInputEnableTable_t::unk0	u64 *
 fclShopBaseCreateHelpList	fclShopBaseHelpFlagEntry::unk0[0]	s32 *
 fldApplyCalTimeState	fldResrcView::unk4[8]	s64 *
 fldBGObjGetSearchRatio	?[2].unk10a8[236]	f32 *

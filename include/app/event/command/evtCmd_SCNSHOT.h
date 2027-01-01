@@ -36,11 +36,11 @@ OFFSET_ASSERT(evtHandleInput, pInput, 56);
 /// Size 0x8.
 typedef struct evtHandleOutputItem_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u32 first; ///< 0x0
     s32 unk4; ///< 0x4
 } evtHandleOutputItem;
 SIZE_ASSERT(evtHandleOutputItem, 8);
-OFFSET_ASSERT(evtHandleOutputItem, unk0, 0);
+OFFSET_ASSERT(evtHandleOutputItem, first, 0);
 OFFSET_ASSERT(evtHandleOutputItem, unk4, 4);
 
 /// Size 0x40.

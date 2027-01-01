@@ -16,11 +16,11 @@ OFFSET_ASSERT(evtFileUIntPairWriteSrc, pSequenceFlags, 56);
 /// Size 0x8.
 typedef struct evtFileWriteUIntPairValue_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u32 first; ///< 0x0
     s32 unk4; ///< 0x4
 } evtFileWriteUIntPairValue;
 SIZE_ASSERT(evtFileWriteUIntPairValue, 8);
-OFFSET_ASSERT(evtFileWriteUIntPairValue, unk0, 0);
+OFFSET_ASSERT(evtFileWriteUIntPairValue, first, 0);
 OFFSET_ASSERT(evtFileWriteUIntPairValue, unk4, 4);
 
 /// Size 0x40.

@@ -24,7 +24,7 @@ void btl::Damage::SetHit(_VmathPoint3 *pPos, s32 damage, bool bActive, bool bSki
     s32 digits;
 
     m_State = state;
-    *(s32 *)m_Value = value;
+    m_Value = value;
     if (value < 1) {
         digits = 1;
     } else {

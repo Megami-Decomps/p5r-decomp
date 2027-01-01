@@ -530,7 +530,7 @@ s64 btl::action::Participate::GetAmount()
 
 s64 btl::action::Participate::GetBaseAmount()
 {
-    return *reinterpret_cast<u32 *>(m_pModifierState);
+    return m_BaseAmount;
 }
 
 INCLUDE_ASM(_ZN3btl6action11Participate15GetModifierRateEv);

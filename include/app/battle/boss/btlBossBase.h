@@ -9,7 +9,7 @@ class btlBossBase : public btl::Boss
 {
 public:
     s32 m_unk30; ///< 0x30
-    u8 m_DamageRate[4]; ///< 0x34
+    f32 m_DamageRate; ///< 0x34
     s32 m_DamageValue; ///< 0x38
     u8 m_bDamagePanelEnabled; ///< 0x3C
     u8 m_unk3d[3]; ///< 0x3D

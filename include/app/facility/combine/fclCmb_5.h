@@ -26,12 +26,12 @@ OFFSET_ASSERT(fclCmbScriptTarget, pHandle, 72);
 /// Size 0x10.
 typedef struct fclMenuInputEnableTable_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u64 stateBits; ///< 0x0
     s32 enableFlags; ///< 0x8
     u8 unkc[4]; ///< 0xC
 } fclMenuInputEnableTable_t;
 SIZE_ASSERT(fclMenuInputEnableTable_t, 16);
-OFFSET_ASSERT(fclMenuInputEnableTable_t, unk0, 0);
+OFFSET_ASSERT(fclMenuInputEnableTable_t, stateBits, 0);
 OFFSET_ASSERT(fclMenuInputEnableTable_t, enableFlags, 8);
 OFFSET_ASSERT(fclMenuInputEnableTable_t, unkc, 12);
 

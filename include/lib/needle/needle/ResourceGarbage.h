@@ -139,11 +139,13 @@ OFFSET_ASSERT(needleHeapRegistry, pHead, 32);
 /// Size 0x20.
 typedef struct needleHeapReserveState_tag
 {
-    u8 pRemainSize[24]; ///< 0x0
+    u64 remainSize; ///< 0x0
+    u8 unk8[16]; ///< 0x8
     s64 reserveSize; ///< 0x18
 } needleHeapReserveState;
 SIZE_ASSERT(needleHeapReserveState, 32);
-OFFSET_ASSERT(needleHeapReserveState, pRemainSize, 0);
+OFFSET_ASSERT(needleHeapReserveState, remainSize, 0);
+OFFSET_ASSERT(needleHeapReserveState, unk8, 8);
 OFFSET_ASSERT(needleHeapReserveState, reserveSize, 24);
 
 /// Size 0x50.

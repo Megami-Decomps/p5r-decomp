@@ -52,5 +52,5 @@ INCLUDE_ASM(fclMenuGetInputEnable);
 void fclMenuInputEnableTableClear(void)
 {
     fclMenuInputEnableTable.enableFlags = 0;
-    *(u64 *)fclMenuInputEnableTable.unk0 = 0;
+    fclMenuInputEnableTable.stateBits = 0;
 }

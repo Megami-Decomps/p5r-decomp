@@ -314,7 +314,7 @@ OFFSET_ASSERT(needleListHead, pNext, 8);
 /// Size 0x10.
 typedef struct needleListNode_tag
 {
-    u8 pPrev[8]; ///< 0x0
+    s64 pPrev; ///< 0x0
     s64 pNext; ///< 0x8
 } needleListNode;
 SIZE_ASSERT(needleListNode, 16);

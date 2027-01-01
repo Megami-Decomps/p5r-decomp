@@ -116,7 +116,7 @@ s64 hh::needle::ImplDX11::StreamingTexture::UpdateState()
         {
             if (width > mipMask)
             {
-                s32 *pQueueCount = (s32 *)&((needleTextureStreamingState *)m_pStreamer)->unk28;
+                s32 *pQueueCount = &((needleTextureStreamingState *)m_pStreamer)->queueCount;
                 (*pQueueCount)++;
                 return ((s64 (*)(s32, u8 *))m_pCallback)(1, pState);
             }

@@ -10,12 +10,11 @@ INCLUDE_ASM(appOptionGetLargeScale);
 gameScaleTable::gameScaleTable(utlAllocator *pAllocator)
 {
     m_pAllocator = pAllocator;
-    *(s32 *)&unk10[0] = 0;
-    j_memset_got(&unk10[8], 0, 504);
-    f32 *pScale = (f32 *)&unk10[32];
-    for (s32 i = 0; i < 120; i++)
+    m_Selected = 0;
+    j_memset_got(&unk14[4], 0, 504);
+    for (f32 *p = m_Scale; p != m_Scale + 120; p++)
     {
-        pScale[i] = 1.0f;
+        *p = 1.0f;
     }
 }
 

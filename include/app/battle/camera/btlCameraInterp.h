@@ -44,7 +44,7 @@ class btlCameraInterp : public gfw::MemObject
 public:
     f32 m_Time; ///< 0x8
     f32 m_Progress; ///< 0xC
-    u8 m_pFrames[4]; ///< 0x10
+    u32 m_DurationFrames; ///< 0x10
     s32 m_EaseMode; ///< 0x14
     f32 m_BaseX; ///< 0x18
     u8 m_unk1c[8]; ///< 0x1C
@@ -78,7 +78,7 @@ public:
 SIZE_ASSERT(btlCameraInterp, 144);
 OFFSET_ASSERT(btlCameraInterp, m_Time, 8);
 OFFSET_ASSERT(btlCameraInterp, m_Progress, 12);
-OFFSET_ASSERT(btlCameraInterp, m_pFrames, 16);
+OFFSET_ASSERT(btlCameraInterp, m_DurationFrames, 16);
 OFFSET_ASSERT(btlCameraInterp, m_EaseMode, 20);
 OFFSET_ASSERT(btlCameraInterp, m_BaseX, 24);
 OFFSET_ASSERT(btlCameraInterp, m_unk1c, 28);

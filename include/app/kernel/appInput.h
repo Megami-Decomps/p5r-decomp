@@ -157,7 +157,9 @@ class gameScaleTable
 {
 public:
     utlAllocator *m_pAllocator; ///< 0x8
-    u8 unk10[512]; ///< 0x10
+    s32 m_Selected; ///< 0x10
+    u8 unk14[28]; ///< 0x14
+    f32 m_Scale[120]; ///< 0x30
 
     virtual ~gameScaleTable();
     gameScaleTable(utlAllocator *pAllocator);
@@ -166,7 +168,9 @@ public:
 };
 SIZE_ASSERT(gameScaleTable, 528);
 OFFSET_ASSERT(gameScaleTable, m_pAllocator, 8);
-OFFSET_ASSERT(gameScaleTable, unk10, 16);
+OFFSET_ASSERT(gameScaleTable, m_Selected, 16);
+OFFSET_ASSERT(gameScaleTable, unk14, 20);
+OFFSET_ASSERT(gameScaleTable, m_Scale, 48);
 #endif
 
 #ifdef __cplusplus

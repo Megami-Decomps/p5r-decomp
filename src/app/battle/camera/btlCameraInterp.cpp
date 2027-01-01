@@ -9,7 +9,7 @@ btlCameraInterp::btlCameraInterp(void const *pFrames)
     m_Time = 0.0f;
     m_Progress = 0.0f;
     m_isActive = 0;
-    gfdDevMemCopy(m_pFrames, pFrames, 72);
+    gfdDevMemCopy(&m_DurationFrames, pFrames, 72);
     m_pNode = 0;
 }
 
@@ -94,5 +94,5 @@ f32 btlCameraInterp::GetElapsed()
 
 f32 btlCameraInterp::GetDuration()
 {
-    return (f32)*(u32 *)m_pFrames / 30.0f;
+    return (f32)m_DurationFrames / 30.0f;
 }

@@ -33,7 +33,7 @@ void cmpMenuSlideOffsetUpdate(cmpMenuSlideWork *pWork)
         }
         target = cmpDrawCalcBlend(offset, 0.0f, rate);
     }
-    *(f32 *)pWork->unk994c = target;
+    pWork->slideOffset = target;
     if (!pWork->enabled)
     {
         return;

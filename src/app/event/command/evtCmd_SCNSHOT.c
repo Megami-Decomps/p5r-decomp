@@ -89,6 +89,6 @@ void evtHandleParamOutput(void *pBuffer, evtHandleParamOutput_t *pHandleParamOut
 {
     evtHandleOutputItem *pOutput = pHandleParamOutput->pOutput;
     u32 index = 0;
-    evtMiscSetUInt32(pBuffer, &index, *(u32 *)pOutput->unk0, endianType);
+    evtMiscSetUInt32(pBuffer, &index, pOutput->first, endianType);
     evtMiscSetUInt32(pBuffer, &index, pOutput->unk4, endianType);
 }

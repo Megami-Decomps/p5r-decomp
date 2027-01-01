@@ -1560,7 +1560,9 @@ OFFSET_ASSERT(datTableGroupHeader, entryCount, 2);
 /// Size 0x10.
 struct datTableHeader
 {
-    u8 unk0[6]; ///< 0x0
+    u16 groupCount; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u16 groupOffset; ///< 0x4
     u16 flagEntryOffset; ///< 0x6
     u16 flagGroupCount; ///< 0x8
     u16 flagGroupOffset; ///< 0xA
@@ -1568,7 +1570,9 @@ struct datTableHeader
     u16 entryOffset; ///< 0xE
 };
 SIZE_ASSERT(datTableHeader, 16);
-OFFSET_ASSERT(datTableHeader, unk0, 0);
+OFFSET_ASSERT(datTableHeader, groupCount, 0);
+OFFSET_ASSERT(datTableHeader, unk2, 2);
+OFFSET_ASSERT(datTableHeader, groupOffset, 4);
 OFFSET_ASSERT(datTableHeader, flagEntryOffset, 6);
 OFFSET_ASSERT(datTableHeader, flagGroupCount, 8);
 OFFSET_ASSERT(datTableHeader, flagGroupOffset, 10);
