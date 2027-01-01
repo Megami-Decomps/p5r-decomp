@@ -862,7 +862,7 @@ u8 *datLoad_shop(u32 version, u32 flags, void *pStream)
             } else {
                 pStock = datGlb.fclPublicShopStock_;
             }
-            datGlobalConvertLegacyShopStock((s64)pStream, (s64)pStock);
+            datGlobalConvertLegacyShopStock(pStream, pStock);
             size = 6200;
         } else {
             if ((u16)flags & 0x8000) {
@@ -1172,7 +1172,7 @@ u8 *datGlobalLoadStampPad(u32 index, u32 flags, u8 *pDst)
 
 #ifdef NON_MATCHING
 // 40/52 words differ
-u8 *datGlobalStoreStampPad(u32 index, s64 flags, u8 *pSrc)
+u8 *datGlobalStoreStampPad(u32 index, u32 flags, u8 *pSrc)
 {
     u8 *pStampPad;
     u8 *pDst = pSrc;
