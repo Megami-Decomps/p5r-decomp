@@ -1619,5 +1619,5 @@ extern const char *btlTalkSmartPtrVtbl HIDDEN;
 extern void(*btlTalkUpdateFunc)(btl::Talk *, btl::Package *, f32) HIDDEN;
 }
 
-s64 TaskUpdate(gfdTask *id, f32 deltaTime);
-void TaskShutdown(gfdTask *id);
+s64 TaskUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void TaskShutdown(gfdTask *id) HIDDEN;

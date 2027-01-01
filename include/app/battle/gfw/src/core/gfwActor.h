@@ -23,5 +23,5 @@ extern s64(*gfwActorSyncCallback)(s64, void *) HIDDEN;
 extern u8 gfwActorConcertedPursuitState;
 }
 
-void _MeshSetNodeJob(gfdJobWork *pWork);
-gfdNode *_ActorAimGunSyncCallback(gfdMesh *pMesh, void *a1);
+void _MeshSetNodeJob(gfdJobWork *pWork) HIDDEN;
+gfdNode *_ActorAimGunSyncCallback(gfdMesh *pMesh, void *a1) HIDDEN;

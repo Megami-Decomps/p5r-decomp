@@ -2086,22 +2086,22 @@ namespace hh { namespace needle { s32 nxGfxTextureMemorySetup2d(s64 a1, needleGf
 namespace hh { namespace needle { s32 nxGfxTextureMeasureSetup1d(nxGfxTextureMeasure1d *a0, nxGfxTextureDesc1d *a1); } }
 namespace hh { namespace needle { s32 nxGfxTextureMemorySetup1d(s64 a1, needleGfxSetupInfo *a2, u64 *a3, s64 *a4); } }
 namespace hh { namespace needle { s32 nxGfxVertexShaderCreateArray(s64 a1, u64 *a2, u32 a3, needleResource **a4, s64 a5, u64 *a6, needleResource *a7); } }
-namespace hh { namespace needle { bool DeviceCreateVertexShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderInitDesc *a6, s64 a7); } }
-namespace hh { namespace needle { s64 DeviceDestroyVertexShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderAllocInfo *a6); } }
+namespace hh { namespace needle { bool DeviceCreateVertexShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderInitDesc *a6, s64 a7) HIDDEN; } }
+namespace hh { namespace needle { s64 DeviceDestroyVertexShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderAllocInfo *a6) HIDDEN; } }
 namespace hh { namespace needle { s32 nxGfxVertexShaderMeasure(s64 a0, u32 *a1, u64 a2, needleShaderPackCreateInfo *a3); } }
 namespace hh { namespace needle { bool nxGfxVertexShaderBinaryParse(needleArena *pArena, nxGfxShaderBinaryHeader *pBinary, u64 size); } }
 namespace hh { namespace needle { s32 nxGfxVertexShaderSetup(s64 a0, u32 *a1, u64 a2, needleShaderInitDesc *a3); } }
 namespace hh { namespace needle { s64 nxGfxVertexShaderPostSetup(s64 a0, u32 *a1, u64 a2, needleShaderAllocInfo *a3, s64 a4); } }
 namespace hh { namespace needle { s32 nxGfxPixelShaderCreateArray(s64 a1, u64 *a2, u32 a3, needleResource **a4, s64 a5, u64 *a6, needleResource *a7); } }
-namespace hh { namespace needle { bool DeviceCreatePixelShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderInitDesc *a6, s64 a7); } }
-namespace hh { namespace needle { s64 DeviceDestroyPixelShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderAllocInfo *a6); } }
+namespace hh { namespace needle { bool DeviceCreatePixelShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderInitDesc *a6, s64 a7) HIDDEN; } }
+namespace hh { namespace needle { s64 DeviceDestroyPixelShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderAllocInfo *a6) HIDDEN; } }
 namespace hh { namespace needle { s32 nxGfxPixelShaderMeasure(s64 a0, u32 *a1, u64 a2, needleShaderPackCreateInfo *a3); } }
 namespace hh { namespace needle { bool nxGfxPixelShaderBinaryParse(needleArena *pArena, nxGfxShaderBinaryHeader *pBinary, u64 size); } }
 namespace hh { namespace needle { s32 nxGfxPixelShaderSetup(s64 a0, u32 *a1, u64 a2, needleShaderInitDesc *a3); } }
 namespace hh { namespace needle { s64 nxGfxPixelShaderPostSetup(s64 a0, u32 *a1, u64 a2, needleShaderAllocInfo *a3, s64 a4); } }
 namespace hh { namespace needle { s32 nxGfxComputeShaderCreateArray(s64 a1, u64 *a2, u32 a3, needleResource **a4, s64 a5, u64 *a6, needleResource *a7); } }
-namespace hh { namespace needle { bool DeviceCreateGeometryShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderInitDesc *a6, s64 a7); } }
-namespace hh { namespace needle { s64 DeviceDestroyGeometryShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderAllocInfo *a6); } }
+namespace hh { namespace needle { bool DeviceCreateGeometryShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderInitDesc *a6, s64 a7) HIDDEN; } }
+namespace hh { namespace needle { s64 DeviceDestroyGeometryShaders(s64 a1, u32 **a2, u64 *a3, u32 a4, s64 *a5, needleShaderAllocInfo *a6) HIDDEN; } }
 namespace hh { namespace needle { s32 nxGfxComputeShaderMeasure(s64 a0, u32 *a1, u64 a2, needleShaderPackCreateInfo *a3); } }
 namespace hh { namespace needle { bool nxGfxComputeShaderBinaryParse(needleArena *pArena, nxGfxShaderBinaryHeader *pBinary, u64 size); } }
 namespace hh { namespace needle { s32 nxGfxComputeShaderSetup(s64 a0, u32 *a1, u64 a2, needleShaderInitDesc *a3); } }

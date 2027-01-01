@@ -15,4 +15,4 @@ extern const char *btlTypeSkillCutBase HIDDEN;
 extern const char *btlSkillTimelineClassPtr HIDDEN;
 }
 
-void _SkillDataLoadJob(gfdJobWork *pWork);
+void _SkillDataLoadJob(gfdJobWork *pWork) HIDDEN;

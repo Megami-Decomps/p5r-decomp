@@ -850,8 +850,6 @@ void gfwActorSetSilhouetteMode(gfw::Actor *pActor, gfw::RGBAByte *pColor, bool b
 }
 
 INCLUDE_ASM(gfwActorPrepareSubForm);
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 s32 gfwActorUpdateSubFormMesh(gfwActorTask *pTask)
 {
     alignas(16) gfdJob job;
@@ -878,9 +876,6 @@ s32 gfwActorUpdateSubFormMesh(gfwActorTask *pTask)
     }
     return result;
 }
-#else
-INCLUDE_ASM(gfwActorUpdateSubFormMesh);
-#endif
 
 #ifdef NON_MATCHING
 // 42/54 words differ

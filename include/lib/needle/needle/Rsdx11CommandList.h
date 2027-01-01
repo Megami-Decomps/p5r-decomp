@@ -133,8 +133,8 @@ extern void *nxGfxSetShaderMaskFnRef;
 extern void *needleAsyncCmdFlushSlot;
 }
 
-namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuffer, u64 *pArgs); } }
-namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *pBuffer, u64 *pSize); } }
+namespace hh { namespace needle { s64 HandleMyOutOfCommandCallback(needleGfxCommandBuffer *pCommandBuffer, u64 *pArgs) HIDDEN; } }
+namespace hh { namespace needle { s64 HandleMyOutOfControlCallback(needleGfxControlCommandBuffer *pBuffer, u64 *pSize) HIDDEN; } }
 namespace hh { namespace needle { s64 nxGfxCommandListBegin(needleCommandListHeader *a0); } }
 namespace hh { namespace needle { s64 nxGfxCommandListEnd(needleCommandBufferState *a0); } }
 namespace hh { namespace needle { s64 *CreateCommandList(s64 pDevice, s32 type); } }

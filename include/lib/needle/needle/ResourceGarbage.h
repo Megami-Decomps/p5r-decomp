@@ -160,8 +160,8 @@ extern "C" {
 s64 needleGfxBufferInit(needleGfxBuffer *a0);
 }
 
-namespace hh { namespace needle { void *SystemMemoryAlloc(u64 size, u64 align); } }
-namespace hh { namespace needle { void SystemMemoryFree(void *p); } }
+namespace hh { namespace needle { void *SystemMemoryAlloc(u64 size, u64 align) HIDDEN; } }
+namespace hh { namespace needle { void SystemMemoryFree(void *p) HIDDEN; } }
 namespace hh { namespace needle { void HeapInitMeasureInfo(needleHeapMeasureInfo *info); } }
 namespace hh { namespace needle { void GetAllocatableMemorySize(u64 *pSizeOut); } }
 namespace hh { namespace needle { u64 HeapTakeSize(u64 *pRemain, u64 size); } }

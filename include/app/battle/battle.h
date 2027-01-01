@@ -137,9 +137,9 @@ extern btlEffectHolder_t btlEffectHolder;
 #endif
 
 #ifdef __cplusplus
-s64 battleUpdate(gfdTask *a0, f32 a1);
-void *battleRender(gfdTask *id);
-void battleShutdown(gfdTask *id);
-s64 btlInitReadUpdate(gfdTask *id, f32 deltaTime);
-void btlInitReadShutdown(gfdTask *id);
+s64 battleUpdate(gfdTask *a0, f32 a1) HIDDEN;
+void *battleRender(gfdTask *id) HIDDEN;
+void battleShutdown(gfdTask *id) HIDDEN;
+s64 btlInitReadUpdate(gfdTask *id, f32 deltaTime) HIDDEN;
+void btlInitReadShutdown(gfdTask *id) HIDDEN;
 #endif

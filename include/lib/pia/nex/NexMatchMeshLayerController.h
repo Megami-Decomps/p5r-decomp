@@ -246,4 +246,4 @@ OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHan
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_unk1300, 4864);
 OFFSET_ASSERT(nn::pia::nex::NexMatchMeshLayerController::NexNotificationEventHandler, m_ownerNodeOffset, 4892);
 
-namespace nn { namespace pia { namespace nex { s64 IsParticipatedForNexFacade(u32 a0, u64 a1); } } }
+namespace nn { namespace pia { namespace nex { s64 IsParticipatedForNexFacade(u32 a0, u64 a1) HIDDEN; } } }

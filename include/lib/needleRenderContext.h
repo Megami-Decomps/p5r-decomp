@@ -425,8 +425,8 @@ extern s64 *s_pCurrentTarget HIDDEN;
 extern void *s_pLastTarget;
 }
 
-namespace hh { namespace needle { bool CompareDepthLess(needleSize16 *pLeft, needleSize16B *pRight); } }
-namespace hh { namespace needle { bool ComparePointerLess(needlePointerKey *pLeft, needlePointerKeyB *pRight); } }
+namespace hh { namespace needle { bool CompareDepthLess(needleSize16 *pLeft, needleSize16B *pRight) HIDDEN; } }
+namespace hh { namespace needle { bool ComparePointerLess(needlePointerKey *pLeft, needlePointerKeyB *pRight) HIDDEN; } }
 namespace hh { namespace needle { s64 CreateDisplay(s64 *a0, sub_1068590_ret_t **a1, gameDeviceRenderDisplayParams *a2, s64 *a3, u32 a4); } }
 namespace hh { namespace needle { s64 SetupRenderContextTargets(needleResource **a1, needleResource *a2); } }
 namespace hh { namespace needle { s64 SetupRenderContextBuffers(s64 *a1, s64 a2); } }

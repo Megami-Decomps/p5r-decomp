@@ -531,6 +531,6 @@ extern const char *btlFormationVtable HIDDEN;
 extern const char *btlFormationUnitListClass HIDDEN;
 }
 
-void _FormationLoadFileJob(gfdJobWork *pWork);
-void _FormationLoadDataJob(gfdJobWork *pWork);
+void _FormationLoadFileJob(gfdJobWork *pWork) HIDDEN;
+void _FormationLoadDataJob(gfdJobWork *pWork) HIDDEN;
 void _FormationLoad(btlFormationPack *pPack, void *pBFL, s32 size);

@@ -2112,7 +2112,7 @@ namespace hh { namespace needle { u16 *ReleaseResourceTable(needleResourceRangeT
 namespace hh { namespace needle { u16 *ReleaseResourceTableGcm(needleResourceRangeTable *a0); } }
 namespace hh { namespace needle { void DestroyResourceArrays(needleShaderBase *pShader); } }
 namespace hh { namespace needle { void CopyNameString(u8 *pDst, char const*pName); } }
-namespace hh { namespace needle { bool CompareKeyMod37(u64 *pLhs, u64 *pRhs); } }
+namespace hh { namespace needle { bool CompareKeyMod37(u64 *pLhs, u64 *pRhs) HIDDEN; } }
 namespace hh { namespace needle { s64 SortRecord16Range(s64 result, char *a1, s64(*(*a3))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 Sort3(needleSortElement *a0, needleSort3Second *a1, needleSort3Third *a2, needleSort3Fourth *a3, s64(*(*a4))(s64 *, s64 *)); } }
 namespace hh { namespace needle { s64 InsertionSort(needleSortRecord16 *a0, u64 *a1, s64(*(*a2))(u64, u64)); } }

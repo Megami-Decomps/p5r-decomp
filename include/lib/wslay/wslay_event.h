@@ -99,4 +99,4 @@ s32 wslay_extra_byteswap32(u32 a1);
 extern u8 nnwebsocket_utf8_dfa[364] HIDDEN;
 }
 
-namespace nn { namespace nex { namespace Callable { s64 Invoke(s64 a0, s64 a1); } } }
+namespace nn { namespace nex { namespace Callable { s64 Invoke(s64 a0, s64 a1) HIDDEN; } } }

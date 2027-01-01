@@ -368,5 +368,5 @@ namespace hh { namespace needle { s64 InitTextureStreaming(needleTextureStreamin
 namespace hh { namespace needle { s64 LinkTextureStreaming(needleTextureStreamingLink *a0, s64 a1); } }
 namespace hh { namespace needle { s64 RenderJobWait(needleRenderJob *pJob); } }
 namespace hh { namespace needle { s64 RenderJobExecute(needleRenderJobContext *a1); } }
-namespace hh { namespace needle { bool CompareFiberPriority(needleFiberPriorityEntry *pLeft, needleFiberPriorityRightEntry *pRight); } }
-namespace hh { namespace needle { bool CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *pLeft, needleFiberPriorityRightReverseEntry *pRight); } }
+namespace hh { namespace needle { bool CompareFiberPriority(needleFiberPriorityEntry *pLeft, needleFiberPriorityRightEntry *pRight) HIDDEN; } }
+namespace hh { namespace needle { bool CompareFiberPriorityReverse(needleFiberPriorityLeftEntry *pLeft, needleFiberPriorityRightReverseEntry *pRight) HIDDEN; } }
