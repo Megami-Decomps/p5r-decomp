@@ -41,19 +41,19 @@ OFFSET_ASSERT(fldDngCellRangeWork, unk5946, 22854);
 OFFSET_ASSERT(fldDngCellRangeWork, cellMax, 22856);
 OFFSET_ASSERT(fldDngCellRangeWork, unk594a, 22858);
 
-/// Size 0x20.
+/// Size 0x10.
 typedef struct fldDngCellRec_tag
 {
-    s16 gridX; ///< 0x0
-    s16 cellId; ///< 0x2
+    u16 gridX; ///< 0x0
+    u16 cellId; ///< 0x2
     u8 tileX; ///< 0x4
     u8 tileY; ///< 0x5
     u8 rotMode; ///< 0x6
     u8 attr; ///< 0x7
     u8 index; ///< 0x8
-    u8 unk9[23]; ///< 0x9
+    u8 unk9[7]; ///< 0x9
 } fldDngCellRec;
-SIZE_ASSERT(fldDngCellRec, 32);
+SIZE_ASSERT(fldDngCellRec, 16);
 OFFSET_ASSERT(fldDngCellRec, gridX, 0);
 OFFSET_ASSERT(fldDngCellRec, cellId, 2);
 OFFSET_ASSERT(fldDngCellRec, tileX, 4);

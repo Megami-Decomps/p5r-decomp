@@ -96,7 +96,7 @@ INCLUDE_ASM(fldDngFloorCreate);
 void fldDngCellListInsert(fldDngCellListWork *pWork, u8 cellX, u8 cellY)
 {
     s64 idx = (cellY >> 3) + 16LL * (cellX >> 3);
-    if (*(u16 *)&pWork->unk0[16 * idx] == 0 && *(u16 *)&pWork->unk0[16 * idx + 2] == 0)
+    if (pWork->cells[idx].gridX == 0 && pWork->cells[idx].cellId == 0)
     {
         return;
     }
@@ -121,14 +121,14 @@ void fldDngCellListInsert(fldDngCellListWork *pWork, u8 cellX, u8 cellY)
         i = 0;
         last = 255;
     }
-    u16 *rec = (u16 *)&pWork->unk0[16 * idx];
+    fldDngCellRec *rec = &pWork->cells[idx];
     s32 n = last - (s32)i;
     *hdr = last;
     if (n >= 1)
     {
         gfdDevMemMove(&pWork->listData[2 * (u32)i], &pWork->listData[2 * (u32)(i + 1)], 2 * n);
     }
-    u32 value = rec[1];
+    u32 value = rec->cellId;
     if ((value & 0xFFFE) == 0xA0)
     {
         hdr[12]--;

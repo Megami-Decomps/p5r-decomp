@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/calendar/cldScene.h"
 #include "app/field/fldFont.h"
+#include "app/field/panel/fldDng_2.h"
 #include "target/core/src/math/gfdMath.h"
 
 /// Size 0x58.
@@ -176,7 +177,8 @@ OFFSET_ASSERT(fldDngCellFlagWork, flagState, 15744);
 /// Size 0x1D78.
 typedef struct fldDngCellGrid_tag
 {
-    u8 unk0[6160]; ///< 0x0
+    u8 unk0[4096]; ///< 0x0
+    u8 unk1000[2064]; ///< 0x1000
     s64 unk1810; ///< 0x1810
     u8 unk1818[514]; ///< 0x1818
     s16 unk1a1a; ///< 0x1A1A
@@ -187,10 +189,11 @@ typedef struct fldDngCellGrid_tag
     u8 unk1d60[8]; ///< 0x1D60
     s64 unk1d68; ///< 0x1D68
     s32 updateNum; ///< 0x1D70
-    u8 pad_1d74[4]; ///< 0x1D74
+    u8 unk1d74[4]; ///< 0x1D74
 } fldDngCellGrid;
 SIZE_ASSERT(fldDngCellGrid, 7544);
 OFFSET_ASSERT(fldDngCellGrid, unk0, 0);
+OFFSET_ASSERT(fldDngCellGrid, unk1000, 4096);
 OFFSET_ASSERT(fldDngCellGrid, unk1810, 6160);
 OFFSET_ASSERT(fldDngCellGrid, unk1818, 6168);
 OFFSET_ASSERT(fldDngCellGrid, unk1a1a, 6682);
@@ -201,17 +204,18 @@ OFFSET_ASSERT(fldDngCellGrid, unk1d5c, 7516);
 OFFSET_ASSERT(fldDngCellGrid, unk1d60, 7520);
 OFFSET_ASSERT(fldDngCellGrid, unk1d68, 7528);
 OFFSET_ASSERT(fldDngCellGrid, updateNum, 7536);
+OFFSET_ASSERT(fldDngCellGrid, unk1d74, 7540);
 
 /// Size 0x5930.
 typedef struct fldDngCellListWork_tag
 {
-    u8 unk0[4096]; ///< 0x0
+    fldDngCellRec cells[256]; ///< 0x0
     u8 listData[18732]; ///< 0x1000
     u8 listActive; ///< 0x592C
     u8 unk592d[3]; ///< 0x592D
 } fldDngCellListWork;
 SIZE_ASSERT(fldDngCellListWork, 22832);
-OFFSET_ASSERT(fldDngCellListWork, unk0, 0);
+OFFSET_ASSERT(fldDngCellListWork, cells, 0);
 OFFSET_ASSERT(fldDngCellListWork, listData, 4096);
 OFFSET_ASSERT(fldDngCellListWork, listActive, 22828);
 OFFSET_ASSERT(fldDngCellListWork, unk592d, 22829);

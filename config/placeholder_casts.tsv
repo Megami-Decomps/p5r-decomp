@@ -87,7 +87,6 @@ fldBGObjReqSearchObjectUID	?[2].unk10a8[256]	u16 *
 fldBGObjSirenEnvAnimStart	appResrcUnit::unk18[8]	u16 *
 fldDngCellFlagUpdate	fldDngFloorInitWork::unk0[15748]	s32 *
 fldDngCellFlagUpdate	fldDngFloorInitWork::unk0[i]	u16 *
-fldDngCellListInsert	fldDngCellListWork::unk0[i]	u16 *
 fldDngCellUpdate	fldDngCellGrid::pad_1d74	s32 *
 fldDngCellUpdateAll	fldDngCellGrid::unk0[i]	u16 *
 fldEmyMiscCheckSurprise	gfdTask_tag_48_t::field_108	gfdTask *
