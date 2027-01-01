@@ -4,7 +4,14 @@
 #include "app/pad/padManager.h"
 #include "app/field/fldLocalTable.h"
 
-INCLUDE_ASM(fclShopGetRecordEntry);
+sub_985830_ret_t *fclShopGetRecordEntry(s32 index)
+{
+    u8 *p = (u8 *)gameRecordTable + ((u32 *)gameRecordTable)[4];
+    u32 *pHead = (u32 *)p;
+    sub_985830_ret_t *pEntries = (sub_985830_ret_t *)(pHead + 4);
+
+    return &pEntries[index];
+}
 u32 *fclMsShopFlagGetPtr(s32 index)
 {
     u8 *p = (u8 *)fclMsShopTable + ((u32 *)fclMsShopTable)[4];
@@ -40,9 +47,57 @@ void *nameEntryGetSlotPtr(s32 index)
     return p + 16 + (s64)index * 64;
 }
 INCLUDE_ASM(fclNameEntryGetFieldValue);
-INCLUDE_ASM(fclShopGetPriceType1);
-INCLUDE_ASM(fclShopGetPriceType2);
-INCLUDE_ASM(fclShopGetPriceType9);
+s32 fclShopGetPriceType1(s32 id)
+{
+    u8 *p = fclPriceTableType1 + ((u32 *)fclPriceTableType1)[4];
+    u32 *pHead = (u32 *)p;
+    s32 count = pHead[2];
+    fclPriceEntry *pEntries = (fclPriceEntry *)(pHead + 4);
+    s32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (pEntries[i].id == id)
+        {
+            return pEntries[i].price;
+        }
+    }
+    return -1;
+}
+s32 fclShopGetPriceType2(s32 id)
+{
+    u8 *p = fclPriceTableType2 + ((u32 *)fclPriceTableType2)[4];
+    u32 *pHead = (u32 *)p;
+    s32 count = pHead[2];
+    fclPriceEntry *pEntries = (fclPriceEntry *)(pHead + 4);
+    s32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (pEntries[i].id == id)
+        {
+            return pEntries[i].price;
+        }
+    }
+    return -1;
+}
+s32 fclShopGetPriceType9(s32 id)
+{
+    u8 *p = fclPriceTableType9 + ((u32 *)fclPriceTableType9)[4];
+    u32 *pHead = (u32 *)p;
+    s32 count = pHead[2];
+    fclPriceEntry *pEntries = (fclPriceEntry *)(pHead + 4);
+    s32 i;
+
+    for (i = 0; i < count; i++)
+    {
+        if (pEntries[i].id == id)
+        {
+            return pEntries[i].price;
+        }
+    }
+    return -1;
+}
 #ifdef NON_MATCHING
 // 58/73 words differ
 extern u16 *btlInputCancelMask;

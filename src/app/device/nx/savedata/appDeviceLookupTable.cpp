@@ -21,7 +21,30 @@ s32 appDeviceLookupTable::GetCount()
     return 10;
 }
 INCLUDE_ASM(_ZN20appDeviceLookupTable8GetEntryEl);
-INCLUDE_ASM(_ZN20appDeviceLookupTable9FindEntryEj);
+appSaveBlockEntry *appDeviceLookupTable::FindEntry(u32 kind)
+{
+    appSaveBlockEntry **pFirst = &m_pSortedEntries[0];
+    u64 count = 10;
+    do
+    {
+        u64 half = count >> 1;
+        appSaveBlockEntry **pMid = pFirst + half;
+        count += ~half;
+        if ((*pMid)->kind < kind)
+        {
+            pFirst = pMid + 1;
+        }
+        else
+        {
+            count = half;
+        }
+    } while (count);
+    if (pFirst == &m_pSortedEntries[10])
+    {
+        return nullptr;
+    }
+    return *pFirst;
+}
 gameDeviceSaveJob *gameDeviceSaveJob::SetBuffer(s64 pBuffer, u64 size)
 {
     if (size < 64 || pBuffer == 0)

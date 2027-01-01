@@ -139,6 +139,20 @@ SIZE_ASSERT(scrVideoTableEntry, 8);
 OFFSET_ASSERT(scrVideoTableEntry, state, 0);
 OFFSET_ASSERT(scrVideoTableEntry, unk2, 2);
 
+/// Size 0x60.
+typedef struct subMypCmnWindowAnimSet_tag
+{
+    u8 unk0[72]; ///< 0x0
+    cmpPanelSearchObjAnimHandle *pAnimIn; ///< 0x48
+    cmpPanelSearchObjAnimHandle *pAnimMain; ///< 0x50
+    cmpPanelSearchObjAnimHandle *pAnimOut; ///< 0x58
+} subMypCmnWindowAnimSet;
+SIZE_ASSERT(subMypCmnWindowAnimSet, 96);
+OFFSET_ASSERT(subMypCmnWindowAnimSet, unk0, 0);
+OFFSET_ASSERT(subMypCmnWindowAnimSet, pAnimIn, 72);
+OFFSET_ASSERT(subMypCmnWindowAnimSet, pAnimMain, 80);
+OFFSET_ASSERT(subMypCmnWindowAnimSet, pAnimOut, 88);
+
 /// Size 0x18.
 typedef struct subMypListTableHeader_tag
 {

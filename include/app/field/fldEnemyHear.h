@@ -20,7 +20,7 @@ typedef struct fldEmyMiscChase_tag
     u8 unk0[240]; ///< 0x0
     s32 flags; ///< 0xF0
     u8 unkf4[12]; ///< 0xF4
-    fldPcSearchInitParam searchParam; ///< 0x100
+    fldPcSearchInitParam search; ///< 0x100
     u8 unk138[8]; ///< 0x138
     s32 rotX; ///< 0x140
     s32 rotY; ///< 0x144
@@ -34,7 +34,7 @@ SIZE_ASSERT(fldEmyMiscChase, 352);
 OFFSET_ASSERT(fldEmyMiscChase, unk0, 0);
 OFFSET_ASSERT(fldEmyMiscChase, flags, 240);
 OFFSET_ASSERT(fldEmyMiscChase, unkf4, 244);
-OFFSET_ASSERT(fldEmyMiscChase, searchParam, 256);
+OFFSET_ASSERT(fldEmyMiscChase, search, 256);
 OFFSET_ASSERT(fldEmyMiscChase, unk138, 312);
 OFFSET_ASSERT(fldEmyMiscChase, rotX, 320);
 OFFSET_ASSERT(fldEmyMiscChase, rotY, 324);

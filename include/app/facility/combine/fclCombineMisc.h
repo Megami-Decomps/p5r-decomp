@@ -72,6 +72,22 @@ SIZE_ASSERT(fclCmbMiscEntryList, 68);
 OFFSET_ASSERT(fclCmbMiscEntryList, ids, 0);
 OFFSET_ASSERT(fclCmbMiscEntryList, entryCount, 64);
 
+/// Size 0xC.
+typedef struct fclCmbMiscEntry_tag
+{
+    u16 itemId; ///< 0x0
+    u8 unk2[2]; ///< 0x2
+    u16 altItemId; ///< 0x4
+    u8 unk6[2]; ///< 0x6
+    u32 weight; ///< 0x8
+} fclCmbMiscEntry;
+SIZE_ASSERT(fclCmbMiscEntry, 12);
+OFFSET_ASSERT(fclCmbMiscEntry, itemId, 0);
+OFFSET_ASSERT(fclCmbMiscEntry, unk2, 2);
+OFFSET_ASSERT(fclCmbMiscEntry, altItemId, 4);
+OFFSET_ASSERT(fclCmbMiscEntry, unk6, 6);
+OFFSET_ASSERT(fclCmbMiscEntry, weight, 8);
+
 /// Size 0x8.
 typedef struct fclCmbMiscGrowthAdd_tag
 {
@@ -407,7 +423,9 @@ extern s32 fclCmbMiscPersonaFlagTableNum HIDDEN;
 extern fclCmbMiscSkillLimit fclCmbMiscSkillLimitTable HIDDEN;
 extern u16 *fclCmbMiscSuggestIdTable HIDDEN;
 extern s32 fclCmbMiscSuggestNum HIDDEN;
+extern u16 *fclCmbMiscPersonaIdTable HIDDEN;
 extern s32 fclCmbMiscPersonaIdCount HIDDEN;
+extern fclCmbMiscEntry *fclCmbMiscEntryTable HIDDEN;
 extern fclCmbMiscRange fclCmbMiscRangeTable HIDDEN;
 extern fclCmbMiscRate *fclCmbMiscAccidentParam HIDDEN;
 #ifdef __cplusplus

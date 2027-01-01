@@ -7,9 +7,26 @@
 INCLUDE_ASM(_ZN13MutexTlsfHeap7GetNameEv);
 INCLUDE_ASM(_ZN13MutexTlsfHeapD1Ev);
 INCLUDE_ASM(_ZN13MutexTlsfHeapD0Ev);
-INCLUDE_ASM(_ZN13MutexTlsfHeap5allocEmj);
-INCLUDE_ASM(_ZN13MutexTlsfHeap9allocTailEmj);
-INCLUDE_ASM(_ZN13MutexTlsfHeap4freeEPv);
+needleTlsfSplitBlock *MutexTlsfHeap::alloc(u64 size, u32 align)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    needleTlsfSplitBlock *pBlock = TlsfHeap::alloc(size, align);
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    return pBlock;
+}
+s64 MutexTlsfHeap::allocTail(u64 size, u32 align)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    s64 result = TlsfHeap::allocTail(size, align);
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    return result;
+}
+void MutexTlsfHeap::free(void *pBlock)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    TlsfHeap::free(pBlock);
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+}
 INCLUDE_ASM(_ZN8TlsfHeap11getTypeNameEv);
 bool TlsfHeap::contains(void const *pBlock)
 {
@@ -18,25 +35,53 @@ bool TlsfHeap::contains(void const *pBlock)
     return range->rangeStart <= addr && range->rangeEnd > addr;
 }
 
-INCLUDE_ASM(_ZN13MutexTlsfHeap7getInfoEPv);
-INCLUDE_ASM(_ZN8TlsfHeap14getBufferStartEv);
-INCLUDE_ASM(_ZN8TlsfHeap12getBufferEndEv);
+void MutexTlsfHeap::getInfo(void *pInfo)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    TlsfHeap::getInfo(pInfo);
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+}
+s64 TlsfHeap::getBufferStart()
+{
+    return m_heapStart;
+}
+s64 TlsfHeap::getBufferEnd()
+{
+    return m_heapEnd;
+}
 INCLUDE_ASM(_ZN8TlsfHeap13getAllocCountEv);
 INCLUDE_ASM(_ZN8TlsfHeap17getAllocCallCountEv);
-INCLUDE_ASM(_ZN13MutexTlsfHeap11verifyBlockEPv);
+bool MutexTlsfHeap::verifyBlock(void *pBlock)
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    bool result = TlsfHeap::verifyBlock(pBlock);
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+    return result;
+}
 INCLUDE_ASM(_ZN8TlsfHeap11GetFreeSizeEv);
 s64 MutexTlsfHeap::isThreadSafe()
 {
     return 1;
 }
 
-INCLUDE_ASM(_ZN13MutexTlsfHeap4lockEv);
-INCLUDE_ASM(_ZN13MutexTlsfHeap6unlockEv);
+void MutexTlsfHeap::lock()
+{
+    j__ZN2nn2os9LockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+}
+void MutexTlsfHeap::unlock()
+{
+    j__ZN2nn2os11UnlockMutexEPNS0_9MutexTypeE_got(&m_mutex);
+}
 void HeapNotifier::Reset()
 {
 }
 
-INCLUDE_ASM(_ZN12HeapNotifier6NotifyEv);
+void HeapNotifier::Notify()
+{
+    if (this) {
+        m_pOwner->pLink->pNotify(m_pOwner, this);
+    }
+}
 INCLUDE_ASM(nxOsHeapCreateHedgehog);
 INCLUDE_ASM(_ZN12HedgehogHeapD1Ev);
 INCLUDE_ASM(_ZN12HedgehogHeapD0Ev);

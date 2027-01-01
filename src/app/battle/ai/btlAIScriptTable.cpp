@@ -825,7 +825,13 @@ INCLUDE_ASM(btlAIScript_AI_GET_UIDTOID);
 INCLUDE_ASM(btlAIScript_AI_GET_ENHP);
 INCLUDE_ASM(btlAIScript_AI_CHK_ENALLDOWN);
 INCLUDE_ASM(btlAIScript_AI_GET_BOSSDAMAGE);
-INCLUDE_ASM(btlAIScript_AI_CLEAR_BOSSDAMAGE);
+s64 btlAIScript_AI_CLEAR_BOSSDAMAGE(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    gfw::SmartPointer<btl::Boss> spBoss(ai->m_pPackage->m_spBossBase);
+    spBoss.m_p->ResetCompletionFlag();
+    return 1;
+}
 INCLUDE_ASM(btlAIScript_AI_GET_ACTUID);
 s64 btlAIScript_AI_SET_VOICE(void)
 {
@@ -975,8 +981,18 @@ s64 btlAIScript_BTL_TALK_EXIST_BLANK(void)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_AI_GET_ENTALK_ITEM);
-INCLUDE_ASM(btlAIScript_AI_GET_ENTALK_MONEY);
+s64 btlAIScript_AI_GET_ENTALK_ITEM(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    scrSetIntReturnValue(talk->m_EnItem);
+    return 1;
+}
+s64 btlAIScript_AI_GET_ENTALK_MONEY(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    scrSetIntReturnValue(talk->m_EnMoney);
+    return 1;
+}
 s64 btlAIScript_BTL_TALK_ALLY_SPEAKER(void)
 {
     u16 playerId = scrGetIntPara(0);

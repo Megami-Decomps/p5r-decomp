@@ -46,7 +46,19 @@ s32 fldNoticeExit(fldEmyBaseUnit *unit)
 
 INCLUDE_ASM(noticeEntry_1);
 INCLUDE_ASM(fldEmyBaseClearHideFlagB);
-INCLUDE_ASM(fldEnemyStateNoticeEnter);
+s32 fldEnemyStateNoticeEnter(fldEmyBaseOwner *pOwner)
+{
+    fldEmyBaseTask *pTask = pOwner->pTask;
+    s32 iconId;
+
+    gfdDevMemSetZero(pTask->clearArea, 8);
+    fldUnitResetMove((fldUnit_t *)pOwner);
+    fldEmyBaseClearTimer((fldEmyBaseTimerReset *)pTask);
+    iconId = fldEmyMiscCreateAlertIcon((u64 **)pOwner);
+    pTask->icnId = iconId;
+    icnJobSetSpeed(iconId, 2.0f);
+    return 0;
+}
 INCLUDE_ASM(fldEnemyUpdateSight);
 s32 fldEnemyEndSightSub(fldEnemyActor *pActor)
 {
@@ -74,9 +86,48 @@ s32 fldEnemyStateCheckWaitTimerMid(fldEnemyEncountUnit *pUnit)
 }
 INCLUDE_ASM(fldEmyMiscStartChaseSearch);
 INCLUDE_ASM(fldEnemyDirectRun);
-INCLUDE_ASM(fldApproachExit);
-INCLUDE_ASM(fldEnemyStateUpdateNoticeSearch);
-INCLUDE_ASM(fldUnitInitState);
+s32 fldApproachExit(fldEmyBaseOwner *pOwner)
+{
+    fldEmyBaseTask *pTask = pOwner->pTask;
+
+    fldUnitClearFlag((fldUnit_t *)pOwner, 2);
+    pTask->flags &= ~1;
+    return 0;
+}
+s32 fldEnemyStateUpdateNoticeSearch(fldEnemyEncountUnit *pUnit)
+{
+    fldEmySearchTask *pTask = (fldEmySearchTask *)pUnit->pWork;
+    fldMainWork_t *pMainWork = (fldMainWork_t *)pUnit->pTransWork;
+
+    if (fldEnemyCheckAlertFlag((fldEnemyStatus *)pUnit)) {
+        return 16;
+    }
+    if ((pTask->flags & 1) || !fldEmyMiscCheckArea(pMainWork, &pMainWork->emyInfo.pc.unit, (fldUnit_t *)pUnit, 32)) {
+        return 21;
+    }
+    if (fldEmyBaseCheckTimeOver((fldEmyBaseTimeTimer *)pTask)) {
+        fldEmyBaseClearTimer((fldEmyBaseTimerReset *)pTask);
+        fldEnemyResetFlags((fldEnemyFlags *)pUnit);
+        if (fldEnemyCheckEnable((fldEnemyEnableUnit *)pUnit)) {
+            return 12;
+        }
+        return 10;
+    }
+    if (pTask->timer >= 4.0f) {
+        return 20;
+    }
+    return fldEnemyGetTransState((fldEnemyTransWork *)pMainWork, (fldEnemyUnit *)pUnit);
+}
+s32 fldUnitInitState(fldEnemyEncountUnit *pUnit)
+{
+    fldEmyBaseTask *pTask = (fldEmyBaseTask *)pUnit->pWork;
+    fldMainWork_t *pMainWork = (fldMainWork_t *)pUnit->pTransWork;
+
+    gfdDevMemSetZero(pTask->clearArea, 4);
+    pTask->flags |= 1;
+    fldEnemyStartAlertEffect(pMainWork->resource.pFieldTask, (fldEnemyUnit *)pUnit, 3);
+    return 0;
+}
 INCLUDE_ASM(fldStubZero);
 INCLUDE_ASM(fldFlagResetPending);
 #ifdef NON_MATCHING
@@ -97,7 +148,26 @@ s64 fldEnemyGetTransStateWait(fldEnemyTransUnit *pUnit)
 INCLUDE_ASM(fldEnemyGetTransStateWait);
 #endif
 
-INCLUDE_ASM(fldEmyBaseApproachInitClear);
+s32 fldEmyBaseApproachInitClear(fldEnemyEncountUnit *pUnit)
+{
+    fldEmyChaseTask *pTask = (fldEmyChaseTask *)pUnit->pWork;
+    fldPcSearchInitParam *pSearch = &pTask->search;
+    fldMainWork_t *pMainWork = (fldMainWork_t *)pUnit->pTransWork;
+    gfdTask *pFieldTask;
+    _VmathQuat *pRot;
+    _VmathQuat *pPcRot;
+
+    gfdDevMemSetZero(pSearch, 96);
+    pTask->limitTime = fldEmyMiscGetRangeTimeSec((fldEmyMiscModeUnit *)pUnit);
+    pFieldTask = pMainWork->resource.pFieldTask;
+    pRot = fldUnitGetRotation((fldUnit_t *)pUnit);
+    pPcRot = fldUnitGetRotation(&pMainWork->emyInfo.pc.unit);
+    fldPCInitSearchBC(pFieldTask, pSearch, (_VmathVector3 *)pRot, (_VmathVector3 *)pPcRot);
+    fldUnitSetFlag((fldUnit_t *)pUnit, 1);
+    fldEnemyStartAlertEffect(pMainWork->resource.pFieldTask, (fldEnemyUnit *)pUnit, 2);
+    pTask->icnId = fldEmyMiscCreateIcon((u64 **)pUnit);
+    return 0;
+}
 INCLUDE_ASM(fldEnemyStateUpdateApproachPlayer);
 s32 fldLocalClearWaitFlag(fldEmyBaseOwner *pOwner)
 {
@@ -107,7 +177,25 @@ s32 fldLocalClearWaitFlag(fldEmyBaseOwner *pOwner)
     pTask->icnId = 0;
     return 0;
 }
-INCLUDE_ASM(fldEnemyStateUpdateCheckPlayerSubject);
+s32 fldEnemyStateUpdateCheckPlayerSubject(fldEnemyEncountUnit *pUnit)
+{
+    fldEmyChaseTask *pTask = (fldEmyChaseTask *)pUnit->pWork;
+    fldMainWork_t *pMainWork = (fldMainWork_t *)pUnit->pTransWork;
+
+    if (pTask->elapsedTime >= pTask->limitTime && (pTask->flags & 2)) {
+        fldEnemyResetFlags((fldEnemyFlags *)pUnit);
+        if (fldEnemyCheckEnable((fldEnemyEnableUnit *)pUnit)) {
+            return 12;
+        }
+        return 10;
+    }
+    if (fldPCIsIdle((fldUnitView5E8A *)&pMainWork->emyInfo.pc.unit)
+        || fldPCCheckSubjectMode((fldPCInfo_t *)&pMainWork->emyInfo.pc.unit)
+        || !fldEmyMiscCheckArea(pMainWork, &pMainWork->emyInfo.pc.unit, (fldUnit_t *)pUnit, -39)) {
+        return fldEnemyGetTransState((fldEnemyTransWork *)pMainWork, (fldEnemyUnit *)pUnit);
+    }
+    return 18;
+}
 s32 fldEnemyEncountInitMoveDirAlt(fldEnemyActor *pActor)
 {
     fldEnemyLocal *pLocal = pActor->pLocal;

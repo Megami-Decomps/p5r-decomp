@@ -3,6 +3,18 @@
 #include "types.h"
 #include "forward.h"
 
+/// Size 0x8.
+typedef struct fclPriceEntry_tag
+{
+    u16 id; ///< 0x0
+    u16 pad_2; ///< 0x2
+    s32 price; ///< 0x4
+} fclPriceEntry;
+SIZE_ASSERT(fclPriceEntry, 8);
+OFFSET_ASSERT(fclPriceEntry, id, 0);
+OFFSET_ASSERT(fclPriceEntry, pad_2, 2);
+OFFSET_ASSERT(fclPriceEntry, price, 4);
+
 /// Size 0x14.
 struct sub_985830_ret_t
 {

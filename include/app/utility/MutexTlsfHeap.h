@@ -56,12 +56,12 @@ public:
     virtual ~MutexTlsfHeap();
     virtual void free(void *pBlock);
     virtual bool verifyBlock(void *a0);
-    static needleTlsfSplitBlock *alloc(u64 size, u32 align);
-    static s64 allocTail(u64 size, u32 align);
-    static void getInfo(void *pInfo);
-    static s64 isThreadSafe();
-    static void lock();
-    static void unlock();
+    needleTlsfSplitBlock *alloc(u64 size, u32 align);
+    s64 allocTail(u64 size, u32 align);
+    void getInfo(void *pInfo);
+    s64 isThreadSafe();
+    void lock();
+    void unlock();
 };
 SIZE_ASSERT(MutexTlsfHeap, 232);
 OFFSET_ASSERT(MutexTlsfHeap, unkb8, 192);

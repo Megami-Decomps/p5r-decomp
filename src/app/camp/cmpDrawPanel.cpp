@@ -20,7 +20,26 @@ INCLUDE_ASM(cmpDrawStampPanelArea);
 INCLUDE_ASM(fclScript_MYP_CONF_OBJECT);
 INCLUDE_ASM(fldSelectColorSetUpdate);
 INCLUDE_ASM(mypalaceMenuTaskUpdate);
-INCLUDE_ASM(mypalaceMenuTaskFree);
+void mypalaceMenuTaskFree(gfdTask *task)
+{
+    subMypCmnWindowAnimSet *pWork = (subMypCmnWindowAnimSet *)task->workData;
+    if (pWork->pAnimIn != nullptr)
+    {
+        cmpUiAnimFree(pWork->pAnimIn);
+        pWork->pAnimIn = nullptr;
+    }
+    if (pWork->pAnimMain != nullptr)
+    {
+        cmpUiAnimFree(pWork->pAnimMain);
+        pWork->pAnimMain = nullptr;
+    }
+    if (pWork->pAnimOut != nullptr)
+    {
+        cmpUiAnimFree(pWork->pAnimOut);
+        pWork->pAnimOut = nullptr;
+    }
+    gfdMemFree(pWork);
+}
 INCLUDE_ASM(cmpDrawStampPanelByMode);
 INCLUDE_ASM(subViewerPanelSetCursor);
 INCLUDE_ASM(subViewerPanelTaskUpdate);

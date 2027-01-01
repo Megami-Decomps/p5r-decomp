@@ -378,7 +378,10 @@ s32 fclCmbMiscGetSuggestId(s32 index)
 }
 
 INCLUDE_ASM(fclCmbMiscGetPersonaIdCount);
-INCLUDE_ASM(fclCmbMiscGetPersonaId);
+s32 fclCmbMiscGetPersonaId(s32 index)
+{
+    return fclCmbMiscPersonaIdTable[index];
+}
 #ifdef NON_MATCHING
 // 2/32 words differ
 datPersonaWork *fclCmbMiscFindReadyPersona(void)
@@ -513,9 +516,18 @@ void fclCmbMiscFlushParamBonus(datPersonaWork *pWork)
     }
 }
 
-INCLUDE_ASM(fclCmbMiscGetEntryItemId);
-INCLUDE_ASM(fclCmbMiscGetEntryAltItemId);
-INCLUDE_ASM(fclCmbMiscGetEntryWeight);
+s32 fclCmbMiscGetEntryItemId(s32 index)
+{
+    return fclCmbMiscEntryTable[index].itemId;
+}
+s32 fclCmbMiscGetEntryAltItemId(s32 index)
+{
+    return fclCmbMiscEntryTable[index].altItemId;
+}
+s32 fclCmbMiscGetEntryWeight(s32 index)
+{
+    return fclCmbMiscEntryTable[index].weight & 0x7FFFFFFF;
+}
 INCLUDE_ASM(fclCmbMiscGetLevelSkills);
 INCLUDE_ASM(fclCmbMiscGetSparePersonaId);
 INCLUDE_ASM(fclCmbMiscEquipNextPersona);

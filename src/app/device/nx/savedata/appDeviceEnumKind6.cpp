@@ -90,5 +90,31 @@ s32 appDeviceEnumKind6::GetCount()
     return 13;
 }
 
-INCLUDE_ASM(_ZN18appDeviceEnumKind68GetEntryEi);
-INCLUDE_ASM(_ZN18appDeviceEnumKind69FindEntryEj);
+appSaveBlockEntry *appDeviceEnumKind6::GetEntry(s32 index)
+{
+    return m_pEntries[index];
+}
+appSaveBlockEntry *appDeviceEnumKind6::FindEntry(u32 kind)
+{
+    appSaveBlockEntry **pFirst = &m_pSortedEntries[0];
+    u64 count = 13;
+    do
+    {
+        u64 half = count >> 1;
+        appSaveBlockEntry **pMid = pFirst + half;
+        count += ~half;
+        if ((*pMid)->kind < kind)
+        {
+            pFirst = pMid + 1;
+        }
+        else
+        {
+            count = half;
+        }
+    } while (count);
+    if (pFirst == &m_pSortedEntries[13])
+    {
+        return nullptr;
+    }
+    return *pFirst;
+}

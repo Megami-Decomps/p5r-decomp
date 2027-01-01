@@ -2,6 +2,47 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
+
+/// Size 0x160.
+typedef struct fldEmyChaseTask_tag
+{
+    u8 unk0[244]; ///< 0x0
+    s32 icnId; ///< 0xF4
+    u8 unkf8[8]; ///< 0xF8
+    fldPcSearchInitParam search; ///< 0x100
+    u8 unk138[16]; ///< 0x138
+    f32 elapsedTime; ///< 0x148
+    f32 limitTime; ///< 0x14C
+    u8 flags; ///< 0x150
+    u8 unk151[15]; ///< 0x151
+} fldEmyChaseTask;
+SIZE_ASSERT(fldEmyChaseTask, 352);
+OFFSET_ASSERT(fldEmyChaseTask, unk0, 0);
+OFFSET_ASSERT(fldEmyChaseTask, icnId, 244);
+OFFSET_ASSERT(fldEmyChaseTask, unkf8, 248);
+OFFSET_ASSERT(fldEmyChaseTask, search, 256);
+OFFSET_ASSERT(fldEmyChaseTask, unk138, 312);
+OFFSET_ASSERT(fldEmyChaseTask, elapsedTime, 328);
+OFFSET_ASSERT(fldEmyChaseTask, limitTime, 332);
+OFFSET_ASSERT(fldEmyChaseTask, flags, 336);
+OFFSET_ASSERT(fldEmyChaseTask, unk151, 337);
+
+/// Size 0x160.
+typedef struct fldEmySearchTask_tag
+{
+    u8 unk0[336]; ///< 0x0
+    f32 timer; ///< 0x150
+    u8 unk154[4]; ///< 0x154
+    u8 flags; ///< 0x158
+    u8 unk159[7]; ///< 0x159
+} fldEmySearchTask;
+SIZE_ASSERT(fldEmySearchTask, 352);
+OFFSET_ASSERT(fldEmySearchTask, unk0, 0);
+OFFSET_ASSERT(fldEmySearchTask, timer, 336);
+OFFSET_ASSERT(fldEmySearchTask, unk154, 340);
+OFFSET_ASSERT(fldEmySearchTask, flags, 344);
+OFFSET_ASSERT(fldEmySearchTask, unk159, 345);
 
 /// Size 0x670.
 typedef struct fldEnemyEncountUnit_tag

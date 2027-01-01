@@ -1,12 +1,45 @@
 #include "include_asm.h"
 #include "app/test/khFontTest.h"
 
-INCLUDE_ASM(khFontTestGetItemSubId);
-INCLUDE_ASM(khFontTestGetItemCategory);
-INCLUDE_ASM(khMypalaceGetEntryFlag);
-INCLUDE_ASM(khFontTestGetItemKind);
-INCLUDE_ASM(khFontTestGetItemPrice);
-INCLUDE_ASM(subAreaGetName);
+s32 khFontTestGetItemSubId(u32 idx)
+{
+    u8 *pData = khFontTestItemTable + ((u32 *)khFontTestItemTable)[4];
+
+    return ((khFontTestItemSet *)pData)->items[idx].subId;
+}
+s32 khFontTestGetItemCategory(u32 idx)
+{
+    u8 *pData = khFontTestItemTable + ((u32 *)khFontTestItemTable)[4];
+
+    return ((khFontTestItemSet *)pData)->items[idx].category;
+}
+s32 khMypalaceGetEntryFlag(u32 idx)
+{
+    u8 *pData = khFontTestItemTable + ((u32 *)khFontTestItemTable)[4];
+
+    return ((khFontTestItemSet *)pData)->items[idx].entryFlag;
+}
+s32 khFontTestGetItemKind(u32 idx)
+{
+    u8 *pData = khFontTestItemTable + ((u32 *)khFontTestItemTable)[4];
+
+    return ((khFontTestItemSet *)pData)->items[idx].kind;
+}
+s64 khFontTestGetItemPrice(u32 idx)
+{
+    u8 *pData = khFontTestItemTable + ((u32 *)khFontTestItemTable)[4];
+
+    return ((khFontTestItemSet *)pData)->items[idx].price;
+}
+khNameEntry *subAreaGetName(s32 idx)
+{
+    u8 *pBase = (u8 *)subAreaNameTable;
+    u8 *pData = pBase + ((u32 *)pBase)[4];
+    khNameSet *pSet = (khNameSet *)pData;
+    khNameEntry *pEntry = &pSet->items[idx];
+
+    return pSet->header.count > idx ? pEntry : NULL;
+}
 s32 msnOrnamentGetCount(void)
 {
     u8 *p = msnOrnamentTable + ((u32 *)msnOrnamentTable)[4];
@@ -14,8 +47,21 @@ s32 msnOrnamentGetCount(void)
     return ((u32 *)p)[2];
 }
 
-INCLUDE_ASM(msnSubTableGetEntry);
-INCLUDE_ASM(gameDataGetWeaponOrnamentInfo);
+msnOrnamentEntry *msnSubTableGetEntry(u32 idx)
+{
+    u8 *pData = msnOrnamentTable + ((u32 *)msnOrnamentTable)[4];
+
+    return &((msnOrnamentSet *)pData)->items[idx];
+}
+khNameEntry *gameDataGetWeaponOrnamentInfo(s32 idx)
+{
+    u8 *pBase = (u8 *)gameWeaponOrnamentData;
+    u8 *pData = pBase + ((u32 *)pBase)[4];
+    khNameSet *pSet = (khNameSet *)pData;
+    khNameEntry *pEntry = &pSet->items[idx];
+
+    return pSet->header.count > idx ? pEntry : NULL;
+}
 s32 msnAwardGetCount(void)
 {
     u8 *p = awardMissionTable + ((u32 *)awardMissionTable)[4];
@@ -23,11 +69,39 @@ s32 msnAwardGetCount(void)
     return ((u32 *)p)[2];
 }
 
-INCLUDE_ASM(msnAwardGetKind);
-INCLUDE_ASM(msnDataGetAwardValue);
-INCLUDE_ASM(awardGetTargetCount);
-INCLUDE_ASM(awardGetCondType);
-INCLUDE_ASM(subAwardGetName);
+s32 msnAwardGetKind(u32 idx)
+{
+    u8 *pData = awardMissionTable + ((u32 *)awardMissionTable)[4];
+
+    return ((awardMissionSet *)pData)->items[idx].kind;
+}
+s32 msnDataGetAwardValue(u32 idx)
+{
+    u8 *pData = awardMissionTable + ((u32 *)awardMissionTable)[4];
+
+    return ((awardMissionSet *)pData)->items[idx].value;
+}
+s32 awardGetTargetCount(u32 idx)
+{
+    u8 *pData = awardMissionTable + ((u32 *)awardMissionTable)[4];
+
+    return ((awardMissionSet *)pData)->items[idx].targetCount;
+}
+s32 awardGetCondType(u32 idx)
+{
+    u8 *pData = awardMissionTable + ((u32 *)awardMissionTable)[4];
+
+    return ((awardMissionSet *)pData)->items[idx].condType;
+}
+khNameEntry *subAwardGetName(s32 idx)
+{
+    u8 *pBase = (u8 *)subAwardNameData;
+    u8 *pData = pBase + ((u32 *)pBase)[4];
+    khNameSet *pSet = (khNameSet *)pData;
+    khNameEntry *pEntry = &pSet->items[idx];
+
+    return pSet->header.count > idx ? pEntry : NULL;
+}
 INCLUDE_ASM(subMypTableTaskStart);
 INCLUDE_ASM(subMypTableLoadProc);
 INCLUDE_ASM(gameFreeWorkDataC);
