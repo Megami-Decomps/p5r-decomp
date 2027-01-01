@@ -34,9 +34,9 @@ struct _cmp_skill_draw_type
     _cmpStateBase_t panelState; ///< 0x170
     _cmpStateBase_t cursorState; ///< 0x188
     _cmpStateBase_t iconState; ///< 0x1A0
-    u8 unk1b8[24]; ///< 0x1B8
+    _cmpStateBase_t useState; ///< 0x1B8
     _cmpStateBase_t infoState; ///< 0x1D0
-    u8 unk1e8[24]; ///< 0x1E8
+    _cmpStateBase_t resetState; ///< 0x1E8
     _cmpStateBase_t fadeState; ///< 0x200
     _cmpStateBase_t openState; ///< 0x218
     _cmpStateBase_t closeState; ///< 0x230
@@ -89,9 +89,9 @@ OFFSET_ASSERT(_cmp_skill_draw_type, mainState, 344);
 OFFSET_ASSERT(_cmp_skill_draw_type, panelState, 368);
 OFFSET_ASSERT(_cmp_skill_draw_type, cursorState, 392);
 OFFSET_ASSERT(_cmp_skill_draw_type, iconState, 416);
-OFFSET_ASSERT(_cmp_skill_draw_type, unk1b8, 440);
+OFFSET_ASSERT(_cmp_skill_draw_type, useState, 440);
 OFFSET_ASSERT(_cmp_skill_draw_type, infoState, 464);
-OFFSET_ASSERT(_cmp_skill_draw_type, unk1e8, 488);
+OFFSET_ASSERT(_cmp_skill_draw_type, resetState, 488);
 OFFSET_ASSERT(_cmp_skill_draw_type, fadeState, 512);
 OFFSET_ASSERT(_cmp_skill_draw_type, openState, 536);
 OFFSET_ASSERT(_cmp_skill_draw_type, closeState, 560);

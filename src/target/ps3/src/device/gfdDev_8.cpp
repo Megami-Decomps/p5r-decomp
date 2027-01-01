@@ -335,7 +335,7 @@ INCLUDE_ASM(gfdDevTextureStateSetTexture);
 // 118/135 words differ
 void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *pSet, u32 slot, gfdDeviceRenderStateParams *pParams)
 {
-    f32 lodBias = *(f32 *)&pParams->unk18[4];
+    f32 lodBias = pParams->lodBias;
     s32 mode;
     gfdDeviceRenderStateParams *pSlot;
 
@@ -351,7 +351,7 @@ void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *pSet, u32 slot, gfdDe
         }
         else
         {
-            lodBias = *(f32 *)&appResrcSysBase->pad2BB4[0];
+            lodBias = appResrcSysBase->gfdSamplerStateCacheB;
         }
     }
     else if (lodBias == -4098.0f)
@@ -372,7 +372,7 @@ void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *pSet, u32 slot, gfdDe
         mode = 0;
     }
 
-    pSlot = (gfdDeviceRenderStateParams *)&pSet->unk0[128] + slot;
+    pSlot = &pSet->slots[slot];
     if (pParams->mipFilter != pSlot->mipFilter
         || pParams->wrapMode != pSlot->wrapMode
         || pParams->stateMode != pSlot->stateMode
@@ -380,12 +380,12 @@ void gfdDevTextureStateSetSampler(gfdDeviceRenderStateSet *pSet, u32 slot, gfdDe
         || pParams->stateKey != pSlot->stateKey
         || pParams->magFilter != pSlot->magFilter
         || pParams->value != pSlot->value
-        || pSlot->unk18[0] != (u8)mode
-        || lodBias != *(f32 *)&pSlot->unk18[4])
+        || pSlot->mode != (u8)mode
+        || lodBias != pSlot->lodBias)
     {
         *pSlot = *pParams;
-        pSlot->unk18[0] = mode;
-        *(f32 *)&pSlot->unk18[4] = lodBias;
+        pSlot->mode = mode;
+        pSlot->lodBias = lodBias;
         pSet->dirtyMask |= 1 << slot;
     }
 }

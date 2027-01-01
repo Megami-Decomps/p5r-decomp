@@ -8,12 +8,14 @@
 typedef struct gfdEPLPolygonBoardCreateArgs_tag
 {
     u8 flags; ///< 0x0
-    u8 unk1[27]; ///< 0x1
+    u8 unk1[23]; ///< 0x1
+    f32 timeScale; ///< 0x18
     s32 subType; ///< 0x1C
 } gfdEPLPolygonBoardCreateArgs;
 SIZE_ASSERT(gfdEPLPolygonBoardCreateArgs, 32);
 OFFSET_ASSERT(gfdEPLPolygonBoardCreateArgs, flags, 0);
 OFFSET_ASSERT(gfdEPLPolygonBoardCreateArgs, unk1, 1);
+OFFSET_ASSERT(gfdEPLPolygonBoardCreateArgs, timeScale, 24);
 OFFSET_ASSERT(gfdEPLPolygonBoardCreateArgs, subType, 28);
 
 /// Size 0xA0.

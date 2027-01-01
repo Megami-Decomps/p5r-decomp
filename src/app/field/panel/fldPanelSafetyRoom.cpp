@@ -71,7 +71,7 @@ void fldSafetyRoomMenuExit(gfdTask *id)
     gfdTask *task = id != nullptr ? id : pMenuTask;
     fldPanelSafetyRoomDrawState *pWork = static_cast<fldPanelSafetyRoomDrawState *>(task->workData);
 
-    *reinterpret_cast<u32 *>(pWork->unk4) |= 1;
+    pWork->exitFlags |= 1;
 }
 
 

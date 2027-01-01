@@ -85,7 +85,7 @@ void itfBacklogInitFromRear(itfBacklogInitParam *a0)
     if (pRear) {
         itfBacklogInitLayout *pLast = (itfBacklogInitLayout *)list_getParentList(pRear);
 
-        itfBacklogInit((itfBacklogInitWork *)a0, *(s32 *)pLast->unk0, pLast->lineId, pLast->lineType + 1, *(s32 *)&pLast->lineFlags, &pLast->unk15[3]);
+        itfBacklogInit((itfBacklogInitWork *)a0, pLast->param, pLast->lineId, pLast->lineType + 1, *(s32 *)&pLast->lineFlags, &pLast->unk15[3]);
     }
 }
 
@@ -467,7 +467,7 @@ void itfBacklogRebuildLast(itfBacklogCreateWork *a0)
     if (pRear) {
         itfBacklogInitLayout *pLast = (itfBacklogInitLayout *)list_getParentList(pRear);
 
-        itfBacklogAddMessage((itfMenuListParam *)a0, *(s32 *)pLast->unk0, pLast->lineId, pLast->lineType + 1, *(s32 *)&pLast->lineFlags, (s64)&pLast->unk15[3]);
+        itfBacklogAddMessage((itfMenuListParam *)a0, pLast->param, pLast->lineId, pLast->lineType + 1, *(s32 *)&pLast->lineFlags, (s64)&pLast->unk15[3]);
     }
 }
 

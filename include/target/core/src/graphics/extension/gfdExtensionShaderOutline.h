@@ -6,20 +6,24 @@
 /// Size 0x50.
 typedef struct gfdExtensionShaderOutlineData_tag
 {
-    u8 unk0[40]; ///< 0x0
+    u32 header; ///< 0x0
+    u8 unk4[20]; ///< 0x4
+    f32 colorA[4]; ///< 0x18
     f32 thickness; ///< 0x28
     f32 miterLimit; ///< 0x2C
-    u8 unk30[16]; ///< 0x30
+    f32 colorB[4]; ///< 0x30
     f32 shadowX; ///< 0x40
     f32 shadowY; ///< 0x44
     s32 flags; ///< 0x48
     u8 unk4c[4]; ///< 0x4C
 } gfdExtensionShaderOutlineData;
 SIZE_ASSERT(gfdExtensionShaderOutlineData, 80);
-OFFSET_ASSERT(gfdExtensionShaderOutlineData, unk0, 0);
+OFFSET_ASSERT(gfdExtensionShaderOutlineData, header, 0);
+OFFSET_ASSERT(gfdExtensionShaderOutlineData, unk4, 4);
+OFFSET_ASSERT(gfdExtensionShaderOutlineData, colorA, 24);
 OFFSET_ASSERT(gfdExtensionShaderOutlineData, thickness, 40);
 OFFSET_ASSERT(gfdExtensionShaderOutlineData, miterLimit, 44);
-OFFSET_ASSERT(gfdExtensionShaderOutlineData, unk30, 48);
+OFFSET_ASSERT(gfdExtensionShaderOutlineData, colorB, 48);
 OFFSET_ASSERT(gfdExtensionShaderOutlineData, shadowX, 64);
 OFFSET_ASSERT(gfdExtensionShaderOutlineData, shadowY, 68);
 OFFSET_ASSERT(gfdExtensionShaderOutlineData, flags, 72);

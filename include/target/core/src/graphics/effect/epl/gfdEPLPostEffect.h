@@ -115,11 +115,11 @@ OFFSET_ASSERT(gfdEPLPostEffectCurveRef, pCurveSet, 0);
 /// Size 0x8.
 typedef struct gfdEPLPostEffectCurveSet_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u32 type; ///< 0x0
     f32 value; ///< 0x4
 } gfdEPLPostEffectCurveSet;
 SIZE_ASSERT(gfdEPLPostEffectCurveSet, 8);
-OFFSET_ASSERT(gfdEPLPostEffectCurveSet, unk0, 0);
+OFFSET_ASSERT(gfdEPLPostEffectCurveSet, type, 0);
 OFFSET_ASSERT(gfdEPLPostEffectCurveSet, value, 4);
 
 /// Size 0x60.

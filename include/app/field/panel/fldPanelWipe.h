@@ -27,11 +27,13 @@ OFFSET_ASSERT(fldCalendarPak, pLast, 5648);
 /// Size 0x68.
 typedef struct fldCaptureBuffer_tag
 {
-    u8 flags[96]; ///< 0x0
+    u16 flags; ///< 0x0
+    u8 unk2[94]; ///< 0x2
     gfdTexture *pTexture; ///< 0x60
 } fldCaptureBuffer;
 SIZE_ASSERT(fldCaptureBuffer, 104);
 OFFSET_ASSERT(fldCaptureBuffer, flags, 0);
+OFFSET_ASSERT(fldCaptureBuffer, unk2, 2);
 OFFSET_ASSERT(fldCaptureBuffer, pTexture, 96);
 
 /// Size 0x44.

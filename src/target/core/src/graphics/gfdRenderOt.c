@@ -183,7 +183,7 @@ char gfdRenderOtInitialize(u32 prioMax)
     gfdDevMemSetZero(pPacket, 64);
     pGlobal->gfdRenderPacketBufferPtr = pPacket;
 
-    *(u32 *)&pGlobal->padB80[0] = prioMax;
+    pGlobal->renderOtPrioMax = prioMax;
     return 1;
 }
 

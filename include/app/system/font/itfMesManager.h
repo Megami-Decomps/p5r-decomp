@@ -790,7 +790,7 @@ struct itfMsgProcedure_s
     u8 unk0[8]; ///< 0x0
     s32(*pCallback)(s32, s32); ///< 0x8
     s64 pExecute; ///< 0x10
-    u8 unk18[16]; ///< 0x18
+    s32 params[4]; ///< 0x18
     s32 procMode; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     s64 pData; ///< 0x30
@@ -803,7 +803,7 @@ SIZE_ASSERT(itfMsgProcedure_s, 72);
 OFFSET_ASSERT(itfMsgProcedure_s, unk0, 0);
 OFFSET_ASSERT(itfMsgProcedure_s, pCallback, 8);
 OFFSET_ASSERT(itfMsgProcedure_s, pExecute, 16);
-OFFSET_ASSERT(itfMsgProcedure_s, unk18, 24);
+OFFSET_ASSERT(itfMsgProcedure_s, params, 24);
 OFFSET_ASSERT(itfMsgProcedure_s, procMode, 40);
 OFFSET_ASSERT(itfMsgProcedure_s, unk2c, 44);
 OFFSET_ASSERT(itfMsgProcedure_s, pData, 48);

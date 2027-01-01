@@ -21,12 +21,18 @@ OFFSET_ASSERT(iitem_s, pWork, 24);
 /// Size 0x28.
 struct ilist_s
 {
-    u8 Link[24]; ///< 0x0
+    u32 count; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    iitem_s *pHead; ///< 0x8
+    iitem_s *pRear; ///< 0x10
     void *proc; ///< 0x18
     void *pWork; ///< 0x20
 };
 SIZE_ASSERT(ilist_s, 40);
-OFFSET_ASSERT(ilist_s, Link, 0);
+OFFSET_ASSERT(ilist_s, count, 0);
+OFFSET_ASSERT(ilist_s, unk4, 4);
+OFFSET_ASSERT(ilist_s, pHead, 8);
+OFFSET_ASSERT(ilist_s, pRear, 16);
 OFFSET_ASSERT(ilist_s, proc, 24);
 OFFSET_ASSERT(ilist_s, pWork, 32);
 

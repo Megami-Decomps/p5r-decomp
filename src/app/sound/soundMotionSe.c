@@ -27,7 +27,7 @@ void sndMotionSeLoad(sndMotionSeObject *pSe)
     gfdDevMemCopy(header, pFile, 64);
     header[0] = __builtin_bswap32(header[0]);
     header[1] = __builtin_bswap32(header[1]);
-    *(u32 *)&pData->sndMotionSeBody[16] = header[1];
+    pData->sndCount = header[1];
     pData->sndData = gfdMemAllocCore((u64)header[1] << 7);
     pData->sndAllocData = gfdMemAllocCore(8ULL * header[1]);
     gfdDevMemCopy(pData->sndData, pFile + 64, (u64)header[1] << 7);
@@ -53,7 +53,7 @@ sndMotionSeObject *sndMotionSeClone(sndMotionSeObject *pSrc)
     gfdDevMemCopy(pSe, pSrc, 64);
     resrcSoundMotionSeData *pDst = (resrcSoundMotionSeData *)pSe;
     resrcSoundMotionSeData *pOrg = (resrcSoundMotionSeData *)pSrc;
-    pDst->sndAllocData = gfdMemAllocCore(8ULL * *(u32 *)&pOrg->sndMotionSeBody[16]);
+    pDst->sndAllocData = gfdMemAllocCore(8ULL * pOrg->sndCount);
     (*pOrg->sndRefCount)++;
     return pSe;
 }

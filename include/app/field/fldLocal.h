@@ -615,7 +615,7 @@ typedef struct fldLocalInfo18_tag
     s16 spawnKind; ///< 0x4
     u8 randMin; ///< 0x6
     u8 randMax; ///< 0x7
-    u8 unk8[2]; ///< 0x8
+    u16 packNo; ///< 0x8
     s16 param; ///< 0xA
     s16 objId; ///< 0xC
     s8 flags; ///< 0xE
@@ -633,7 +633,7 @@ OFFSET_ASSERT(fldLocalInfo18, unk2, 2);
 OFFSET_ASSERT(fldLocalInfo18, spawnKind, 4);
 OFFSET_ASSERT(fldLocalInfo18, randMin, 6);
 OFFSET_ASSERT(fldLocalInfo18, randMax, 7);
-OFFSET_ASSERT(fldLocalInfo18, unk8, 8);
+OFFSET_ASSERT(fldLocalInfo18, packNo, 8);
 OFFSET_ASSERT(fldLocalInfo18, param, 10);
 OFFSET_ASSERT(fldLocalInfo18, objId, 12);
 OFFSET_ASSERT(fldLocalInfo18, flags, 14);

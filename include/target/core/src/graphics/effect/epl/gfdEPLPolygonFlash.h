@@ -258,7 +258,8 @@ typedef struct gfdEPLPolygonFlashSetup_tag
     s32 mode; ///< 0x8
     f32 fadeIn; ///< 0xC
     f32 fadeOut; ///< 0x10
-    u8 unk14[112]; ///< 0x14
+    u8 unk14[108]; ///< 0x14
+    f32 timeScale; ///< 0x80
     s32 keyNum; ///< 0x84
 } gfdEPLPolygonFlashSetup;
 SIZE_ASSERT(gfdEPLPolygonFlashSetup, 136);
@@ -269,6 +270,7 @@ OFFSET_ASSERT(gfdEPLPolygonFlashSetup, mode, 8);
 OFFSET_ASSERT(gfdEPLPolygonFlashSetup, fadeIn, 12);
 OFFSET_ASSERT(gfdEPLPolygonFlashSetup, fadeOut, 16);
 OFFSET_ASSERT(gfdEPLPolygonFlashSetup, unk14, 20);
+OFFSET_ASSERT(gfdEPLPolygonFlashSetup, timeScale, 128);
 OFFSET_ASSERT(gfdEPLPolygonFlashSetup, keyNum, 132);
 
 /// Size 0xA8.

@@ -230,10 +230,10 @@ void fldCaptureUpdate_1(fldCaptureBuffer *pBuffer, long double a1)
         pTexture = gfdTextureCreateBlank(width, j_gfdDeviceGetHeight(), 4, 16);
         pBuffer->pTexture = (s64)pTexture;
     }
-    if ((pBuffer->flags[0] & 1) == 0)
+    if ((pBuffer->flags & 1) == 0)
     {
         gfdRenderCaptureEx(87, pTexture, 0);
-        *(u16 *)pBuffer->flags |= 1;
+        pBuffer->flags |= 1;
     }
 }
 

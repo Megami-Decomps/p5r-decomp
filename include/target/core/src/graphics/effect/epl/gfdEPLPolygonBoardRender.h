@@ -34,7 +34,7 @@ OFFSET_ASSERT(gfdEPLMotionParams, unk10c, 268);
 /// Size 0x18.
 typedef struct gfdEPLMotionState_tag
 {
-    u8 timer[4]; ///< 0x0
+    f32 timer; ///< 0x0
     f32 angle; ///< 0x4
     f32 speedX; ///< 0x8
     f32 speedY; ///< 0xC

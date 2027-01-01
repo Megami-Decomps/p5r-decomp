@@ -175,7 +175,7 @@ void gfdEnvironmentShadowApplyScene(gfdEnvironmentShadow *pEnvShadow)
     gfdGlb.shadowDepthRange = pEnvShadow->depthRange;
     gfdGlb.shadowEpsilon = pEnvShadow->epsilon;
     *(f32 *)&gfdGlb.gfdDeviceRenderSetting31 = pEnvShadow->dimmerAmb;
-    *(f32 *)&gfdGlb.unk2428 = pEnvShadow->dimmerDif;
+    gfdGlb.shadowDimmerDif = pEnvShadow->dimmerDif;
     gfdGlb.gfdEnvSceneState = pEnvShadow->bias;
     word3 = pEnvShadow->words.w[3];
     gfdGlb.gfdDeviceRenderSetting28 = word3;
@@ -189,7 +189,7 @@ void gfdEnvironmentShadowApplyScene(gfdEnvironmentShadow *pEnvShadow)
     {
         gfdGlb.flags.word = flags | 1;
         gfdGlb.gfdDeviceRenderSetting31 = 0x3F800000;
-        gfdGlb.unk2428 = 0x3F800000;
+        gfdGlb.shadowDimmerDif = 1.0f;
     }
     gfdGlb.gfdDeviceRenderSetting28 = word3 | 4;
 }

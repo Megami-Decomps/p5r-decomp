@@ -2292,7 +2292,7 @@ typedef struct khFontTestPreviewSlideWork_tag
 {
     u8 unk0[40]; ///< 0x0
     s16 slotIndex; ///< 0x28
-    u8 unk2a[2]; ///< 0x2A
+    s16 itemId; ///< 0x2A
     f32 offsetX; ///< 0x2C
     f32 offsetY; ///< 0x30
     u8 unk34[4]; ///< 0x34
@@ -2303,7 +2303,7 @@ typedef struct khFontTestPreviewSlideWork_tag
 SIZE_ASSERT(khFontTestPreviewSlideWork, 68);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, unk0, 0);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, slotIndex, 40);
-OFFSET_ASSERT(khFontTestPreviewSlideWork, unk2a, 42);
+OFFSET_ASSERT(khFontTestPreviewSlideWork, itemId, 42);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, offsetX, 44);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, offsetY, 48);
 OFFSET_ASSERT(khFontTestPreviewSlideWork, unk34, 52);

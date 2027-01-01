@@ -36,7 +36,7 @@ typedef struct itfPanelMapItems_tag
     u8 unk14[11308]; ///< 0x14
     u8 itemFlags[2320]; ///< 0x2C40
     s32 itemCount; ///< 0x3550
-    u8 itemRates[4]; ///< 0x3554
+    f32 itemRates[1]; ///< 0x3554
 } itfPanelMapItems;
 SIZE_ASSERT(itfPanelMapItems, 13656);
 OFFSET_ASSERT(itfPanelMapItems, unk0, 0);

@@ -222,7 +222,7 @@ s32 fldLocalGetEncountPackNo(fldMainWork_t *pWork)
     {
         if (fldLocalCheckDngSubRoute(pWork))
         {
-            return *(u16 *)fldLocalGetATDngPack((u16)pWork->resource.h[131], (u16)pWork->resource.h[132])->unk8;
+            return fldLocalGetATDngPack((u16)pWork->resource.h[131], (u16)pWork->resource.h[132])->packNo;
         }
         return (u16)fldCmnGetDngPack(pWork->resource.h[124], pWork->resource.h[125])->maskId;
     }

@@ -7,7 +7,7 @@ INCLUDE_ASM(gfdExtensionShaderToonRelease);
 u32 *gfdExtensionShaderToonCreate(gfdExtensionShaderToonDesc *pDesc, u32 allocArg0, char *pAllocName, u32 allocArg1)
 {
     gfdExtensionShaderToonDesc *pToon = (gfdExtensionShaderToonDesc *)gfdChipAllocCore(sizeof(gfdExtensionShaderToonDesc));
-    u32 *pHead = (u32 *)pToon->unk0;
+    u32 *pHead = &pToon->header;
 
     gfdDevMemSetZero(pToon, sizeof(gfdExtensionShaderToonDesc));
     pToon->levelCount = 0x3F800000;

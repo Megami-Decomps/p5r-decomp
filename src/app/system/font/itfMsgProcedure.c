@@ -4,12 +4,12 @@
 
 s32 itfMsgProcedureGetParam(s32 id, s32 index)
 {
-    return *(s32 *)&itfMesMngGetProcedure(id)->unk18[4 * index];
+    return itfMesMngGetProcedure(id)->params[index];
 }
 
 void itfMsgProcedureSetParam(s32 id, s32 index, s32 param)
 {
-    *(s32 *)&itfMesMngGetProcedure(id)->unk18[4 * index] = param;
+    itfMesMngGetProcedure(id)->params[index] = param;
 }
 
 void itfMsgProcSetMesAngle(s32 id, f32 angle)

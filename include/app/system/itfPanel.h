@@ -152,13 +152,13 @@ OFFSET_ASSERT(itfPanelMapObject, handle, 112);
 /// Size 0x40.
 typedef struct itfPanelMapRefData_tag
 {
-    u8 unk0[2]; ///< 0x0
+    u16 flags; ///< 0x0
     s16 state; ///< 0x2
     u8 unk4[52]; ///< 0x4
     s64 pSlotMsg; ///< 0x38
 } itfPanelMapRefData;
 SIZE_ASSERT(itfPanelMapRefData, 64);
-OFFSET_ASSERT(itfPanelMapRefData, unk0, 0);
+OFFSET_ASSERT(itfPanelMapRefData, flags, 0);
 OFFSET_ASSERT(itfPanelMapRefData, state, 2);
 OFFSET_ASSERT(itfPanelMapRefData, unk4, 4);
 OFFSET_ASSERT(itfPanelMapRefData, pSlotMsg, 56);

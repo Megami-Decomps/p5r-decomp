@@ -130,7 +130,7 @@ void fldPanelMementosClose(void)
     if (pTask != NULL)
     {
         pMain = (fldPanelMmtMapMain *)pTask->workData;
-        *(s32 *)&pMain->unk28 = 4;
+        pMain->closeState = 4;
         if (pMain->pSprite != 0)
         {
             sprDestroyHandle__(pMain->pSprite);

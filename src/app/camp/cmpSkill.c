@@ -40,8 +40,8 @@ void cmpSkillResetUseState(cmpSkillUseState *pState)
     _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)pState;
     s32 state = work->seqSub <= work->prevSeqSub ? 1 : 2;
 
-    cmpStateBaseReset((_cmpStateBase_t *)work->unk1b8, state, 3);
-    cmpStateBaseReset((_cmpStateBase_t *)work->unk1e8, state, 3);
+    cmpStateBaseReset(&work->useState, state, 3);
+    cmpStateBaseReset(&work->resetState, state, 3);
 }
 
 void cmpSkillResetCursor(cmpSkillCursor *pCursor)
@@ -49,7 +49,7 @@ void cmpSkillResetCursor(cmpSkillCursor *pCursor)
     _cmp_skill_draw_type *work = (_cmp_skill_draw_type *)pCursor;
     s32 state = work->seqIdx <= work->prevSeqIdx ? 1 : 2;
 
-    cmpStateBaseReset((_cmpStateBase_t *)work->unk1e8, state, 3);
+    cmpStateBaseReset(&work->resetState, state, 3);
 }
 
 void cmpSkillSetEffectLevel(cmpSkillEffectWork *pWork, s32 level)

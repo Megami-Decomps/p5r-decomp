@@ -63,13 +63,13 @@ void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg)
     {
         endTimer = -2.0f;
     }
-    if (deltaTime + *(f32 *)pState->timer > duration)
+    if (deltaTime + pState->timer > duration)
     {
         timer = endTimer;
     }
     else
     {
-        timer = *(f32 *)pState->timer;
+        timer = pState->timer;
     }
     if (timer == -1.0f)
     {
@@ -112,7 +112,7 @@ void gfdEPLPolygonBoardUpdateMotion(gfdEplMotionUpdateParam *arg)
         vy = step * pState->speedY;
         pState->posX = vx - step * vy;
     }
-    *(f32 *)pState->timer = newTimer;
+    pState->timer = newTimer;
     pMotion->flags &= ~1u;
 }
 

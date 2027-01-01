@@ -674,7 +674,7 @@ s32 gfdEPLPostEffectStreamWrite(gfdStream *pStream, gfdEPLPostEffectData *pData)
     s32 size = gfdStreamWriteUInt32(pStream, pData->type);
     gfdEPLPostEffectCurveRef *pRef = (gfdEPLPostEffectCurveRef *)pData->pFloatEntry;
     gfdEPLPostEffectCurveSet *pSet = pRef->pCurveSet;
-    size += gfdStreamWriteUInt32(pStream, *(u32 *)pSet->unk0);
+    size += gfdStreamWriteUInt32(pStream, pSet->type);
     size += gfdStreamWriteFloat(pStream, pSet->value);
     s32 (*(*pRows)[10])(gfdStream *, gfdEPLPostEffectCurveSet *) = (s32 (*(*)[10])(gfdStream *, gfdEPLPostEffectCurveSet *))gfdEPLPostEffectTypeTable;
     s32 (*pWrite)(gfdStream *, gfdEPLPostEffectCurveSet *) = pRows[(u32)pData->type][7];

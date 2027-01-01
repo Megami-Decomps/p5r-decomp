@@ -84,13 +84,13 @@ list_getWork_ret_t *list_getWork(ilist_s *plist)
 INCLUDE_ASM(list_add);
 iitem_s *list_getRear(ilist_s *plist)
 {
-    return *(iitem_s **)&plist->Link[16];
+    return plist->pRear;
 }
 
 INCLUDE_ASM(shdListInvokeCallbackAt);
 iitem_s *list_getItem(ilist_s *plist, s32 num)
 {
-    iitem_s *result = *(iitem_s **)&plist->Link[8];
+    iitem_s *result = plist->pHead;
     s32 i = 1;
     if (num >= 1 && result != NULL)
     {
@@ -110,12 +110,12 @@ iitem_s *list_getItem(ilist_s *plist, s32 num)
 INCLUDE_ASM(list_deleteItem);
 iitem_s *list_getHead(ilist_s *plist)
 {
-    return *(iitem_s **)&plist->Link[8];
+    return plist->pHead;
 }
 
 u32 list_getItemNum(ilist_s *pList)
 {
-    return *(u32 *)pList->Link;
+    return pList->count;
 }
 
 s32 list_getNo(ilist_s *plist, iitem_s *pitem)
@@ -124,7 +124,7 @@ s32 list_getNo(ilist_s *plist, iitem_s *pitem)
     {
         return -1;
     }
-    iitem_s *node = *(iitem_s **)&plist->Link[8];
+    iitem_s *node = plist->pHead;
     if (node == NULL)
     {
         return -1;

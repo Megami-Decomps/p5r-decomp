@@ -352,7 +352,7 @@ typedef struct fldEnemyEncountBlur_tag
     s32 unk12c_2; ///< 0x138
     u8 unk13c[196]; ///< 0x13C
     fldUnit_t *pUnit; ///< 0x200
-    u8 unk208[2]; ///< 0x208
+    u16 flags; ///< 0x208
     s16 blurLevel; ///< 0x20A
     s16 blurNext; ///< 0x20C
     u8 unk20e[6]; ///< 0x20E
@@ -401,7 +401,7 @@ OFFSET_ASSERT(fldEnemyEncountBlur, unk124_2, 304);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk12c_2, 312);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk13c, 316);
 OFFSET_ASSERT(fldEnemyEncountBlur, pUnit, 512);
-OFFSET_ASSERT(fldEnemyEncountBlur, unk208, 520);
+OFFSET_ASSERT(fldEnemyEncountBlur, flags, 520);
 OFFSET_ASSERT(fldEnemyEncountBlur, blurLevel, 522);
 OFFSET_ASSERT(fldEnemyEncountBlur, blurNext, 524);
 OFFSET_ASSERT(fldEnemyEncountBlur, unk20e, 526);

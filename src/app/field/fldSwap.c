@@ -455,7 +455,7 @@ u32 *fldSwapWordRecord(fldSwapWordRecord_t *pRecord)
     pRecord->wordB = __builtin_bswap32(pRecord->wordB);
     pRecord->wordC = __builtin_bswap32(pRecord->wordC);
     pRecord->wordA = __builtin_bswap32(pRecord->wordA);
-    return (u32 *)pRecord->unk0;
+    return &pRecord->head;
 }
 
 u16 *fldSwapHalfRecord(fldSwapHalfRecord_t *pRecord)

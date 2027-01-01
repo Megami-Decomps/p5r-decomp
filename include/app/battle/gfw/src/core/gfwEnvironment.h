@@ -431,7 +431,7 @@ public:
     f32 m_gainFrom; ///< 0x808
     f32 m_gainTo; ///< 0x80C
     f32 m_TargetDelta; ///< 0x810
-    u8 m_unk814[4]; ///< 0x814
+    f32 m_gainBase; ///< 0x814
     s32 m_haloFlag; ///< 0x818
     f32 m_haloTimer; ///< 0x81C
     f32 m_haloLast; ///< 0x820
@@ -440,7 +440,7 @@ public:
     f32 m_biasFrom; ///< 0x82C
     f32 m_biasTo; ///< 0x830
     f32 m_SourceDelta; ///< 0x834
-    u8 m_unk838[4]; ///< 0x838
+    f32 m_biasBase; ///< 0x838
     s32 m_hazeFlag; ///< 0x83C
     f32 m_hazeTimer; ///< 0x840
     f32 m_hazeLast; ///< 0x844
@@ -978,7 +978,7 @@ OFFSET_ASSERT(gfw::Environment, m_TargetLast, 2052);
 OFFSET_ASSERT(gfw::Environment, m_gainFrom, 2056);
 OFFSET_ASSERT(gfw::Environment, m_gainTo, 2060);
 OFFSET_ASSERT(gfw::Environment, m_TargetDelta, 2064);
-OFFSET_ASSERT(gfw::Environment, m_unk814, 2068);
+OFFSET_ASSERT(gfw::Environment, m_gainBase, 2068);
 OFFSET_ASSERT(gfw::Environment, m_haloFlag, 2072);
 OFFSET_ASSERT(gfw::Environment, m_haloTimer, 2076);
 OFFSET_ASSERT(gfw::Environment, m_haloLast, 2080);
@@ -987,7 +987,7 @@ OFFSET_ASSERT(gfw::Environment, m_SourceLast, 2088);
 OFFSET_ASSERT(gfw::Environment, m_biasFrom, 2092);
 OFFSET_ASSERT(gfw::Environment, m_biasTo, 2096);
 OFFSET_ASSERT(gfw::Environment, m_SourceDelta, 2100);
-OFFSET_ASSERT(gfw::Environment, m_unk838, 2104);
+OFFSET_ASSERT(gfw::Environment, m_biasBase, 2104);
 OFFSET_ASSERT(gfw::Environment, m_hazeFlag, 2108);
 OFFSET_ASSERT(gfw::Environment, m_hazeTimer, 2112);
 OFFSET_ASSERT(gfw::Environment, m_hazeLast, 2116);

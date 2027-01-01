@@ -136,7 +136,7 @@ void gfdEPLPolygonBoardUpdate(gfdEPLPolygonBoard *pPolyBoard, f32 deltaTime)
 {
     u64 job[8];
     gfdEPLPolygonBoardCreateArgs *pParams = (gfdEPLPolygonBoardCreateArgs *)pPolyBoard->params->data;
-    f32 step = *(f32 *)&pParams->unk1[23] * deltaTime;
+    f32 step = pParams->timeScale * deltaTime;
 
     pPolyBoard->dirty = (pPolyBoard->dirty & 0x7FFFFFFE) | 1;
     gfdThJobEPLPolygonBoardBehaviorUpdateSetup((gfdJob *)job, pPolyBoard, step);

@@ -9,7 +9,8 @@
 typedef struct gfdEPLPolygonCircleAllocParams_tag
 {
     u8 flags; ///< 0x0
-    u8 unk1[27]; ///< 0x1
+    u8 unk1[23]; ///< 0x1
+    f32 timeScale; ///< 0x18
     s32 subType; ///< 0x1C
     s32 vertexKind; ///< 0x20
     u8 unk24[4]; ///< 0x24
@@ -17,6 +18,7 @@ typedef struct gfdEPLPolygonCircleAllocParams_tag
 SIZE_ASSERT(gfdEPLPolygonCircleAllocParams, 40);
 OFFSET_ASSERT(gfdEPLPolygonCircleAllocParams, flags, 0);
 OFFSET_ASSERT(gfdEPLPolygonCircleAllocParams, unk1, 1);
+OFFSET_ASSERT(gfdEPLPolygonCircleAllocParams, timeScale, 24);
 OFFSET_ASSERT(gfdEPLPolygonCircleAllocParams, subType, 28);
 OFFSET_ASSERT(gfdEPLPolygonCircleAllocParams, vertexKind, 32);
 OFFSET_ASSERT(gfdEPLPolygonCircleAllocParams, unk24, 36);

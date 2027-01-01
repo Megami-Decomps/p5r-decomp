@@ -550,7 +550,9 @@ typedef struct gfdDeviceRenderStateParams_tag
     s32 mipFilter; ///< 0xC
     s32 wrapMode; ///< 0x10
     s32 stateMode; ///< 0x14
-    u8 unk18[8]; ///< 0x18
+    u8 mode; ///< 0x18
+    u8 unk19[3]; ///< 0x19
+    f32 lodBias; ///< 0x1C
     s32 value; ///< 0x20
 } gfdDeviceRenderStateParams;
 SIZE_ASSERT(gfdDeviceRenderStateParams, 36);
@@ -560,13 +562,16 @@ OFFSET_ASSERT(gfdDeviceRenderStateParams, magFilter, 8);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, mipFilter, 12);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, wrapMode, 16);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, stateMode, 20);
-OFFSET_ASSERT(gfdDeviceRenderStateParams, unk18, 24);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, mode, 24);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, unk19, 25);
+OFFSET_ASSERT(gfdDeviceRenderStateParams, lodBias, 28);
 OFFSET_ASSERT(gfdDeviceRenderStateParams, value, 32);
 
 /// Size 0x2D8.
 typedef struct gfdDeviceRenderStateSet_tag
 {
-    u8 unk0[704]; ///< 0x0
+    u8 unk0[128]; ///< 0x0
+    gfdDeviceRenderStateParams slots[16]; ///< 0x80
     s32 dirtyMask; ///< 0x2C0
     u8 unk2c4[8]; ///< 0x2C4
     f32 lodBias; ///< 0x2CC
@@ -575,6 +580,7 @@ typedef struct gfdDeviceRenderStateSet_tag
 } gfdDeviceRenderStateSet;
 SIZE_ASSERT(gfdDeviceRenderStateSet, 728);
 OFFSET_ASSERT(gfdDeviceRenderStateSet, unk0, 0);
+OFFSET_ASSERT(gfdDeviceRenderStateSet, slots, 128);
 OFFSET_ASSERT(gfdDeviceRenderStateSet, dirtyMask, 704);
 OFFSET_ASSERT(gfdDeviceRenderStateSet, unk2c4, 708);
 OFFSET_ASSERT(gfdDeviceRenderStateSet, lodBias, 716);

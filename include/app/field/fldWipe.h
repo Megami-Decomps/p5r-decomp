@@ -33,7 +33,8 @@ typedef struct PACKED fldCameraActivateNode_tag
     s64 pTexture; ///< 0x0
     gfdMesh *pMesh; ///< 0x8
     gfdNode *pNode; ///< 0x10
-    u8 flags[8]; ///< 0x18
+    u32 flags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
     f32 timeStep; ///< 0x20
     f32 timeElapsed; ///< 0x24
     u8 unk28[4]; ///< 0x28
@@ -46,6 +47,7 @@ OFFSET_ASSERT(fldCameraActivateNode, pTexture, 0);
 OFFSET_ASSERT(fldCameraActivateNode, pMesh, 8);
 OFFSET_ASSERT(fldCameraActivateNode, pNode, 16);
 OFFSET_ASSERT(fldCameraActivateNode, flags, 24);
+OFFSET_ASSERT(fldCameraActivateNode, unk1c, 28);
 OFFSET_ASSERT(fldCameraActivateNode, timeStep, 32);
 OFFSET_ASSERT(fldCameraActivateNode, timeElapsed, 36);
 OFFSET_ASSERT(fldCameraActivateNode, unk28, 40);
@@ -125,14 +127,15 @@ typedef struct fldMeshEffect_tag
     s64 pTexture; ///< 0x0
     s64 pMesh; ///< 0x8
     s64 pNode; ///< 0x10
-    u8 flags[4]; ///< 0x18
-    u8 pad_1c[4]; ///< 0x1C
+    u32 flags; ///< 0x18
+    u8 unk1c[4]; ///< 0x1C
 } fldMeshEffect;
 SIZE_ASSERT(fldMeshEffect, 32);
 OFFSET_ASSERT(fldMeshEffect, pTexture, 0);
 OFFSET_ASSERT(fldMeshEffect, pMesh, 8);
 OFFSET_ASSERT(fldMeshEffect, pNode, 16);
 OFFSET_ASSERT(fldMeshEffect, flags, 24);
+OFFSET_ASSERT(fldMeshEffect, unk1c, 28);
 
 /// Size 0x2D.
 typedef struct fldSceneEffect_tag

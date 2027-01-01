@@ -55,7 +55,7 @@ void itfPanelMapItemText(itfPanelMapItems *pItems, s32 itemOffset, s32 color, f3
     if (pItems->itemCount > idx && (pItems->itemFlags[72 * idx] & 2) != 0)
     {
         itfPanelMapItemPose((itfPanelMapWork *)pItems, itemOffset, pItems->selectedIndex, row, pose);
-        rate = cmpDrawCalcRate(((f32 *)pItems->itemRates)[idx], 130.0f, 400.0f, 0);
+        rate = cmpDrawCalcRate(pItems->itemRates[idx], 130.0f, 400.0f, 0);
         offX = cmpDrawCalcBlend(-170.0f, -287.0f, rate) * pose[3];
         offY = cmpDrawCalcBlend(-35.0f, -35.0f, rate) * pose[4];
         rad = pose[2] * 0.017453f;

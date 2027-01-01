@@ -345,13 +345,13 @@ void fldEnemyEncountUpdateBattleStart(fldEnemyEncountBlur *pBlur, f32 deltaTime)
     fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
 
     fldEnemyEncountBlurUpdatePanel(pBlur);
-    if ((pBlur->unk208[0] & 0x20) == 0 && pBlur->blurTimer < 0.16666667f)
+    if ((pBlur->flags & 0x20) == 0 && pBlur->blurTimer < 0.16666667f)
     {
         pBlur->blurTimer += deltaTime;
         return;
     }
     fldPanelSetVisibleImd(pTable->pPanel, 0);
-    if ((pBlur->unk208[0] & 0x20) != 0)
+    if ((pBlur->flags & 0x20) != 0)
     {
         s16 state;
         if (fldLocalCheckEncountFlagBeforeBattle() && fldLocalCheckInitEnable())
@@ -398,10 +398,10 @@ void fldEnemyEncountBlurUpdatePanel(fldEnemyEncountBlur *pBlur)
     fldEnemyEncountBlurTable *pTable = pBlur->pEntry->pTable;
     gfdTask *pPanel = pTable->pPanel;
 
-    if (!(pBlur->unk208[0] & 0x20)) {
+    if (!(pBlur->flags & 0x20)) {
         fldPanelSetMessageSe(pPanel, 12, 0, fldUnitGetSavePosition(pBlur->pUnit), true);
         if (sprInputCheckAnyHold(0, *btlGuiAuthenticCommandConfirmKeyTable) & 1) {
-            *(u16 *)pBlur->unk208 |= 0x20;
+            pBlur->flags |= 0x20;
             fldPanelSetVisibleImd(pTable->pPanel, 0);
         }
     } else {

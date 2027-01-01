@@ -374,7 +374,7 @@ void fldCameraNodeTick(fldCameraActivateNode *pNode, s16 step, f32 timeStep)
             if (pNode->flags[0] & 2) {
                 gfdSceneRemoveDelayed(pScene, (gfdObject *)pNode->pMesh);
                 gfdNodeDetachChild(pNode->pNode);
-                *(u32 *)pNode->flags &= ~2;
+                pNode->flags &= ~2;
             }
             pNode->attrs &= ~2;
         }
@@ -402,10 +402,10 @@ void fldMeshEffectRelease(fldMeshEffect *a0)
     gfdScene *pState;
 
     pState = gfdRenderGetState(1);
-    if (a0->flags[0] & 2) {
+    if (a0->flags & 2) {
         gfdSceneRemoveDelayed(pState, a0->pMesh);
         gfdNodeDetachChild(a0->pNode);
-        *(u32 *)a0->flags &= ~2;
+        a0->flags &= ~2;
     }
     if (a0->pMesh) {
         gfdMeshSetNode(a0->pMesh, NULL);
@@ -416,7 +416,7 @@ void fldMeshEffectRelease(fldMeshEffect *a0)
         gfdNodeRelease(a0->pNode);
         a0->pNode = NULL;
     }
-    *(u32 *)a0->flags &= ~1;
+    a0->flags &= ~1;
     if (a0->pTexture) {
         gfdTextureReleaseInside(a0->pTexture);
         a0->pTexture = NULL;

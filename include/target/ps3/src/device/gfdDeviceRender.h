@@ -2051,7 +2051,8 @@ typedef struct gfdGlobal_tag
     void *gfdRenderOtBuffer; ///< 0xB68
     void *gfdRenderPacketBufferPtr; ///< 0xB70
     void *gfdRenderPacketDefault; ///< 0xB78
-    u8 padB80[8]; ///< 0xB80
+    u32 renderOtPrioMax; ///< 0xB80
+    u8 unkb84[4]; ///< 0xB84
     void *gfdCrowdUnitEffectTable; ///< 0xB88
     u8 padB90[4]; ///< 0xB90
     u32 gfdRenderEffectFlags; ///< 0xB94
@@ -2305,7 +2306,7 @@ typedef struct gfdGlobal_tag
     f32 gfdEnvSceneState; ///< 0x241C
     f32 shadowEpsilon; ///< 0x2420
     u32 gfdDeviceRenderSetting31; ///< 0x2424
-    u32 unk2428; ///< 0x2428
+    f32 shadowDimmerDif; ///< 0x2428
     u32 gfdSceneRenderMode; ///< 0x242C
     void *gfdEnvSceneCache; ///< 0x2430
     void *gfdEnvSceneParam; ///< 0x2438
@@ -2410,7 +2411,7 @@ typedef struct gfdGlobal_tag
     void *gfdResetTail; ///< 0x2BA0
     u8 pad2BA8[8]; ///< 0x2BA8
     f32 gfdSamplerStateCache; ///< 0x2BB0
-    u8 pad2BB4[4]; ///< 0x2BB4
+    f32 gfdSamplerStateCacheB; ///< 0x2BB4
     f32 gfdShadowPostFlag; ///< 0x2BB8
     u8 pad2BBC[4]; ///< 0x2BBC
     f32 cmpGraphicsTarget; ///< 0x2BC0
@@ -2556,7 +2557,8 @@ OFFSET_ASSERT(gfdGlobal, gfdRenderEntryBufferNext, 2912);
 OFFSET_ASSERT(gfdGlobal, gfdRenderOtBuffer, 2920);
 OFFSET_ASSERT(gfdGlobal, gfdRenderPacketBufferPtr, 2928);
 OFFSET_ASSERT(gfdGlobal, gfdRenderPacketDefault, 2936);
-OFFSET_ASSERT(gfdGlobal, padB80, 2944);
+OFFSET_ASSERT(gfdGlobal, renderOtPrioMax, 2944);
+OFFSET_ASSERT(gfdGlobal, unkb84, 2948);
 OFFSET_ASSERT(gfdGlobal, gfdCrowdUnitEffectTable, 2952);
 OFFSET_ASSERT(gfdGlobal, padB90, 2960);
 OFFSET_ASSERT(gfdGlobal, gfdRenderEffectFlags, 2964);
@@ -2810,7 +2812,7 @@ OFFSET_ASSERT(gfdGlobal, shadowDepthRange, 9240);
 OFFSET_ASSERT(gfdGlobal, gfdEnvSceneState, 9244);
 OFFSET_ASSERT(gfdGlobal, shadowEpsilon, 9248);
 OFFSET_ASSERT(gfdGlobal, gfdDeviceRenderSetting31, 9252);
-OFFSET_ASSERT(gfdGlobal, unk2428, 9256);
+OFFSET_ASSERT(gfdGlobal, shadowDimmerDif, 9256);
 OFFSET_ASSERT(gfdGlobal, gfdSceneRenderMode, 9260);
 OFFSET_ASSERT(gfdGlobal, gfdEnvSceneCache, 9264);
 OFFSET_ASSERT(gfdGlobal, gfdEnvSceneParam, 9272);
@@ -2915,7 +2917,7 @@ OFFSET_ASSERT(gfdGlobal, gfdResetHead, 11160);
 OFFSET_ASSERT(gfdGlobal, gfdResetTail, 11168);
 OFFSET_ASSERT(gfdGlobal, pad2BA8, 11176);
 OFFSET_ASSERT(gfdGlobal, gfdSamplerStateCache, 11184);
-OFFSET_ASSERT(gfdGlobal, pad2BB4, 11188);
+OFFSET_ASSERT(gfdGlobal, gfdSamplerStateCacheB, 11188);
 OFFSET_ASSERT(gfdGlobal, gfdShadowPostFlag, 11192);
 OFFSET_ASSERT(gfdGlobal, pad2BBC, 11196);
 OFFSET_ASSERT(gfdGlobal, cmpGraphicsTarget, 11200);

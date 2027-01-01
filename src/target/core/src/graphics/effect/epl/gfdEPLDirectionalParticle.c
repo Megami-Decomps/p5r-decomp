@@ -17,7 +17,7 @@
 
 gfdEPLParticle *gfdEPLDirectionalParticleCreate(u32 type, gfdEPLDirectionalParticleParams *pParams)
 {
-    gfdEPLBehaviorBasicParams *pBasic = (gfdEPLBehaviorBasicParams *)((u32 *)pParams->unk0 + 4);
+    gfdEPLBehaviorBasicParams *pBasic = (gfdEPLBehaviorBasicParams *)(&pParams->header + 4);
     gfdEPLParticle *pParticle = (gfdEPLParticle *)gfdChipAllocCore(sizeof(gfdEPLParticle));
     u32 count;
     u32 number;
@@ -42,7 +42,7 @@ gfdEPLParticle *gfdEPLDirectionalParticleClone(gfdEPLParticle *pSrc)
 {
     u32 type = pSrc->type;
     gfdEPLDirectionalParticleParams *pData = (gfdEPLDirectionalParticleParams *)pSrc->params->data;
-    gfdEPLBehaviorBasicParams *pBasic = (gfdEPLBehaviorBasicParams *)((u32 *)pData->unk0 + 4);
+    gfdEPLBehaviorBasicParams *pBasic = (gfdEPLBehaviorBasicParams *)(&pData->header + 4);
     gfdEPLParticle *pParticle = (gfdEPLParticle *)gfdChipAllocCore(sizeof(gfdEPLParticle));
     gfdEPLParameter *pParameter;
     u32 count;
@@ -122,7 +122,7 @@ gfdEPLParticle *gfdEPLDirectionalParticleStreamRead(gfdStream *pStream)
 {
     u32 type = gfdStreamReadUInt32(pStream);
     gfdEPLDirectionalParticleParams *pData = (gfdEPLDirectionalParticleParams *)gfdChipAllocCore((s32)(gfdEPLBehaviorTypeGetParamsSize(type) + 16));
-    u32 *pHeader = (u32 *)pData->unk0;
+    u32 *pHeader = &pData->header;
     gfdEPLBehaviorBasicParams *pParams;
     gfdEPLParticle *pParticle;
     gfdAsset *pAsset;

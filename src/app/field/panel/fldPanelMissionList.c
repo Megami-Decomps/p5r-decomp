@@ -18,7 +18,7 @@ bool fldFileReadHandleIsDone(fldFileReadHandle *pHandle)
 
 bool fldPanelSetStateEnd(fldPanelMissionList *pList)
 {
-    u32 *pState = (u32 *)pList->pWork->unk0;
+    u32 *pState = &pList->pWork->state;
     bool result = *pState > 5;
     *pState = 8;
     return result;

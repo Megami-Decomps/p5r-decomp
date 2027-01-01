@@ -17,7 +17,7 @@ s32 itfPanelMapGetEnabled()
 
 void itfPanelMapRequestOpen(itfPanelMapRef *pRef)
 {
-    *(u16 *)pRef->pRefData->unk0 |= 2;
+    pRef->pRefData->flags |= 2;
 }
 
 bool itfPanelMapRefCheckOverflow(itfPanelMapRef *pRef)
@@ -53,7 +53,7 @@ INCLUDE_ASM(itfPanelMapRefSetFrame);
 INCLUDE_ASM(itfPanelMapRefSetSelect);
 void itfPanelMapRequestClose(itfPanelMapRef *pRef)
 {
-    *(u16 *)pRef->pRefData->unk0 |= 4;
+    pRef->pRefData->flags |= 4;
 }
 
 #ifdef NON_MATCHING

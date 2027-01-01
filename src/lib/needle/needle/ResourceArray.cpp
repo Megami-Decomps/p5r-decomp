@@ -290,7 +290,7 @@ s64 hh::needle::FreeSmallBlocks(u32 count)
         u32 freed = 0;
         do
         {
-            u64 *pBlock = FreeListPop(reinterpret_cast<u64 *>(&needleSmallFreeList.unk0));
+            u64 *pBlock = FreeListPop(&needleSmallFreeList.head);
             if (pBlock == nullptr)
                 break;
             needleHeapFreeDefault((s64)pBlock);
@@ -311,7 +311,7 @@ s64 hh::needle::FreeLargeBlocks(u32 count)
         u32 freed = 0;
         do
         {
-            u64 *pBlock = FreeListPop(reinterpret_cast<u64 *>(&needleLargeFreeList.unk0));
+            u64 *pBlock = FreeListPop(&needleLargeFreeList.head);
             if (pBlock == nullptr)
                 break;
             needleHeapFreeDefault((s64)pBlock);

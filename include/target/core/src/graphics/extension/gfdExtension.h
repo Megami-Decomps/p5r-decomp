@@ -7,13 +7,15 @@
 /// Size 0x24.
 typedef struct gfdExtensionDesc_tag
 {
-    u8 unk0[24]; ///< 0x0
+    u32 header; ///< 0x0
+    u8 unk4[20]; ///< 0x4
     s32 key; ///< 0x18
     s32 kind; ///< 0x1C
     s32 flags; ///< 0x20
 } gfdExtensionDesc;
 SIZE_ASSERT(gfdExtensionDesc, 36);
-OFFSET_ASSERT(gfdExtensionDesc, unk0, 0);
+OFFSET_ASSERT(gfdExtensionDesc, header, 0);
+OFFSET_ASSERT(gfdExtensionDesc, unk4, 4);
 OFFSET_ASSERT(gfdExtensionDesc, key, 24);
 OFFSET_ASSERT(gfdExtensionDesc, kind, 28);
 OFFSET_ASSERT(gfdExtensionDesc, flags, 32);
@@ -57,12 +59,14 @@ OFFSET_ASSERT(gfdExtensionPair, value, 28);
 /// Size 0x20.
 typedef struct gfdExtensionValue_tag
 {
-    u8 unk0[24]; ///< 0x0
+    u32 header; ///< 0x0
+    u8 unk4[20]; ///< 0x4
     f32 value; ///< 0x18
     s32 valueFlags; ///< 0x1C
 } gfdExtensionValue;
 SIZE_ASSERT(gfdExtensionValue, 32);
-OFFSET_ASSERT(gfdExtensionValue, unk0, 0);
+OFFSET_ASSERT(gfdExtensionValue, header, 0);
+OFFSET_ASSERT(gfdExtensionValue, unk4, 4);
 OFFSET_ASSERT(gfdExtensionValue, value, 24);
 OFFSET_ASSERT(gfdExtensionValue, valueFlags, 28);
 

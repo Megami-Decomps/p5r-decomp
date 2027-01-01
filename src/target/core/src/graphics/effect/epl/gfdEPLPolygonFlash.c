@@ -101,7 +101,7 @@ void gfdEPLPolygonFlashUpdate(gfdEPLPolygonFlash *pPolyFlash, f32 deltaTime)
 {
     u64 job[8];
     gfdEPLPolygonFlashSetup *pSetup = (gfdEPLPolygonFlashSetup *)pPolyFlash->params->data;
-    f32 step = ((f32 *)pSetup->unk14)[27] * deltaTime;
+    f32 step = pSetup->timeScale * deltaTime;
     s32 dirty = pPolyFlash->dirty & 0x7FFFFFFE;
     pPolyFlash->time = pPolyFlash->time + deltaTime;
     pPolyFlash->dirty = dirty | 1;

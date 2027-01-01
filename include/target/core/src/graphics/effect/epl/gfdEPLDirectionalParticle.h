@@ -6,11 +6,13 @@
 /// Size 0x160.
 typedef struct gfdEPLDirectionalParticleParams_tag
 {
-    u8 unk0[348]; ///< 0x0
+    u32 header; ///< 0x0
+    u8 unk4[344]; ///< 0x4
     s32 enabled; ///< 0x15C
 } gfdEPLDirectionalParticleParams;
 SIZE_ASSERT(gfdEPLDirectionalParticleParams, 352);
-OFFSET_ASSERT(gfdEPLDirectionalParticleParams, unk0, 0);
+OFFSET_ASSERT(gfdEPLDirectionalParticleParams, header, 0);
+OFFSET_ASSERT(gfdEPLDirectionalParticleParams, unk4, 4);
 OFFSET_ASSERT(gfdEPLDirectionalParticleParams, enabled, 348);
 
 #ifdef __cplusplus

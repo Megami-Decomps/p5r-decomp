@@ -86,7 +86,7 @@ void gfdEPLPolygonWindUpdate(gfdEPLPolygonWind *pPolyWind, f32 deltaTime)
 {
     u64 job[8];
     gfdEPLPolygonWindSetup *pSetup = (gfdEPLPolygonWindSetup *)pPolyWind->params->data;
-    f32 step = ((f32 *)pSetup->unk90)[5] * deltaTime;
+    f32 step = pSetup->timeScale * deltaTime;
     s32 dirty = pPolyWind->dirty & 0x7FFFFFFE;
     pPolyWind->time = pPolyWind->time + deltaTime;
     pPolyWind->dirty = dirty | 1;

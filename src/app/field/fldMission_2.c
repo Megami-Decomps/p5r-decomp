@@ -13,7 +13,7 @@ s32 fldMissionListIsFinished(void)
     {
         return true;
     }
-    pState = (u32 *)fldMissionListPanel->pWork->unk0;
+    pState = &fldMissionListPanel->pWork->state;
     return *pState > 8;
 }
 

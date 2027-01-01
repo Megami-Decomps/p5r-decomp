@@ -2741,7 +2741,8 @@ typedef struct PACKED fldPanelMmtMapMain_tag
     fldPanelMmtMapHandler *pHandler; ///< 0x10
     s64 unk18; ///< 0x18
     s64 unk20; ///< 0x20
-    s64 unk28; ///< 0x28
+    s32 closeState; ///< 0x28
+    u8 unk2c[4]; ///< 0x2C
     s32 mode; ///< 0x30
     u8 unk34[12]; ///< 0x34
     sprWork_s *pSprite; ///< 0x40
@@ -3400,7 +3401,8 @@ OFFSET_ASSERT(fldPanelMmtMapMain, indexBase, 12);
 OFFSET_ASSERT(fldPanelMmtMapMain, pHandler, 16);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk18, 24);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk20, 32);
-OFFSET_ASSERT(fldPanelMmtMapMain, unk28, 40);
+OFFSET_ASSERT(fldPanelMmtMapMain, closeState, 40);
+OFFSET_ASSERT(fldPanelMmtMapMain, unk2c, 44);
 OFFSET_ASSERT(fldPanelMmtMapMain, mode, 48);
 OFFSET_ASSERT(fldPanelMmtMapMain, unk34, 52);
 OFFSET_ASSERT(fldPanelMmtMapMain, pSprite, 64);

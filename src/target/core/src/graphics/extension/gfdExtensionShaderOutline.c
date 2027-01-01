@@ -33,11 +33,11 @@ void *gfdExtensionShaderOutlineStreamRead_0(gfdStream *pStream)
     gfdExtensionShaderOutlineData *pData = (gfdExtensionShaderOutlineData *)gfdChipAllocCore(0x50);
 
     gfdDevMemSetZero(pData, 0x50);
-    *(u32 *)pData->unk0 = 65537;
-    gfdStreamReadFloatArray(pStream, (f32 *)&pData->unk0[24], 0x10);
+    pData->header = 65537;
+    gfdStreamReadFloatArray(pStream, pData->colorA, 0x10);
     pData->thickness = gfdStreamReadFloat(pStream);
     pData->miterLimit = gfdStreamReadFloat(pStream);
-    gfdStreamReadFloatArray(pStream, (f32 *)pData->unk30, 0x10);
+    gfdStreamReadFloatArray(pStream, pData->colorB, 0x10);
     pData->shadowX = gfdStreamReadFloat(pStream);
     pData->shadowY = gfdStreamReadFloat(pStream);
     if (pStream->header.version > 0x1104500u)

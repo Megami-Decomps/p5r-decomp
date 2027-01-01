@@ -139,7 +139,8 @@ typedef struct gfdEPLPolygonWindSetup_tag
     f32 rangeMax; ///< 0x10
     u8 unk14[120]; ///< 0x14
     s32 numVert; ///< 0x8C
-    u8 unk90[24]; ///< 0x90
+    u8 unk90[20]; ///< 0x90
+    f32 timeScale; ///< 0xA4
     s32 seed; ///< 0xA8
     u8 unkac[4]; ///< 0xAC
 } gfdEPLPolygonWindSetup;
@@ -153,6 +154,7 @@ OFFSET_ASSERT(gfdEPLPolygonWindSetup, rangeMax, 16);
 OFFSET_ASSERT(gfdEPLPolygonWindSetup, unk14, 20);
 OFFSET_ASSERT(gfdEPLPolygonWindSetup, numVert, 140);
 OFFSET_ASSERT(gfdEPLPolygonWindSetup, unk90, 144);
+OFFSET_ASSERT(gfdEPLPolygonWindSetup, timeScale, 164);
 OFFSET_ASSERT(gfdEPLPolygonWindSetup, seed, 168);
 OFFSET_ASSERT(gfdEPLPolygonWindSetup, unkac, 172);
 

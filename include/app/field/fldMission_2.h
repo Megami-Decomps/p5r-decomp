@@ -128,7 +128,8 @@ OFFSET_ASSERT(fldMissionListRemoveView, pPanel, 2280);
 /// Size 0x900.
 typedef struct fldMissionListWork_tag
 {
-    u8 unk0[8]; ///< 0x0
+    u32 state; ///< 0x0
+    u8 unk4[4]; ///< 0x4
     s32 mode; ///< 0x8
     u8 flags[268]; ///< 0xC
     s64 scaleX; ///< 0x118
@@ -240,7 +241,8 @@ typedef struct fldMissionListWork_tag
     s64 unk8e8; ///< 0x8F8
 } fldMissionListWork;
 SIZE_ASSERT(fldMissionListWork, 2304);
-OFFSET_ASSERT(fldMissionListWork, unk0, 0);
+OFFSET_ASSERT(fldMissionListWork, state, 0);
+OFFSET_ASSERT(fldMissionListWork, unk4, 4);
 OFFSET_ASSERT(fldMissionListWork, mode, 8);
 OFFSET_ASSERT(fldMissionListWork, flags, 12);
 OFFSET_ASSERT(fldMissionListWork, scaleX, 280);

@@ -36,7 +36,7 @@ void btl::event::CutsceneCmd_Fld_HDR::Run(btl::event::CutsceneCmdPackage *a_pPac
     {
         gfw::SmartPointer<gfw::Environment> spEnv(spScene.m_p->m_spEnvironmentFx);
         gfw::Environment *env = spEnv.m_p;
-        f32 gainTo = m_fPower * *reinterpret_cast<f32 *>(env->m_unk814);
+        f32 gainTo = m_fPower * env->m_gainBase;
         env->m_glareFlag = 1;
         env->m_glareTimer = 0.0f;
         env->m_glareLast = life;
@@ -48,7 +48,7 @@ void btl::event::CutsceneCmd_Fld_HDR::Run(btl::event::CutsceneCmdPackage *a_pPac
     {
         gfw::SmartPointer<gfw::Environment> spEnv(spScene.m_p->m_spEnvironmentFx);
         gfw::Environment *env = spEnv.m_p;
-        f32 scale = *reinterpret_cast<f32 *>(env->m_unk838);
+        f32 scale = env->m_biasBase;
         f32 biasTo = scale + (1.0f - m_fPower) * (1.0f - scale);
         env->m_haloFlag = 1;
         env->m_haloTimer = 0.0f;
@@ -111,7 +111,7 @@ void btl::event::CutsceneCmd_Fld_HDR_I::Run(btl::event::CutsceneCmdPackage *a_pP
         env->m_glareSaved = 0.0f;
         env->m_gainFrom = env->m_TargetLast;
         env->m_TargetDelta = 0.0f;
-        env->m_gainTo = (m_flg & 0x10000) ? *reinterpret_cast<f32 *>(env->m_unk814) : m_fBloom;
+        env->m_gainTo = (m_flg & 0x10000) ? env->m_gainBase : m_fBloom;
     }
     {
         gfw::SmartPointer<gfw::Environment> spEnv(spScene.m_p->m_spEnvironmentFx);
@@ -122,7 +122,7 @@ void btl::event::CutsceneCmd_Fld_HDR_I::Run(btl::event::CutsceneCmdPackage *a_pP
         env->m_haloSaved = 0.0f;
         env->m_biasFrom = env->m_SourceLast;
         env->m_SourceDelta = 0.0f;
-        env->m_biasTo = (m_flg & 0x20000) ? *reinterpret_cast<f32 *>(env->m_unk838) : m_fBright;
+        env->m_biasTo = (m_flg & 0x20000) ? env->m_biasBase : m_fBright;
     }
 }
 #else

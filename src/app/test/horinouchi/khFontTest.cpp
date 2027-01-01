@@ -281,7 +281,7 @@ INCLUDE_ASM(khFontTestDestroyMakerModelTask);
 void khFontTestPreviewSetItemId(khFontTestPreviewObject *pObj, s16 itemId)
 {
     khFontTestPreviewSlideWork *pData = (khFontTestPreviewSlideWork *)pObj->pData;
-    *(s16 *)pData->unk2a = itemId;
+    pData->itemId = itemId;
     pData->flags |= 3;
 }
 

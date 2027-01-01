@@ -46,7 +46,7 @@ void itfOverlayPosSet(itfPosition *pPos)
         y = baseX + ((itfMesManagerCursor.pos + -1.0f) * 0.0f + 69.0f + itfMesManagerCursor.pos * itfMesManagerScaleY.scale * -65.0f);
         x = (itfMesManagerCursor.pos + -1.0f) * 97.0f + 35.0f + itfMesManagerCursor.pos * itfMesManagerScaleX.scale * 702.0f;
     }
-    *(f32 *)pPos->posX = baseY + x;
+    pPos->posX = baseY + x;
     pPos->posY = y;
 }
 

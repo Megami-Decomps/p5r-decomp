@@ -16,13 +16,17 @@ OFFSET_ASSERT(appPakSlotRank, value, 4);
 /// Size 0x38.
 typedef struct resrcSoundMotionSeData_tag
 {
-    u8 sndMotionSeBody[32]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    u32 sndCount; ///< 0x10
+    u8 unk14[12]; ///< 0x14
     u32 *sndRefCount; ///< 0x20
     void *sndData; ///< 0x28
     void *sndAllocData; ///< 0x30
 } resrcSoundMotionSeData;
 SIZE_ASSERT(resrcSoundMotionSeData, 56);
-OFFSET_ASSERT(resrcSoundMotionSeData, sndMotionSeBody, 0);
+OFFSET_ASSERT(resrcSoundMotionSeData, unk0, 0);
+OFFSET_ASSERT(resrcSoundMotionSeData, sndCount, 16);
+OFFSET_ASSERT(resrcSoundMotionSeData, unk14, 20);
 OFFSET_ASSERT(resrcSoundMotionSeData, sndRefCount, 32);
 OFFSET_ASSERT(resrcSoundMotionSeData, sndData, 40);
 OFFSET_ASSERT(resrcSoundMotionSeData, sndAllocData, 48);

@@ -1116,13 +1116,13 @@ OFFSET_ASSERT(fldSwapWordHalfRecord_t, halfB, 6);
 /// Size 0x10.
 typedef struct fldSwapWordRecord_tag
 {
-    u8 unk0[4]; ///< 0x0
+    u32 head; ///< 0x0
     s32 wordA; ///< 0x4
     s32 wordB; ///< 0x8
     s32 wordC; ///< 0xC
 } fldSwapWordRecord_t;
 SIZE_ASSERT(fldSwapWordRecord_t, 16);
-OFFSET_ASSERT(fldSwapWordRecord_t, unk0, 0);
+OFFSET_ASSERT(fldSwapWordRecord_t, head, 0);
 OFFSET_ASSERT(fldSwapWordRecord_t, wordA, 4);
 OFFSET_ASSERT(fldSwapWordRecord_t, wordB, 8);
 OFFSET_ASSERT(fldSwapWordRecord_t, wordC, 12);

@@ -328,7 +328,7 @@ OFFSET_ASSERT(itfBacklogHolderRef, pVoiceHolder, 72);
 /// Size 0x1F0.
 typedef struct itfBacklogInitLayout_tag
 {
-    u8 unk0[4]; ///< 0x0
+    s32 param; ///< 0x0
     s32 lineId; ///< 0x4
     s32 lineIdx; ///< 0x8
     s32 lineType; ///< 0xC
@@ -351,7 +351,7 @@ typedef struct itfBacklogInitLayout_tag
     u8 unk1ec[4]; ///< 0x1EC
 } itfBacklogInitLayout;
 SIZE_ASSERT(itfBacklogInitLayout, 496);
-OFFSET_ASSERT(itfBacklogInitLayout, unk0, 0);
+OFFSET_ASSERT(itfBacklogInitLayout, param, 0);
 OFFSET_ASSERT(itfBacklogInitLayout, lineId, 4);
 OFFSET_ASSERT(itfBacklogInitLayout, lineIdx, 8);
 OFFSET_ASSERT(itfBacklogInitLayout, lineType, 12);

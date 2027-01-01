@@ -6,7 +6,8 @@
 /// Size 0x78.
 typedef struct gfdExtensionShaderToonDesc_tag
 {
-    u8 unk0[24]; ///< 0x0
+    u32 header; ///< 0x0
+    u8 unk4[20]; ///< 0x4
     s32 lightDirX; ///< 0x18
     s32 lightDirY; ///< 0x1C
     s32 lightDirZ; ///< 0x20
@@ -34,7 +35,8 @@ typedef struct gfdExtensionShaderToonDesc_tag
     s32 levelOffset; ///< 0x74
 } gfdExtensionShaderToonDesc;
 SIZE_ASSERT(gfdExtensionShaderToonDesc, 120);
-OFFSET_ASSERT(gfdExtensionShaderToonDesc, unk0, 0);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, header, 0);
+OFFSET_ASSERT(gfdExtensionShaderToonDesc, unk4, 4);
 OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightDirX, 24);
 OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightDirY, 28);
 OFFSET_ASSERT(gfdExtensionShaderToonDesc, lightDirZ, 32);

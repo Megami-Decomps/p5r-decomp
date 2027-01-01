@@ -303,7 +303,7 @@ void gfdEPLPolygonCircleUpdate(gfdEPLPolygonCircle *pPolyCircle, f32 deltaTime)
 {
     u64 job[8];
     gfdEPLPolygonCircleAllocParams *pParams = (gfdEPLPolygonCircleAllocParams *)pPolyCircle->params->data;
-    f32 step = *(f32 *)&pParams->unk1[23] * deltaTime;
+    f32 step = pParams->timeScale * deltaTime;
 
     pPolyCircle->dirty = (pPolyCircle->dirty & 0x7FFFFFFE) | 1;
     gfdEPLPolygonCircleBehaviorSetup((gfdEPLPolygonJob *)job, (gfdEPLPolygon *)pPolyCircle, step);

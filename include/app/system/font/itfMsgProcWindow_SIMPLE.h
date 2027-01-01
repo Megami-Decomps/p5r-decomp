@@ -1104,7 +1104,7 @@ OFFSET_ASSERT(itfMsgProcWindowSimpleWork, msgEnd, 9888);
 /// Size 0x8.
 typedef struct itfPosition_tag
 {
-    u8 posX[4]; ///< 0x0
+    f32 posX; ///< 0x0
     f32 posY; ///< 0x4
 } itfPosition;
 SIZE_ASSERT(itfPosition, 8);
