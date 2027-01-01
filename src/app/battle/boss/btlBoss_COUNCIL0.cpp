@@ -6,8 +6,6 @@
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL04LoadEPNS_7PackageEc);
 INCLUDE_ASM(_ZN3gfw12SmartPointerINS_5ActorEEaSERKS2_);
-#ifdef NON_MATCHING
-// 10/20 words differ
 bool btl::boss::COUNCIL0::IsReady()
 {
     gfw::Actor *pActor = (gfw::Actor *)m_pTextureActor;
@@ -21,9 +19,6 @@ bool btl::boss::COUNCIL0::IsReady()
     return btlBossIsActive(this);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl4boss8COUNCIL07IsReadyEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL010InitializeEPNS_7PackageE);
 INCLUDE_ASM(_ZN3btl4boss8COUNCIL023CreateFormationFilenameEPNS_7PackageE);

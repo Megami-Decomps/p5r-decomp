@@ -7,8 +7,6 @@
 #include "app/data/datUnit.h"
 
 INCLUDE_ASM(_ZN3btl4boss4LOKI4LoadEPNS_7PackageE);
-#ifdef NON_MATCHING
-// 18/59 words differ
 bool btl::boss::LOKI::IsReady()
 {
     if (m_pTexture && !(gfdTextureCheckPrepared((gfdTexture *)m_pTexture) & 1)) {
@@ -35,9 +33,6 @@ bool btl::boss::LOKI::IsReady()
     return btlBossIsActive(this);
 }
 
-#else
-INCLUDE_ASM(_ZN3btl4boss4LOKI7IsReadyEv);
-#endif
 
 void btl::boss::LOKI::Initialize(btl::Package *pkg)
 {
