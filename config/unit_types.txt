@@ -80,3 +80,4 @@ evtCommandCameraMoveAnim_tag app/event/evtCommand_2
 evtCommandCameraMoveParam_tag app/event/evtCommand_2
 fldScriptHitWork_tag app/field/fldScript
 fldScriptSobjHitWork_tag app/field/fldScript
+datTableFileLoadWork_tag app/data/datTable

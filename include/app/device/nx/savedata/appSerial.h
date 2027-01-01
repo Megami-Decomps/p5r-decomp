@@ -237,6 +237,11 @@ class appSerialFieldLookup
 {
 public:
     virtual ~appSerialFieldLookup();
+
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual appSerialFieldSourceBase *GetSource(u32 id);
 };
 SIZE_ASSERT(appSerialFieldLookup, 8);
 
@@ -249,6 +254,12 @@ public:
     u8 unk14[4]; ///< 0x14
 
     virtual ~appSerialFieldParam();
+
+    virtual void *GetBuffer();
+    virtual u64 GetSize();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void Close();
 };
 SIZE_ASSERT(appSerialFieldParam, 24);
 OFFSET_ASSERT(appSerialFieldParam, unk8, 8);
@@ -260,6 +271,9 @@ class appSerialFieldSourceBase
 {
 public:
     virtual ~appSerialFieldSourceBase();
+
+    virtual const void *GetValue();
+    virtual u64 GetCheckValue();
 };
 SIZE_ASSERT(appSerialFieldSourceBase, 8);
 

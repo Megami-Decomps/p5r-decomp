@@ -30,11 +30,26 @@
 
 INCLUDE_ASM(cmpMiscParamBlockUpdate);
 INCLUDE_ASM(cmpMiscGetMenuItemFlag);
-INCLUDE_ASM(cmpMiscGetMenuItemX);
-INCLUDE_ASM(cmpMiscGetMenuItemY);
-INCLUDE_ASM(cmpMiscGetMenuItemStart);
-INCLUDE_ASM(cmpMiscGetMenuItemEnd);
-INCLUDE_ASM(cmpMiscGetMenuItemRate);
+f32 cmpMiscGetMenuItemX(cmpMiscMenuItem *pItems, u16 idx)
+{
+    return pItems[idx].x;
+}
+f32 cmpMiscGetMenuItemY(cmpMiscMenuItem *pItems, u16 idx)
+{
+    return pItems[idx].y;
+}
+f32 cmpMiscGetMenuItemStart(cmpMiscMenuItem *pItems, u16 idx)
+{
+    return pItems[idx].start;
+}
+f32 cmpMiscGetMenuItemEnd(cmpMiscMenuItem *pItems, u16 idx)
+{
+    return pItems[idx].end;
+}
+f32 cmpMiscGetMenuItemRate(cmpMiscMenuItem *pItems, u16 idx)
+{
+    return pItems[idx].rate;
+}
 INCLUDE_ASM(cmpMiscGetTableCount);
 INCLUDE_ASM(cmpMiscGetTableString);
 INCLUDE_ASM(cmpFlagDraw);
@@ -180,7 +195,12 @@ bool cmpMiscExitUpdate(u16 *pTimer, u8 *pAlpha, gfdCommonVec2 *pPos)
     return cmpBGSync();
 }
 
-INCLUDE_ASM(cmpMiscGetQuestFlagPtr);
+void *cmpMiscGetQuestFlagPtr(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpMiscQuestTable;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 36 + 16;
+}
 bool cmpMiscCheckQuestCond(s32 id, u16 kind)
 {
     switch ((s16)kind) {
@@ -238,7 +258,12 @@ INCLUDE_ASM(evtEditorCheckClipboardCopyLatestCharaCamera);
 INCLUDE_ASM(cmpMiscGetQuestNum);
 INCLUDE_ASM(cmpMiscGetQuestStateValue);
 INCLUDE_ASM(cmpMiscIsQuestActive);
-INCLUDE_ASM(cmpMiscGetDataEntryPtr);
+void *cmpMiscGetDataEntryPtr(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpMiscFlagTable;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 4 + 16;
+}
 s32 cmpMiscGetDataCount(void)
 {
     u8 *p = (u8 *)cmpMiscFlagTable + ((u32 *)cmpMiscFlagTable)[4];
@@ -260,7 +285,11 @@ s32 cmpCommand_QUEST_CHECK_END(void)
     return 1;
 }
 
-INCLUDE_ASM(fclScript_MISSION_GET_STATE);
+s32 fclScript_MISSION_GET_STATE(void)
+{
+    scrSetIntReturnValue((u8)cmpMiscGetQuestFlag(scrGetIntPara(0)));
+    return 1;
+}
 INCLUDE_ASM(fclScript_MISSION_SET_STATE);
 INCLUDE_ASM(fclScript_MISSION_GET_RANK);
 s64 fclScript_MISSION_UPDATE_EVERY_DAY(void)
@@ -519,9 +548,19 @@ INCLUDE_ASM(scrCommand_CHK_NEXT_SKILL_ADD);
 INCLUDE_ASM(cmpMiscCreateTable);
 INCLUDE_ASM(cmpMiscGetPersonaParam);
 INCLUDE_ASM(cmpMiscGetListEntryPtr);
-INCLUDE_ASM(cmpMiscGetConfigItem);
+void *cmpMiscGetConfigItem(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpMiscConfigItemTable;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 64 + 16;
+}
 INCLUDE_ASM(cmpMiscGetDetailEntryPtr);
-INCLUDE_ASM(cmpMiscGetQuestEntryPtr);
+void *cmpMiscGetQuestEntryPtr(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpMiscQuestTableData;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 64 + 16;
+}
 INCLUDE_ASM(cmpMiscGetCalTable);
 INCLUDE_ASM(cmpMiscGetCalTableCount);
 INCLUDE_ASM(cmpMiscGetHelpEntryPtr);
@@ -538,7 +577,12 @@ s32 cmpMiscGetItemRecordSize(void)
     return 8;
 }
 
-INCLUDE_ASM(cmpMiscGetItemCategoryEntries);
+s64 cmpMiscGetItemCategoryEntries(s32 category)
+{
+    s32 *pCategory = cmpMiscItemCategories + category * 4;
+
+    return *(s64 *)(pCategory + 2);
+}
 u32 cmpMiscGetItemCategoryCount(s64 category)
 {
     return (cmpMiscItemCategories + (s32)category * 4)[1];
@@ -575,8 +619,18 @@ u32 cmpGetRecordCount(void)
     return ((u32 *)p)[2];
 }
 
-INCLUDE_ASM(cmpRecordGetEntryPtr);
-INCLUDE_ASM(cmpMiscGetBlockTableEntry);
+void *cmpRecordGetEntryPtr(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpRecordTable;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 36 + 16;
+}
+void *cmpMiscGetBlockTableEntry(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpBlockTable;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 64 + 16;
+}
 s32 cmpNameTableGetCount(void)
 {
     u8 *p = (u8 *)cmpNameTableData + ((u32 *)cmpNameTableData)[4];
@@ -584,14 +638,31 @@ s32 cmpNameTableGetCount(void)
     return ((u32 *)p)[2];
 }
 
-INCLUDE_ASM(cmpNameTableGetEntryPtr);
-INCLUDE_ASM(cmpDataGetString);
+cmpNameEntry *cmpNameTableGetEntryPtr(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpNameTableData;
+    void *pEntry = pTable + ((u32 *)pTable)[4] + (s64)idx * 48 + 16;
+
+    return pEntry;
+}
+void *cmpDataGetString(s32 idx)
+{
+    u8 *pTable = (u8 *)cmpNameData;
+
+    return pTable + ((u32 *)pTable)[4] + (s64)idx * 64 + 16;
+}
 void *cmpGetCampData(void)
 {
     return cmpCampData;
 }
 
-INCLUDE_ASM(fclMoneyPanelGetValue);
+u32 fclMoneyPanelGetValue(void)
+{
+    u8 *pObj = (u8 *)fclMoneyPanelObj;
+    u8 *p = pObj + ((u32 *)pObj)[4];
+
+    return ((u32 *)p)[2];
+}
 INCLUDE_ASM(cmpStartCheckPersonTask);
 INCLUDE_ASM(cmpPersonaStatusProc);
 INCLUDE_ASM(fclMenuTaskDestroy);

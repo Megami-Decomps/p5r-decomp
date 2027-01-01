@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/needle/needle/ImplDX11/RenderingDeviceContextDX11_types.h"
 #include "lib/needle/needle/Rsdx11Shader.h"
 #include "lib/needle/needle/RsdxObject.h"
-#include "lib/needle/needle/Stream.h"
 #include "lib/nn/gfx/detail/BufferImpl.h"
 #include "lib/nn/gfx/detail/CommandBufferImpl.h"
 #include "lib/nn/gfx/detail/Nvn.h"

@@ -1525,6 +1525,22 @@ SIZE_ASSERT(datTableDataPair, 16);
 OFFSET_ASSERT(datTableDataPair, pData, 0);
 OFFSET_ASSERT(datTableDataPair, pOffsets, 8);
 
+/// Size 0x78.
+typedef struct datTableFileLoadWork_tag
+{
+    s32 index; ///< 0x0
+    s32 state; ///< 0x4
+    u8 unk8[96]; ///< 0x8
+    u8 sortEntry; ///< 0x68
+    u8 unk69[15]; ///< 0x69
+} datTableFileLoadWork;
+SIZE_ASSERT(datTableFileLoadWork, 120);
+OFFSET_ASSERT(datTableFileLoadWork, index, 0);
+OFFSET_ASSERT(datTableFileLoadWork, state, 4);
+OFFSET_ASSERT(datTableFileLoadWork, unk8, 8);
+OFFSET_ASSERT(datTableFileLoadWork, sortEntry, 104);
+OFFSET_ASSERT(datTableFileLoadWork, unk69, 105);
+
 /// Size 0x8.
 typedef struct datTableFlagEntry_tag
 {
@@ -2105,11 +2121,15 @@ extern datNormalSkillTable tblSkillNormal[800];
 extern datTechnicalTable tblSkillTechnical[17];
 extern datPersonaTraitTable tblSkillTrait[299];
 extern datAI_t datEnemyAI[783];
+extern u32 *datTableValues HIDDEN;
 extern u8 *datTableRecords HIDDEN;
 extern u8 *datTableSlots HIDDEN;
 extern u8(*datTableCodes)[6] HIDDEN;
 extern datTechnicalTable *datSkillTechnicalTableData HIDDEN;
 extern s64(*datTableGroupCompare)(u16 *, u16 *) HIDDEN;
+extern f32 *datTableRateValue HIDDEN;
+extern f32 *datTableScaleValue HIDDEN;
+extern f32 *datCalcFloatTableData HIDDEN;
 extern f32 *datTableLevelExp HIDDEN;
 extern fldGameSaveTable gameSaveTableHead HIDDEN;
 extern fldGameSaveSlot gameSaveSlotHead HIDDEN;

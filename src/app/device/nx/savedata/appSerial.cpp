@@ -7,7 +7,24 @@
 #include "app/kernel/appInput.h"
 
 INCLUDE_ASM(appSerialListWriteWithCallback);
-INCLUDE_ASM(appSerialFieldCopyUnlessEnd);
+bool appSerialFieldCopyUnlessEnd(appSerialFieldCopyUnlessEndCtx *pCtx, appSerialFieldParam *pParam)
+{
+    if (pParam->m_Id != 0x2000)
+    {
+        appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+        if (pSource == nullptr)
+        {
+            return false;
+        }
+        if (pParam->GetSize() != pSource->GetCheckValue())
+        {
+            return false;
+        }
+        gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+        pParam->Close();
+    }
+    return true;
+}
 INCLUDE_ASM(appSerialGetInstanceAbort);
 INCLUDE_ASM(_ZN17appDeviceCallbackD0Ev);
 INCLUDE_ASM(_ZN17appDeviceCallback5CloneEv);
@@ -36,9 +53,36 @@ INCLUDE_ASM(_ZN14appDeviceSlotCC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotCD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotCD0Ev);
 INCLUDE_ASM(appSerialReadBindAlpha);
-INCLUDE_ASM(appSerialFieldCopyAndClose);
+bool appSerialFieldCopyAndClose(appSerialFieldCopyAndCloseCtx *pCtx, appSerialFieldParam *pParam)
+{
+    appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+    if (pSource == nullptr)
+    {
+        return false;
+    }
+    if (pParam->GetSize() != pSource->GetCheckValue())
+    {
+        return false;
+    }
+    gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+    pParam->Close();
+    return true;
+}
 INCLUDE_ASM(appSerialReadBindBeta);
-INCLUDE_ASM(appSerialFieldCopyByType);
+bool appSerialFieldCopyByType(appSerialFieldCopyByTypeCtx *pCtx, appSerialFieldParam *pParam)
+{
+    appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+    if (pSource == nullptr)
+    {
+        return false;
+    }
+    if (pParam->GetSize() != pSource->GetCheckValue())
+    {
+        return false;
+    }
+    gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+    return true;
+}
 INCLUDE_ASM(_ZN21appDeviceCallbackSyncD0Ev);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync5CloneEv);
 s64 appDeviceCallbackSync::CopyInto(appDeviceParam *pParam)
@@ -98,9 +142,42 @@ INCLUDE_ASM(_ZN14appDeviceSlotDC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotDD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotDD0Ev);
 INCLUDE_ASM(appSerialReadBindGamma);
-INCLUDE_ASM(appSerialFieldCopyOrNotify);
+bool appSerialFieldCopyOrNotify(appSerialFieldCopyOrNotifyCtx *pCtx, appSerialFieldParam *pParam)
+{
+    if (pParam->m_Id == 0x60009)
+    {
+        appKeyMapInit((s64)pParam->GetBuffer());
+    }
+    else
+    {
+        appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+        if (pSource == nullptr)
+        {
+            return false;
+        }
+        if (pParam->GetSize() != pSource->GetCheckValue())
+        {
+            return false;
+        }
+        gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+    }
+    return true;
+}
 INCLUDE_ASM(appSerialReadBindDelta);
-INCLUDE_ASM(appSerialFieldCopyByTypeB);
+bool appSerialFieldCopyByTypeB(appSerialFieldCopyByTypeBCtx *pCtx, appSerialFieldParam *pParam)
+{
+    appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+    if (pSource == nullptr)
+    {
+        return false;
+    }
+    if (pParam->GetSize() != pSource->GetCheckValue())
+    {
+        return false;
+    }
+    gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+    return true;
+}
 appDeviceRecordAlt::~appDeviceRecordAlt()
 {
 }
@@ -132,6 +209,47 @@ INCLUDE_ASM(_ZN14appDeviceSlotEC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotED1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotED0Ev);
 INCLUDE_ASM(appSerialReadBindEpsilon);
-INCLUDE_ASM(appSerialFieldCopyOrClear);
+bool appSerialFieldCopyOrClear(appSerialFieldCopyOrClearCtx *pCtx, appSerialFieldParam *pParam)
+{
+    if (pParam->m_Id == 0x6000A)
+    {
+        s64 *pBuffer = (s64 *)pParam->GetBuffer();
+        *pBuffer = 0;
+        gfdDevMemSetZero(pBuffer + 1, 8);
+    }
+    else if (pParam->m_Id == 0x6000B)
+    {
+        s32 *pBuffer = (s32 *)pParam->GetBuffer();
+        *pBuffer = -1;
+        gfdDevMemSetZero(pBuffer + 1, 12);
+    }
+    else
+    {
+        appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+        if (pSource == nullptr)
+        {
+            return false;
+        }
+        if (pParam->GetSize() != pSource->GetCheckValue())
+        {
+            return false;
+        }
+        gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+    }
+    return true;
+}
 INCLUDE_ASM(appSerialReadBindZeta);
-INCLUDE_ASM(appSerialFieldCopyByTypeC);
+bool appSerialFieldCopyByTypeC(appSerialFieldCopyByTypeCCtx *pCtx, appSerialFieldParam *pParam)
+{
+    appSerialFieldSourceBase *pSource = pCtx->pFieldSource->GetSource(pParam->m_Id);
+    if (pSource == nullptr)
+    {
+        return false;
+    }
+    if (pParam->GetSize() != pSource->GetCheckValue())
+    {
+        return false;
+    }
+    gfdDevMemCopy(pParam->GetBuffer(), pSource->GetValue(), pParam->GetSize());
+    return true;
+}

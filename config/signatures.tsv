@@ -6334,7 +6334,7 @@ E9D70	_ZN3btl6action11Participate11AttackSkillEPNS_7PackageE	__int64 btl::action
 6A71CC	fldFieldAddDuoNode	__int64 fldFieldAddDuoNode(btlFieldProcOwner_tag *, fldPhaseCtx_tag *)
 6A7318	fldFieldAddOnceNode	__int64 fldFieldAddOnceNode(btlFieldObjectGame *this, fldWaitCtx_tag *)
 6A7450	fldFieldAddTripleNode	__int64 fldFieldAddTripleNode(btlFieldProcOwner_tag *, fldRouteCtx_tag *)
-6A75B0	fldFieldNewNode	fldFieldNode_tag *fldFieldNewNode(btlFieldObjectGame *this, fldFieldNodeOwner_tag *pOwner)
+6A75B0	fldFieldNewNode	fldFieldNode_tag *fldFieldNewNode(fldFieldNodeOwner_tag *pOwner)
 6A7638	fldFieldSelectFormation	__int64 fldFieldSelectFormation(btlFieldObjectGame *this, btl::Package *, datUnit_tag *)
 6A7D40	fldFieldAddCoinNode	__int64 fldFieldAddCoinNode(btlFieldObjectGame *this)
 6A7DD8	fldFieldRunActions	__int64 fldFieldRunActions(btlFieldObjectGame *this, fldActionCtx_tag *, unsigned int, __int64, fldParticipant_tag *)

@@ -186,9 +186,15 @@ bool fldLocalCheckTaskRun(gfdTask *pTask, u64 uid)
 }
 
 INCLUDE_ASM(fldLocalAnimHitFlagGet);
-INCLUDE_ASM(fldLocalSetStartMode);
+void fldLocalSetStartMode(u8 mode)
+{
+    fldLocalStartMode = mode;
+}
 INCLUDE_ASM(fldLocalGetScriptTiming);
-INCLUDE_ASM(fldLocalMainParamSet);
+void fldLocalMainParamSet(u8 result)
+{
+    fldLocalBattleResult = result;
+}
 char fldLocalGetBattleResult(void)
 {
     switch ((s8)fldLocalBattleResult) {
@@ -489,7 +495,10 @@ INCLUDE_ASM(fldLocalSetFieldState);
 INCLUDE_ASM(fldLocalGetSavedValue);
 INCLUDE_ASM(fldLocalSetSavedValue);
 INCLUDE_ASM(fldLocalGetMenuValue);
-INCLUDE_ASM(fldLocalSetCheckResult);
+void fldLocalSetCheckResult(s32 result)
+{
+    fldLocalCheckResult = result;
+}
 INCLUDE_ASM(fldLocalSetResId);
 INCLUDE_ASM(fldLocalSetDataPtr);
 INCLUDE_ASM(fldLocalGetDataPtr);
@@ -518,7 +527,10 @@ INCLUDE_ASM(fldLocalSetBGMNo);
 INCLUDE_ASM(fldLocalGetFootStepSubType);
 INCLUDE_ASM(fldLocalSetSubNo);
 INCLUDE_ASM(fldLocalGetFootStepFlag);
-INCLUDE_ASM(fldLocalSetParamWord);
+void fldLocalSetParamWord(s32 footStepFlag)
+{
+    fldLocalFootStepFlag = footStepFlag;
+}
 INCLUDE_ASM(fldLocalCheckCld);
 INCLUDE_ASM(fldLocalGetWeather);
 char fldLocalGetNowWeather(void)
@@ -978,7 +990,10 @@ INCLUDE_ASM(fldLocalCheckATDngFloorOpen);
 INCLUDE_ASM(fldLocalInitState);
 INCLUDE_ASM(fldLocalResetDungeon);
 INCLUDE_ASM(fldLocalResetATDngBuf);
-INCLUDE_ASM(fldLocalCheckDngTraverse);
+s32 fldLocalCheckDngTraverse(u16 floorId)
+{
+    return fldLocalClampATDngFloorId(floorId) != 0;
+}
 INCLUDE_ASM(fldLocalGetDngRecordFlag);
 INCLUDE_ASM(fldLocalSetupATDng);
 bool fldLocalCheckDungeonFlag(fldMainWork_t *pWork)
@@ -1371,12 +1386,42 @@ _VmathQuat *fldLocalGetPCRotation(fldMainWork_t *pWork)
 }
 
 INCLUDE_ASM(fldLocalGetPendingValue);
-INCLUDE_ASM(fldLocalBGMngCullingCallback);
-INCLUDE_ASM(fldLocalBGCullingCallback);
-INCLUDE_ASM(fldLocalBGObjCullingCallback);
-INCLUDE_ASM(fldLocalCheckDungeonCulling);
-INCLUDE_ASM(fldLocalCheckFieldCulling);
-INCLUDE_ASM(fldLocalCullingMeshSubmit);
+void fldLocalBGMngCullingCallback(appResrcUnit *pRes)
+{
+    fldMainCullingTimeBegin();
+    fldCullingBGMngCallback(pRes);
+    fldLocalCullingNop();
+}
+void fldLocalBGCullingCallback(appResrcUnit *pRes)
+{
+    fldMainCullingTimeBegin();
+    fldCullingCharaFlag102(pRes);
+    fldLocalCullingNop();
+}
+void fldLocalBGObjCullingCallback(appResrcUnit *pRes)
+{
+    fldMainCullingTimeBegin();
+    fldCullingBGObjCheck(pRes);
+    fldLocalCullingNop();
+}
+void fldLocalCheckDungeonCulling(s64 arg)
+{
+    fldMainCullingTimeBegin();
+    fldCullingDungeonCheck(arg);
+    fldLocalCullingNop();
+}
+void fldLocalCheckFieldCulling(s64 arg)
+{
+    fldMainCullingTimeBegin();
+    fldCullingFieldCheck(arg);
+    fldLocalCullingNop();
+}
+void fldLocalCullingMeshSubmit(appResrcUnit *pRes)
+{
+    fldMainCullingTimeBegin();
+    fldCullingMeshSubmit(pRes);
+    fldLocalCullingNop();
+}
 #ifdef NON_MATCHING
 // 11/28 words differ
 _VmathVector3 *fldLocalPcUnitGet(void)
@@ -1557,7 +1602,11 @@ void fldLocalSetCallEventSetup(fldLocalEventWork *pWork)
     pWork->eventFlags |= 0x1000000;
 }
 
-INCLUDE_ASM(fldLocalClearBattleResFlag);
+fldMainWork_t *fldLocalClearBattleResFlag(fldMainWork_t *pWork)
+{
+    pWork->resource.q[29] &= ~2LL;
+    return pWork;
+}
 bool fldLocalCheckPaused(fldMainWorkView1E5 *pWork)
 {
     return (pWork->flags >> 2) & 1;
@@ -1825,7 +1874,14 @@ f32 fldLocalRefreshWeather(void)
 }
 
 INCLUDE_ASM(fldLocalUpdateRotateSound);
-INCLUDE_ASM(fldLocalDestroyTask);
+void fldLocalDestroyTask(gfdTask *pTask)
+{
+    fldUnit_t *pUnit;
+
+    pUnit = (fldUnit_t *)pTask->workData;
+    fldUnitReleaseResources(pUnit);
+    gfdMemFree(pUnit);
+}
 INCLUDE_ASM(fldLocalSetCarEngineSeEnable);
 s64 j_cldGetSeason(s64 a1)
 {

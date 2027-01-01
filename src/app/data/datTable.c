@@ -88,14 +88,70 @@ u8 *gameSaveSlotRead(u32 version, s16 flags, void *pBuf)
     return (u8 *)pBuf + 320;
 }
 
-INCLUDE_ASM(gameFlagCheckA);
-INCLUDE_ASM(gameFlagCheckB);
-INCLUDE_ASM(gameSaveAppDataWrite);
-INCLUDE_ASM(gameSaveAppDataRead);
-INCLUDE_ASM(gameSaveGameDataWrite);
-INCLUDE_ASM(gameSaveGameDataRead);
-INCLUDE_ASM(gameSaveAppWorkWrite);
-INCLUDE_ASM(gameSaveChunkLoadAppData);
+u8 *gameFlagCheckA(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393225) {
+        return NULL;
+    }
+    fldPanelStampTableGetEntry(fldPanelStampEntryUpdate(*fldCameraInputCtx), pBuf);
+    return (u8 *)pBuf + 6400;
+}
+u8 *gameFlagCheckB(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393225) {
+        return NULL;
+    }
+    fldPanelStampTableRebuild(fldPanelStampEntryInit(*fldCameraInputCtx), pBuf);
+    return (u8 *)pBuf + 6400;
+}
+u8 *gameSaveAppDataWrite(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393226) {
+        return NULL;
+    }
+    gfdDevMemCopy(pBuf, gameSaveAppData, 16);
+    return (u8 *)pBuf + 16;
+}
+u8 *gameSaveAppDataRead(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393226) {
+        return NULL;
+    }
+    gfdDevMemCopy(gameSaveAppData, pBuf, 16);
+    return (u8 *)pBuf + 16;
+}
+u8 *gameSaveGameDataWrite(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393227) {
+        return NULL;
+    }
+    gfdDevMemCopy(pBuf, &fldProcOptionKeyType, 16);
+    return (u8 *)pBuf + 16;
+}
+u8 *gameSaveGameDataRead(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393227) {
+        return NULL;
+    }
+    gfdDevMemCopy(&fldProcOptionKeyType, pBuf, 16);
+    return (u8 *)pBuf + 16;
+}
+u8 *gameSaveAppWorkWrite(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393228) {
+        return NULL;
+    }
+    gfdDevMemCopy(pBuf, fldOptionWordA, 48);
+    return (u8 *)pBuf + 48;
+}
+u8 *gameSaveChunkLoadAppData(s64 unused, u32 chunkId, void *pBuf)
+{
+    if (chunkId != 393228) {
+        return NULL;
+    }
+    gfdDevMemCopy(fldOptionWordA, pBuf, 48);
+    return (u8 *)pBuf + 48;
+}
 void awardAddProgressDummy()
 {
 }
@@ -155,15 +211,27 @@ u16 *datTableByteSwapU16Row(datTableU16Row *pTableU16Row)
     return (u16 *)&pTableU16Row->cellA;
 }
 
-INCLUDE_ASM(datTableCompareIdFirst);
-INCLUDE_ASM(datTableCompareIdSecond);
-INCLUDE_ASM(datTableGetEntryValue);
+s32 datTableCompareIdFirst(u16 *pA, u16 *pB)
+{
+    return *pA - *pB;
+}
+s32 datTableCompareIdSecond(u16 *pA, u16 *pB)
+{
+    return *pA - *pB;
+}
+s32 datTableGetEntryValue(s16 id)
+{
+    return datTableValues[id - 1];
+}
 s32 datPlayerLookupMaxHp(u32 slot, s16 playerId)
 {
     return (&tblPlayerMaxHPSP[playerId - 1].hpspNoneHP)[(u64)slot * 2];
 }
 
-INCLUDE_ASM(datPlayerLookupMaxSp);
+s32 datPlayerLookupMaxSp(u32 slot, s16 playerId)
+{
+    return (&tblPlayerMaxHPSP[playerId - 1].hpspNoneSP)[(u64)slot * 2];
+}
 datPlayerVisualTable *datPlayerGetVisualTable(u32 playerId)
 {
     return &tblPlayerVisual[playerId];
@@ -536,9 +604,18 @@ datTableEntry *datTableFind(u16 id)
     return (datTableEntry *)j_bsearch_got(&key, pBase + offset, datTableBase->entryCount, 4, (s32(*)(const void *, const void *))datTableCompareIdSecond);
 }
 
-INCLUDE_ASM(datTableGetRate);
-INCLUDE_ASM(datTableGetScale);
-INCLUDE_ASM(datTableGetCalcFloat);
+f32 datTableGetRate(u32 index)
+{
+    return datTableRateValue[index];
+}
+f32 datTableGetScale(u32 index)
+{
+    return datTableScaleValue[index];
+}
+f32 datTableGetCalcFloat(u32 index)
+{
+    return datCalcFloatTableData[index];
+}
 void *datTableGetSupport(u32 id)
 {
     return &tblCalcSupport[id];
@@ -675,7 +752,16 @@ datAIXls_Sub_t *datEnemyAIXlsSubGetTable(u16 aiId)
 
 #endif
 
-INCLUDE_ASM(datTableFileLoadCreateTask);
+gfdTask *datTableFileLoadCreateTask(void)
+{
+    datTableFileLoadWork *pWork = (datTableFileLoadWork *)gfdMemAllocCore(sizeof(datTableFileLoadWork));
+
+    gfdDevMemSetZero(pWork, sizeof(datTableFileLoadWork));
+    pWork->index = 0;
+    pWork->state = -1;
+    pWork->sortEntry = 0;
+    return gfdTaskStartCore(NULL, "datTableFileLoad", 3, 0, 0, 0, datTableFileLoadUpdate, NULL, datFreeWorkData, pWork, NULL);
+}
 INCLUDE_ASM(datTableFileLoadUpdate);
 INCLUDE_ASM(datFreeWorkData);
 INCLUDE_ASM(datUnitFreeTables);

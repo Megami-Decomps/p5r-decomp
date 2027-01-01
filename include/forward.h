@@ -7826,6 +7826,7 @@ typedef struct datSkillTable_tag datSkillTable;
 typedef struct datTableCodeDefault_tag datTableCodeDefault;
 typedef struct datTableDataPair_tag datTableDataPair;
 typedef struct datTableEntry_tag datTableEntry;
+typedef struct datTableFileLoadWork_tag datTableFileLoadWork;
 typedef struct datTableFlagEntry_tag datTableFlagEntry;
 typedef struct datTableFlagGroup_tag datTableFlagGroup;
 typedef struct datTableGroupHeader_tag datTableGroupHeader;

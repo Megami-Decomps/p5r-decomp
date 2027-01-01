@@ -291,3 +291,27 @@ class btl::event::CutsceneCmd_Snd_playSingle
 
 class gfw::FiberProcedure
     virtual s32 Execute(void *pArg);
+
+# No vtable in the image: slots 0 and 1 are the assumed destructor pair, the rest are named from the calls through them.
+class appSerialFieldSourceBase
+    virtual const void *GetValue();
+    virtual u64 GetCheckValue();
+
+class appSerialFieldLookup
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual appSerialFieldSourceBase *GetSource(u32 id);
+
+class appSerialFieldParam
+    virtual void *GetBuffer();
+    virtual u64 GetSize();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void Close();
+
+class needleVertexBufferRef_tag
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual needleVertexBufferObject *QueryResource(u64 typeId);

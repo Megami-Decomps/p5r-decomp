@@ -326,11 +326,7 @@ s64 fldFieldAddOnceNode(btlFieldObjectGame *a0, fldWaitCtx *a1);
 s64 fldFieldAddOnceNode(void *a0, fldWaitCtx *a1);
 #endif
 s64 fldFieldAddTripleNode(btlFieldProcOwner *a0, fldRouteCtx *a1);
-#ifdef __cplusplus
-fldFieldNode *fldFieldNewNode(btlFieldObjectGame *a0, fldFieldNodeOwner *pOwner);
-#else
-fldFieldNode *fldFieldNewNode(void *a0, fldFieldNodeOwner *pOwner);
-#endif
+fldFieldNode *fldFieldNewNode(fldFieldNodeOwner *pOwner);
 #ifdef __cplusplus
 s64 fldFieldSelectFormation(btlFieldObjectGame *a0, btl::Package *a1, datUnit *a2);
 #else
