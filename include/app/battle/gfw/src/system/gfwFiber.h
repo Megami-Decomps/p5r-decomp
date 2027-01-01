@@ -33,6 +33,8 @@ class FiberProcedure
 {
 public:
     virtual ~FiberProcedure();
+
+    virtual s32 Execute(void *pArg);
 };
 }
 SIZE_ASSERT(gfw::FiberProcedure, 8);

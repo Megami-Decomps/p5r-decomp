@@ -288,3 +288,6 @@ class btl::event::CutsceneCmd_Unit_motion
 # Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
 class btl::event::CutsceneCmd_Snd_playSingle
     virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+
+class gfw::FiberProcedure
+    virtual s32 Execute(void *pArg);
