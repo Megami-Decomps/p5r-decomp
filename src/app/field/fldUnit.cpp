@@ -39,6 +39,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/field/fldSmoke.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(fldUnitInit);
 void fldUnitAnimCtrlInit(fldUnit_t *pUnit, u16 animType)
@@ -714,23 +715,23 @@ bool fldUnitIsWait(fldUnitWork *pWork)
 
 
 #ifdef NON_MATCHING
-// 39/52 words differ
+// 38/52 words differ
 void fldUnitSetStateImd(fldUnit_t *pUnit, u16 state)
 {
     if (pUnit->pRes)
     {
         pUnit->state = state;
-        if (state <= 0x38 && ((1ULL << state) & 0x11000AA0001B300ULL) != 0)
+        if (state <= 56 && ((1ULL << state) & 0x11000AA0001B300ULL) != 0)
         {
             pUnit->moveSpd = 0.0f;
             pUnit->accel.f[1] = 0.0f;
             pUnit->accel.f[2] = 0.0f;
             pUnit->flag &= 0xFFFCFFFFFFFFFFFFULL;
-            pUnit->latestMoveDir.x = pUnit->posZ.f[2];
+            s32 x = pUnit->posZ.w[2];
             pUnit->latestPos.x = 0.0f;
             pUnit->subState = 0;
-            pUnit->latestMoveDir.y = pUnit->posZ.f[3];
-            pUnit->latestMoveDir.z = pUnit->posZ.f[4];
+            *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.x) = x;
+            __builtin_memcpy(&pUnit->latestMoveDir.y, &pUnit->posZ.f[3], 8);
             *reinterpret_cast<s32 *>(&pUnit->latestMoveDir.w) = pUnit->rotW;
         }
         unitStateUpdate(pUnit);

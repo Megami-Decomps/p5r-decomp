@@ -51,28 +51,62 @@ gfdExtensionObject *gfdExtensionFindByType(gfdExtension *pExtension, u32 type)
     return (gfdExtensionObject *)node;
 }
 
-INCLUDE_ASM(gfdExtensionCreate);
 #ifdef NON_MATCHING
-// 14/48 words differ
+// 12/44 words differ
+gfdExtension *gfdExtensionCreate(gfdExtension *pSrc)
+{
+    gfdExtension *pExtension = (gfdExtension *)gfdChipAllocCore(24);
+    gfdExtension_tag_8_t *pNode;
+
+    gfdDevMemSetZero(pExtension, 24);
+    gfdAtomicIncrement(&pExtension->ref.count);
+    for (pNode = pSrc->tail; pNode != NULL; pNode = pNode->pNext) {
+        while (true) {
+            void (**pEntry)(void) = &gfdExtensionFuncTable[4 * (u16)pNode->typeId];
+            gfdExtensionObject *pObject = ((gfdExtensionObject * (*)(gfdExtension_tag_8_t *))pEntry[1])(pNode);
+
+            pObject->prev = NULL;
+            if (pExtension->head != NULL) {
+                pObject->next = pExtension->head;
+                ((gfdExtensionObject *)pExtension->head)->prev = pObject;
+                pExtension->head = pObject;
+                break;
+            }
+            pExtension->tail = (gfdExtension_tag_8_t *)pObject;
+            pObject->next = NULL;
+            pExtension->head = pObject;
+            pNode = pNode->pNext;
+            if (pNode == NULL) {
+                return pExtension;
+            }
+        }
+    }
+    return pExtension;
+}
+#else
+INCLUDE_ASM(gfdExtensionCreate);
+#endif
+
+#ifdef NON_MATCHING
+// 15/52 words differ
 gfdExtension *gfdExtensionStreamRead(gfdStream *pStream)
 {
     gfdExtension *pExtension = (gfdExtension *)gfdChipAllocCore(24);
+    u32 count;
+
     gfdDevMemSetZero(pExtension, 24);
     gfdAtomicIncrement(&pExtension->ref.count);
-    s32 count = gfdStreamReadUInt32(pStream);
-    if (count != 0)
-    {
-        do
-        {
-            while (true)
-            {
-                s32 typeId = gfdStreamReadUInt32(pStream);
-                void (**pEntry)(void) = &gfdExtensionFuncTable[4 * (u16)typeId];
+    count = gfdStreamReadUInt32(pStream);
+    if (count != 0) {
+        do {
+            while (true) {
+                u32 typeId = gfdStreamReadUInt32(pStream);
+                void (**pEntry)(void) = &gfdExtensionFuncTable[4 * (u64)(u16)typeId];
                 gfdExtensionObject *pObject = ((gfdExtensionObject * (*)(gfdStream *))pEntry[2])(pStream);
+
                 pObject->id = typeId;
                 pObject->prev = NULL;
-                if (pExtension->head)
-                {
+                if (pExtension->head != NULL) {
                     pObject->next = pExtension->head;
                     ((gfdExtensionObject *)pExtension->head)->prev = pObject;
                     count--;
@@ -83,8 +117,7 @@ gfdExtension *gfdExtensionStreamRead(gfdStream *pStream)
                 pObject->next = NULL;
                 count--;
                 pExtension->head = pObject;
-                if (count == 0)
-                {
+                if (count == 0) {
                     return pExtension;
                 }
             }

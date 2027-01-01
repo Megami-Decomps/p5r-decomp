@@ -82,26 +82,36 @@ INCLUDE_ASM(fldEnemySetWaitAll);
 // 31/44 words differ
 void fldEnemySetInOutState(fldEnemyObject *pEnemy, char bIn)
 {
-    if (bIn & 1) {
-        if (!(pEnemy->flags & 0x40)) {
-            if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8) {
+    if (bIn & 1)
+    {
+        if (!(pEnemy->flags & 0x40))
+        {
+            if ((fldFsmGetState(&pEnemy->fsm) & 0xFFFE) == 8)
+            {
                 fldFSMSetState(&pEnemy->fsm, 7);
             }
-        } else {
-            if (fadeUpdateStep() == 4) {
+        }
+        else
+        {
+            if (fadeUpdateStep() == 4)
+            {
                 fldEmyBaseSetSummonFlag((fldEmyBaseSummon *)pEnemy->pSummon);
             }
             fldFSMSetState(&pEnemy->fsm, 9);
         }
-    } else {
-        if (fadeUpdateStep() == 4) {
+    }
+    else
+    {
+        if (fadeUpdateStep() == 4)
+        {
             fldFSMSetState(&pEnemy->fsm, 8);
-        } else {
+        }
+        else
+        {
             fldFSMSetState(&pEnemy->fsm, 10);
         }
     }
 }
-
 #else
 INCLUDE_ASM(fldEnemySetInOutState);
 #endif
@@ -388,10 +398,13 @@ bool fldEnemyCheckStateSearch(fldEnemyStateOwner *pOwner)
 // 14/28 words differ
 bool fldEnemyCheckVision(fldEnemyAi *pAi)
 {
-    return (fldEnemyCheckTable[(u16)pAi->pParam->checkId]((fldEmyInfo_t *)pAi) & 1) == 0
-        && !((bool(*)(fldEnemyAi *))fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId])(pAi);
+    if (fldEnemyCheckTable[(u16)pAi->pParam->checkId](pAi) & 1)
+    {
+        return false;
+    }
+    s32 blocked = fldEnemyCheckFuncTableB[(u16)pAi->pParam->checkId](pAi);
+    return (blocked & 1) == 0;
 }
-
 #else
 INCLUDE_ASM(fldEnemyCheckVision);
 #endif

@@ -39,6 +39,7 @@
 #include "target/core/src/kernel/gfdMemory.h"
 #include "app/field/fldATDng.h"
 #include "app/camp/campNet.h"
+#include "app/event/evtSoundFast.h"
 
 INCLUDE_ASM(fldMainFadeOutRequest);
 char *fldMainFadeSyncTaskStart(fldFadeSync *a0)
@@ -166,35 +167,38 @@ INCLUDE_ASM(fldLocalGetEncountRate);
 // 52/64 words differ
 gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *pPanel)
 {
-    if (!fldLocalGetScriptFlag()) {
+    if (!fldLocalGetScriptFlag())
+    {
         return NULL;
     }
-    if (!fldLocalCheckScriptFlagUnset()) {
+    if (!fldLocalCheckScriptFlagUnset())
+    {
         return NULL;
     }
-    if (fldLocalGetFieldFlag()) {
+    if (fldLocalGetFieldFlag())
+    {
         return NULL;
     }
-    s32 roll = fldMiscGetRandom(100);
-    if ((u16)roll > (u16)fldLocalGetEncountRate()) {
+    u32 roll = fldMiscGetRandom(100);
+    if ((roll & 0xFFFF) > (u16)fldLocalGetEncountRate())
+    {
         return NULL;
     }
     fclCombineSetSpecialMode(1);
     fldLocalSetFlag_0(2);
     fldLocalSetPercent(0);
     fldMainWork_t *pBuffer = (fldMainWork_t *)gfdMemCalloc(1, sizeof(fldMainWork_t));
-    gfdTask *pParent = pPanel->pParentTask;
-    pBuffer->procUID = (s64)pParent;
-    gfdTask *pTask = gfdTaskStartCore(pParent, "fld_cmb_warning", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalPollEvent, NULL, (void(*)(gfdTask *))fldMainBufferFree, pBuffer, NULL);
+    pBuffer->procUID = (s64)pPanel->pParentTask;
+    gfdTask *pTask = gfdTaskStartCore(pPanel->pParentTask, "fld_cmb_warning", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalPollEvent, NULL, (void(*)(gfdTask *))fldMainBufferFree, pBuffer, NULL);
     fldRiskMeterCmnHeader *pHeader = fldRiskMeterGetCmnBlock();
     gfdTask *pScript = fldScriptStart(8, *(void **)pHeader->unk0, pHeader->scriptId, 6);
-    pPanel->pUnit = (s64)pScript;
-    if (pScript) {
+    pPanel->pUnit = pScript;
+    if (pScript)
+    {
         pPanel->uid = pScript->uid;
     }
     return pTask;
 }
-
 #else
 INCLUDE_ASM(fldEnemyEncountStartWarning);
 #endif
@@ -494,28 +498,42 @@ INCLUDE_ASM(fldMainEnsureResource);
 void fldMainUpdateUnitState(void)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
-    if (pTask) {
-        gfdTask_tag_48_t *pWork = (gfdTask_tag_48_t *)pTask->workData;
-        if (!fldLocalCheckAtDngPackActive((fldMainWork_t *)pWork) && !fldLocalGetStatusBit3()) {
-            fldUnit_t *pUnit = (fldUnit_t *)&pWork->fieldUnit;
-            if (fldUnitIsMeshVisible((appResrcUnit **)pUnit)) {
-                fldUnitUpdateAnimState(pUnit);
-                bool bDungeon = fldLocalCheckDungeon((fldMainWork_t *)pWork);
-                u16 state = fldUnitGetState(pUnit);
-                if (bDungeon) {
-                    if (state == 51 || state == 45) {
-                        if (!(fldLocalCheckFlagEnabled() & 1)) {
-                            fldUnitSetFlag(pUnit, 0x1000000);
-                        }
-                        fldUnitSetStateFlushImd(pUnit, 45);
-                    } else if (state == 1 && (fldLocalCheckFlagEnabled() & 1)) {
-                        fldUnitSetStateFlushImd(pUnit, 45);
-                    }
-                } else if (state <= 51 && ((1LL << state) & 0x820000000040ELL)) {
-                    fldUnitSetStateFlushImd(pUnit, 45);
-                }
+    if (pTask == NULL)
+    {
+        return;
+    }
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    if (fldLocalCheckAtDngPackActive(pWork) || fldLocalGetStatusBit3())
+    {
+        return;
+    }
+    fldUnit_t *pUnit = &pWork->emyInfo.pc.unit;
+    if (!fldUnitIsMeshVisible(&pUnit->pRes))
+    {
+        return;
+    }
+    fldUnitUpdateAnimState(pUnit);
+    bool bDungeon = fldLocalCheckDungeon(pWork);
+    u16 state = fldUnitGetState(pUnit);
+    if (bDungeon)
+    {
+        if (state == 51 || state == 45)
+        {
+            if (!fldLocalCheckFlagEnabled())
+            {
+                fldUnitSetFlag(pUnit, 0x1000000);
             }
+            goto setState;
         }
+        if (state == 1 && fldLocalCheckFlagEnabled())
+        {
+            goto setState;
+        }
+    }
+    else if (state <= 51 && ((1LL << state) & 0x820000000040ELL) != 0)
+    {
+setState:
+        fldUnitSetStateFlushImd(pUnit, 45);
     }
 }
 #else
@@ -1190,7 +1208,32 @@ void fldMainShutdown(gfdTask *id)
 }
 
 
+#ifdef NON_MATCHING
+// 9/44 words differ
+void setLoadStart(fldMainWork_t *pWork)
+{
+    camShakeStopQuake(0.0f);
+    fldPanelTimerSetVisible(0);
+    fldPanelTimerSetPause(1);
+    if (!fldLocalCheckResourceUnset(pWork))
+    {
+        fclCmbMisc_SetAccidentUp(0);
+    }
+    pWork->clear127ca = 0;
+    pWork->pBGObjRes = NULL;
+    pWork->pNpcReloadRes = NULL;
+    gfdDevMemSetZero(pWork->clear16ed0, 8);
+    if (!fldLocalCheckBattleReboot(pWork))
+    {
+        fldLocalStartResidentScript(pWork, 2);
+    }
+    j_fldScnChangeCallSync((u16)pWork->resource.h[124], (u16)pWork->resource.h[125]);
+    pWork->resource.w[60] = 3;
+}
+#else
 INCLUDE_ASM(setLoadStart);
+#endif
+
 INCLUDE_ASM(fldMainGetDngBGResrc);
 #ifdef NON_MATCHING
 // 25/68 words differ

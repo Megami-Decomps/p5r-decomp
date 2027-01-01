@@ -253,16 +253,16 @@ INCLUDE_ASM(cmpMiscTexReadSetPath);
 // 2/32 words differ
 void cmpMiscTexReadFree(cmpMiscTextureRef *pRef)
 {
-    if ((gfdTexture *)pRef->pTexture != NULL) {
-        bool bPrepared = gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture);
-        gfdName *pName = (gfdName *)pRef->pTexture;
+    if (pRef->pTexture != NULL) {
+        bool bPrepared = gfdTextureCheckPrepared(pRef->pTexture);
+        gfdTexture *pTexture = pRef->pTexture;
 
         if (bPrepared) {
-            gfdTextureReleaseInside(pName);
+            gfdTextureReleaseInside(pTexture);
         } else {
-            gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, (void *)pName, NULL);
+            gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, pTexture, NULL);
         }
-        pRef->pTexture = 0;
+        pRef->pTexture = NULL;
     }
 }
 #else
@@ -281,27 +281,32 @@ bool cmpMiscTexReadSync(cmpMiscTextureRef *pRef)
         if (--pRef->refCount > 0) {
             return false;
         }
-        if ((gfdTexture *)pRef->pTexture != NULL) {
-            bool bPrepared = gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture);
-            gfdName *pName = (gfdName *)pRef->pTexture;
+        if (pRef->pTexture != NULL) {
+            bool bPrepared = gfdTextureCheckPrepared(pRef->pTexture);
+            gfdTexture *pTexture = pRef->pTexture;
             if (bPrepared) {
-                gfdTextureReleaseInside(pName);
+                gfdTextureReleaseInside(pTexture);
             } else {
-                gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, (void *)pName, NULL);
+                gfdTaskStartCore(NULL, "CMP_MISC_TEXTURE_DEL", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))cmpMiscTextureLoadWait, NULL, NULL, pTexture, NULL);
             }
-            pRef->pTexture = 0;
+            pRef->pTexture = NULL;
         }
         pRef->texId = 1;
-        /* fallthrough */
+        if (gfdTaskFindByName("CMP_MISC_TEXTURE_DEL") != NULL) {
+            return false;
+        }
+        pRef->pTexture = gfdTextureCreateAsyncFromFile((char *)pRef->unk8, 1, 0);
+        next = 3;
+        break;
     case 1:
         if (gfdTaskFindByName("CMP_MISC_TEXTURE_DEL") != NULL) {
             return false;
         }
-        pRef->pTexture = (s64)gfdTextureCreateAsyncFromFile((char *)pRef->unk8, 1, 0);
+        pRef->pTexture = gfdTextureCreateAsyncFromFile((char *)pRef->unk8, 1, 0);
         next = 3;
         break;
     case 3:
-        if (!gfdTextureCheckPrepared((gfdTexture *)pRef->pTexture)) {
+        if (!gfdTextureCheckPrepared(pRef->pTexture)) {
             return false;
         }
         next = 4;
@@ -351,6 +356,7 @@ bool cmpMiscIsQstScrDone(cmpMiscStatusEffect *pEffect)
     }
     return false;
 }
+
 INCLUDE_ASM(cmpMiscMenuDraw);
 INCLUDE_ASM(cmpMiscDrawParamPolyLine);
 INCLUDE_ASM(cmpMiscGetItemEntry);
@@ -380,7 +386,7 @@ void cmpMiscNoOp()
 
 INCLUDE_ASM(cmpMiscInitLayout);
 #ifdef NON_MATCHING
-// 28/36 words differ
+// 24/36 words differ
 void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *pEffect)
 {
     cmpMiscQstScrWork *pWork = pEffect->pEffectWork;
@@ -390,10 +396,10 @@ void cmpMiscQstScrInitLayout(cmpMiscStatusEffect *pEffect)
         pWork->unk71c = 0;
         pWork->unk720 = 0;
         pWork->effectTime = 7.0f;
-        pWork->posStartX = 60.0f;
-        pWork->posStartY = 21.0f;
         pWork->posEndX = -170.0f;
         pWork->posEndY = -500.0f;
+        pWork->posStartX = 60.0f;
+        pWork->posStartY = 21.0f;
         pWork->posMidX = 110.0f;
         pWork->posMidY = -250.0f;
         pWork->fadeTime = 50.0f;

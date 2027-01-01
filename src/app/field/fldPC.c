@@ -807,7 +807,28 @@ INCLUDE_ASM(fldPCStartAction);
 INCLUDE_ASM(climbCheck);
 INCLUDE_ASM(fldPCStartJumpMove);
 INCLUDE_ASM(fallCheck_0);
-INCLUDE_ASM(fallCheck);
+char fallCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos, _VmathVector3 *pCenter)
+{
+    fldPCMainUpdateWork *pPC = (fldPCMainUpdateWork *)pWork;
+    fldPCJumpMove *pJump = (fldPCJumpMove *)pWork;
+    s16 *pState = &pJump->state;
+
+    pPC->stateFlags.i32[0] &= ~1;
+    if (fldLocalCheckPlayerBadStatus() || fldLocalGetStatusBit3()) {
+        gfdDevMemSetZero(&pPC->sampleXY, 0x60);
+        pPC->sampleXY = pPC->startXY;
+        pPC->sampleZ = pPC->startZ;
+        pPC->lastXY = pPC->pointXY;
+        pPC->lastZ = pPC->pointZ;
+        pPC->prevXY = pPC->goalXY;
+        pPC->prevZ = pPC->goalZ;
+        pJump->nextState = 3;
+        *pState = 10;
+    } else {
+        *pState = 3;
+    }
+}
+
 INCLUDE_ASM(jumpCheck_0);
 char jumpCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos)
 {
@@ -833,7 +854,28 @@ char jumpCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, 
 }
 
 INCLUDE_ASM(jumpInit);
-INCLUDE_ASM(slidingCheck);
+char slidingCheck(fldMainWork_t *pWork, _VmathVector3 *pDir, _VmathVector3 *pSPos, _VmathVector3 *pEPos)
+{
+    fldPCMainUpdateWork *pPC = (fldPCMainUpdateWork *)pWork;
+    fldPCJumpMove *pJump = (fldPCJumpMove *)pWork;
+    s16 *pState = &pJump->state;
+
+    pPC->stateFlags.i32[0] &= ~1;
+    if (fldLocalCheckPlayerBadStatus() || fldLocalGetStatusBit3()) {
+        gfdDevMemSetZero(&pPC->sampleXY, 0x60);
+        pPC->sampleXY = pPC->srcXY;
+        pPC->sampleZ = pPC->srcZ;
+        pPC->lastXY = pPC->startXY;
+        pPC->lastZ = pPC->startZ;
+        pPC->prevXY = pPC->pointXY;
+        pPC->prevZ = pPC->pointZ;
+        pJump->nextState = 5;
+        *pState = 10;
+    } else {
+        *pState = 5;
+    }
+}
+
 INCLUDE_ASM(fldPCCheckSlide);
 #ifdef NON_MATCHING
 // 11/20 words differ

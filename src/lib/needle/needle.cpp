@@ -130,21 +130,22 @@ INCLUDE_ASM(_ZN2hh6needle16SetVertexBuffersEP25needleDevice11Context_tagiiPPvPiP
 // 12/38 words differ
 void hh::needle::SetIndexBuffer(needleDevice11IndexBuffer *pContext, needleResourceRef *pResource, s32 format, u32 offset)
 {
+    s64 gpuBuffer = 0;
+    s64 gpuAddr = 0;
+
     if (format != 42 && format != 57)
     {
         AssertRaise(
             "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
             474, "IASetIndexBuffer", "Format == DXGI_FORMAT_R16_UINT || Format == DXGI_FORMAT_R32_UINT");
     }
-    if (!pResource)
+    if (pResource)
     {
-        pContext->gpuBuffer = 0;
-        pContext->gpuAddr = 0;
-        pContext->indexType = format == 57 ? 1 : 2;
-        return;
+        gpuAddr = pResource[9].gpuAddress + offset + pResource[3].gpuAddress;
+        gpuBuffer = pResource[10].pResource;
     }
-    pContext->gpuBuffer = pResource[10].pResource;
-    pContext->gpuAddr = pResource[9].gpuAddress + offset + pResource[3].gpuAddress;
+    pContext->gpuBuffer = gpuBuffer;
+    pContext->gpuAddr = gpuAddr;
     pContext->indexType = format == 57 ? 1 : 2;
 }
 #else
@@ -513,7 +514,30 @@ void hh::needle::ContextBeginCommandRecording(RsdxDevice11Context *pContext)
     }
 }
 
-INCLUDE_ASM(_ZN2hh6needle18ExecuteCommandListEP32needleRenderingDeviceContext_tagPv);
+void hh::needle::ExecuteCommandList(needleRenderingDeviceContext *pContext, void *pUser)
+{
+    if (pContext->bInsideCommandList)
+    {
+        AssertRaise(
+            "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+            12557, "ExecuteCommandList", "GetType() == RSDX_DEVICECONTEXTYPE_IMMIDIATE");
+    }
+    if (pContext->pCommandBuffer)
+    {
+        BeginExecuteCommandList(pContext);
+        CommandListDispatch((needleCommandListDispatch *)pUser, 0);
+        pContext->bindBits = -1;
+        pContext->stateFlags = 0xFFFFF;
+        ContextBeginCommandRecording((RsdxDevice11Context *)pContext);
+    }
+    else
+    {
+        CommandListDispatch((needleCommandListDispatch *)pUser, 0);
+        pContext->bindBits = -1;
+        pContext->stateFlags = 0xFFFFF;
+    }
+}
+
 INCLUDE_ASM(_ZN2hh6needle15SetQueryCounterEP20needleFindTarget_tagP17needleFindKey_tag);
 INCLUDE_ASM(_ZN2hh6needle21CommandBufferEndQueryEP25needleDevice11Context_tagP19needleRemoveKey_tag);
 INCLUDE_ASM(_ZN2hh6needle26nxGfxContextSetPredicationEP25needleDevice11Context_tagP19needleBindParam_tagi);
