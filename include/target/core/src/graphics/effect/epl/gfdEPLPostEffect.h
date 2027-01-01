@@ -276,17 +276,17 @@ typedef struct gfdEPLPostEffectLensFlareParts_tag
 SIZE_ASSERT(gfdEPLPostEffectLensFlareParts, 8);
 OFFSET_ASSERT(gfdEPLPostEffectLensFlareParts, pState, 0);
 
-/// Size 0x18.
+/// Size 0x1C.
 typedef struct gfdEPLPostEffectMonotoneParam_tag
 {
     u8 unk0[16]; ///< 0x0
     f32 speed; ///< 0x10
-    u8 unk14[4]; ///< 0x14
+    gfdEPLFadeRange fade; ///< 0x14
 } gfdEPLPostEffectMonotoneParam;
-SIZE_ASSERT(gfdEPLPostEffectMonotoneParam, 24);
+SIZE_ASSERT(gfdEPLPostEffectMonotoneParam, 28);
 OFFSET_ASSERT(gfdEPLPostEffectMonotoneParam, unk0, 0);
 OFFSET_ASSERT(gfdEPLPostEffectMonotoneParam, speed, 16);
-OFFSET_ASSERT(gfdEPLPostEffectMonotoneParam, unk14, 20);
+OFFSET_ASSERT(gfdEPLPostEffectMonotoneParam, fade, 20);
 
 /// Size 0x68.
 typedef struct gfdEPLPostEffectNode_tag

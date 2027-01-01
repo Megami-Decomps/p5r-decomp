@@ -247,8 +247,6 @@ gfdEPLPolygonBoardUpdateMotion	gfdEPLMotionState::timer	f32 *
 gfdEPLPolygonCircleUpdate	gfdEPLPolygonCircleAllocParams::unk1[23]	f32 *
 gfdEPLPolygonFlashUpdate	gfdEPLPolygonFlashSetup::unk14	f32 *
 gfdEPLPolygonWindUpdate	gfdEPLPolygonWindSetup::unk90	f32 *
-gfdEPLPostEffectMonotoneStreamRead	gfdEPLPostEffectMonotoneParam::unk14	gfdEPLFadeRange *
-gfdEPLPostEffectMonotoneStreamWrite	gfdEPLPostEffectMonotoneParam::unk14	gfdEPLFadeRange *
 gfdEPLPostEffectStreamWrite	gfdEPLPostEffectCurveSet::unk0	u32 *
 gfdEnvironmentShadowApplyScene	gfdGlobal::unk2428	f32 *
 gfdExtensionDescRead	gfdExtensionDesc::unk0	u32 *
@@ -278,8 +276,6 @@ normalSyncUpdate	fldEnemyEncountStartWork::unkd0[128]	_VmathVector3 *
 shdPersonaSkillSelectSeqEnd	gfdTask_tag_48_t_18_t_48_t::unk0[292]	shdPersonaCheckFlagHolder *
 shdPersonaStatusChkSklEffect	shdPersonaStatusTaskWork::unk68[188]	shdSkillSelectWork *
 shdPersonaStatusSetAddParams	shdPersonaStatusTaskWork::unk3d[3]	u16 *
-shdPrimRectangle2DOT	shdPrimRectangleData::unk4	gfdRect *
-shdPrimRectangle2DOT_func	shdPrimRectangleData::unk4	gfdRect *
 shdSyncFileRead	SHDFILE::fileName[124]	u64 *
 sndMotionSeClone	resrcSoundMotionSeData::sndMotionSeBody[16]	u32 *
 sndMotionSeLoad	resrcSoundMotionSeData::sndMotionSeBody[16]	u32 *

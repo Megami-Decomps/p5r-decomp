@@ -33,7 +33,7 @@ void shdPrimRectangle2DOT(gfdRGBA *pRGBA, gfdRect *pRect, f32 z, char state_on, 
     shdPrimRectangleData *data = (shdPrimRectangleData *)gfdMemAllocCore(28);
 
     *(gfdRGBA *)&data->rgba = *pRGBA;
-    *(gfdRect *)data->unk4 = *pRect;
+    data->rect = *pRect;
     data->z = z;
     data->stateOn = stateOn;
     packet->pCallback = (s64)shdPrimRectangle2DOT_func;
@@ -48,7 +48,7 @@ INCLUDE_ASM(shdPrimRectangle2DOT);
 void shdPrimRectangle2DOT_func(void *data, shdPrimRectangleData *pData)
 {
     f32 z = pData->z;
-    gfdRect *pRect = (gfdRect *)pData->unk4;
+    gfdRect *pRect = &pData->rect;
     u8 stateOn = pData->stateOn;
     shdPrimRectangle2D(drawTaskCurrentPrio(), &pData->rgba, pRect, stateOn, z);
     gfdMemFree(pData);

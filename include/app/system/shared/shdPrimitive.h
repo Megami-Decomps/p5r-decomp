@@ -53,14 +53,14 @@ OFFSET_ASSERT(gfdRect, h, 12);
 typedef struct shdPrimRectangleData_tag
 {
     s32 rgba; ///< 0x0
-    u8 unk4[16]; ///< 0x4
+    gfdRect rect; ///< 0x4
     f32 z; ///< 0x14
     u8 stateOn; ///< 0x18
     u8 unk19[7]; ///< 0x19
 } shdPrimRectangleData;
 SIZE_ASSERT(shdPrimRectangleData, 32);
 OFFSET_ASSERT(shdPrimRectangleData, rgba, 0);
-OFFSET_ASSERT(shdPrimRectangleData, unk4, 4);
+OFFSET_ASSERT(shdPrimRectangleData, rect, 4);
 OFFSET_ASSERT(shdPrimRectangleData, z, 20);
 OFFSET_ASSERT(shdPrimRectangleData, stateOn, 24);
 OFFSET_ASSERT(shdPrimRectangleData, unk19, 25);

@@ -502,13 +502,13 @@ void gfdEPLPostEffectMonotonePartsInitialize(gfdPostEffectMonotoneParams *pParts
 void gfdEPLPostEffectMonotoneStreamRead(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *pParam)
 {
     pParam->speed = gfdStreamReadFloat(pStream);
-    gfdEPLFadeStreamRead(pStream, (gfdEPLFadeRange *)pParam->unk14);
+    gfdEPLFadeStreamRead(pStream, &pParam->fade);
 }
 
 s32 gfdEPLPostEffectMonotoneStreamWrite(gfdStream *pStream, gfdEPLPostEffectMonotoneParam *pParam)
 {
     s32 size = gfdStreamWriteFloat(pStream, pParam->speed);
-    return gfdEPLFadeStreamWrite(pStream, (gfdEPLFadeRange *)pParam->unk14) + size;
+    return gfdEPLFadeStreamWrite(pStream, &pParam->fade) + size;
 }
 
 INCLUDE_ASM(gfdEPLPostEffectColorTrackSeek);
