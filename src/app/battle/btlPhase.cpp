@@ -254,7 +254,10 @@ void btlPhaseVictoryFiberProcDtor(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseVictoryFiberProcDtorDel);
+extern "C" void btlPhaseVictoryFiberProcDtorDel(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 EXTERN_INLINE btl::Phase::~Phase()
 {
 }
@@ -274,7 +277,10 @@ void btlPhaseInterruptionFiberProcDtor(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseInterruptionFiberProcDtorDel);
+extern "C" void btlPhaseInterruptionFiberProcDtorDel(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 
 void btlPhaseExecuteResultDtor(s64)
 {
@@ -290,7 +296,10 @@ void btlPhaseAnnihilationFiberProcDtor(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseAnnihilationFiberProcDtorDel);
+extern "C" void btlPhaseAnnihilationFiberProcDtorDel(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 
 void btlPhaseBossDestroyNoop(void *)
 {
@@ -306,7 +315,10 @@ void btlPhaseBossDestroyNoop2(void *)
 {
 }
 
-INCLUDE_ASM(btlPhaseBossDestroySub);
+extern "C" void btlPhaseBossDestroySub(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 
 void btlPhaseBossDestroyNoop3(void *)
 {
@@ -319,7 +331,10 @@ void btlPhaseBossDestroyNoop4(void *)
 {
 }
 
-INCLUDE_ASM(btlPhaseBossDestroySub2);
+extern "C" void btlPhaseBossDestroySub2(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 
 void btlPhaseBossDestroyNoop5(void *)
 {
@@ -332,7 +347,10 @@ void btlPhaseBossDestroyNoop6(void *)
 {
 }
 
-INCLUDE_ASM(btlPhaseBossDestroySub3);
+extern "C" void btlPhaseBossDestroySub3(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 INCLUDE_ASM(_ZN3btl5phase5FightD0Ev);
 s64 btl::phase::Fight::GetType() const
 {
@@ -357,7 +375,10 @@ void btlPhaseBossDestroyNoop7(void *)
 {
 }
 
-INCLUDE_ASM(btlPhaseBossDestroySub4);
+extern "C" void btlPhaseBossDestroySub4(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::PinchEscape::~PinchEscape()
 {
 }
@@ -372,7 +393,10 @@ void btlPhaseBossDestroyNoop8(void *)
 {
 }
 
-INCLUDE_ASM(btlPhaseBossDestroySub5);
+extern "C" void btlPhaseBossDestroySub5(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::PinchTransition::~PinchTransition()
 {
 }
@@ -387,7 +411,10 @@ void btlPhaseBossDestroyNoop9(void *)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel1);
+extern "C" void btlPhaseDtorDel1(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::AdvantageousEscape::~AdvantageousEscape()
 {
 }
@@ -402,7 +429,10 @@ void btlPhaseDtor1(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel2);
+extern "C" void btlPhaseDtorDel2(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::AdvantageousTransition::~AdvantageousTransition()
 {
 }
@@ -417,7 +447,10 @@ void btlPhaseDtor2(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel3);
+extern "C" void btlPhaseDtorDel3(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::HoldUpTransition::~HoldUpTransition()
 {
 }
@@ -432,7 +465,10 @@ void btlPhaseDtor3(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel4);
+extern "C" void btlPhaseDtorDel4(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::IntimidationTransition::~IntimidationTransition()
 {
 }
@@ -447,7 +483,10 @@ void btlPhaseDtor4(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel5);
+extern "C" void btlPhaseDtorDel5(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::AllyEscape::~AllyEscape()
 {
 }
@@ -462,7 +501,10 @@ void btlPhaseDtor5(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel6);
+extern "C" void btlPhaseDtorDel6(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::Victory::~Victory()
 {
 }
@@ -477,7 +519,10 @@ void btlPhaseDtor6(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel7);
+extern "C" void btlPhaseDtorDel7(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 btl::phase::Annihilation::~Annihilation()
 {
 }
@@ -492,7 +537,10 @@ void btlPhaseDtor7(s64)
 {
 }
 
-INCLUDE_ASM(btlPhaseDtorDel8);
+extern "C" void btlPhaseDtorDel8(void *pObject)
+{
+    gfw::MemObject::operator delete(static_cast<char *>(pObject) - 8);
+}
 INCLUDE_ASM(_ZN3btl5phase12InterruptionD1Ev);
 INCLUDE_ASM(_ZN3btl5phase12InterruptionD0Ev);
 INCLUDE_ASM(_ZNK3btl5phase12Interruption7GetTypeEv);

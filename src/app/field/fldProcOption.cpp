@@ -4,9 +4,35 @@ extern u32 fldProcOptionFlags[] HIDDEN;
 extern u8 fldProcOptionDirty HIDDEN;
 
 INCLUDE_ASM(fldProcOptionGetFlagBit3);
-INCLUDE_ASM(fldProcOptionSetFlagBit3);
+extern "C" void fldProcOptionSetFlagBit3(bool bEnable)
+{
+    u32 v;
+    if (bEnable)
+    {
+        v = 8;
+    }
+    else
+    {
+        v = 0;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFF7) | v;
+    fldProcOptionDirty = 1;
+}
 INCLUDE_ASM(fldProcOptionGetFlagBit4);
-INCLUDE_ASM(fldProcOptionSetFlagBit4);
+extern "C" void fldProcOptionSetFlagBit4(bool bEnable)
+{
+    u32 v;
+    if (bEnable)
+    {
+        v = 16;
+    }
+    else
+    {
+        v = 0;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFEF) | v;
+    fldProcOptionDirty = 1;
+}
 INCLUDE_ASM(fldProcOptionGetFlagBit5);
 #ifdef NON_MATCHING
 // 7/12 words differ
@@ -36,13 +62,39 @@ void fldProcOptionSetFlagBit5(bool bEnable)
 #endif
 
 INCLUDE_ASM(fldProcOptionGetBit6);
-INCLUDE_ASM(fldProcOptionSetBit6);
+extern "C" void fldProcOptionSetBit6(bool bEnable)
+{
+    u32 v;
+    if (bEnable)
+    {
+        v = 64;
+    }
+    else
+    {
+        v = 0;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFFBF) | v;
+    fldProcOptionDirty = 1;
+}
 s32 fldProcOptionGetBit7(void)
 {
     return ((u8 *)fldProcOptionFlags)[0] >> 7;
 }
 
-INCLUDE_ASM(fldProcOptionSetFlagBit7);
+extern "C" void fldProcOptionSetFlagBit7(bool bEnable)
+{
+    u32 v;
+    if (bEnable)
+    {
+        v = 128;
+    }
+    else
+    {
+        v = 0;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & 0xFFFFFF7F) | v;
+    fldProcOptionDirty = 1;
+}
 s32 fldProcOptionGetBit9(void)
 {
     return (((u8 *)fldProcOptionFlags)[1] >> 1) & 1;
@@ -59,7 +111,12 @@ INCLUDE_ASM(fldProcOptionGetFlagByIndex);
 INCLUDE_ASM(fldProcOptionSetFlagByIndex);
 INCLUDE_ASM(fldProcOptionGetSysScriptFlag);
 INCLUDE_ASM(fldOptionSetSysScriptFlag);
-INCLUDE_ASM(fldProcOptionGetVideoViewedFlag);
+extern "C" s32 fldProcOptionGetVideoViewedFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[16] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldProcOptionSetVideoViewedFlag);
 #ifdef NON_MATCHING
 // 9/12 words differ
@@ -139,20 +196,55 @@ INCLUDE_ASM(fldProcOptionSetFlagExt);
 #endif
 
 INCLUDE_ASM(fldProcOptionSetVideoNewFlag);
-INCLUDE_ASM(fldProcOptionGetVideoUnlockFlag);
+extern "C" s32 fldProcOptionGetVideoUnlockFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[32] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldProcOptionSetVideoUnlockFlag);
-INCLUDE_ASM(fldProcOptionGetSoundOwnedFlag);
+extern "C" s32 fldProcOptionGetSoundOwnedFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[36] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldProcOptionSetSoundOwnedFlag);
-INCLUDE_ASM(fldOptionGetSoundTrackUnlockFlag);
+extern "C" s32 fldOptionGetSoundTrackUnlockFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[41] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldProcOptionSetSoundNewFlag);
-INCLUDE_ASM(fldOptionGetSoundTrackSeenFlag);
+extern "C" s32 fldOptionGetSoundTrackSeenFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[46] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldOptionSetSoundTrackSeenFlag);
 INCLUDE_ASM(fldProcOptionSetSoundSelectedFlag);
-INCLUDE_ASM(fldProcOptionGetSoundHiddenFlag);
+extern "C" s32 fldProcOptionGetSoundHiddenFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[56] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldProcOptionSetSoundHiddenFlag);
-INCLUDE_ASM(fldProcOptionGetImageViewedFlag);
+extern "C" s32 fldProcOptionGetImageViewedFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[61] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 INCLUDE_ASM(fldProcOptionSetImageViewedFlag);
-INCLUDE_ASM(fldOptionGetImageUnlockFlag);
+extern "C" s32 fldOptionGetImageUnlockFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[68] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 
 #ifdef NON_MATCHING
 // 12/17 words differ
@@ -175,7 +267,12 @@ s64 fldProcOptionSetImageSeenFlag(s64 imageId, s64 bSeen)
 INCLUDE_ASM(fldProcOptionSetImageSeenFlag);
 #endif
 
-INCLUDE_ASM(fldOptionGetImageSeenFlag);
+extern "C" s32 fldOptionGetImageSeenFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[75] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 
 #ifdef NON_MATCHING
 // 12/17 words differ
@@ -247,7 +344,12 @@ void fldProcOptionSetImageNewFlag(s64 imageId, bool bNew)
 
 #endif
 
-INCLUDE_ASM(fldProcOptionGetGalleryViewedFlag);
+extern "C" s32 fldProcOptionGetGalleryViewedFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[89] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 
 #ifdef NON_MATCHING
 // 11/20 words differ
@@ -288,7 +390,12 @@ void fldProcOptionSetBitFlag(s64 id, bool bSet)
 
 INCLUDE_ASM(fldProcOptionGetNpcValue);
 INCLUDE_ASM(khFontTestProcOptionSetWord);
-INCLUDE_ASM(fldProcOptionCheckBitFlag);
+extern "C" s32 fldProcOptionCheckBitFlag(u32 index)
+{
+    u8 *pBytes = (u8 *)&fldProcOptionFlags[160] + ((index >> 3) & 0x1FFC);
+    u32 *pWord = (u32 *)pBytes;
+    return (*pWord >> index) & 1;
+}
 
 #ifdef NON_MATCHING
 // 12/17 words differ

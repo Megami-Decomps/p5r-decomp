@@ -134,14 +134,26 @@ s32 fldOptionGetDirty(void)
     return fldProcOptionDirty;
 }
 
-INCLUDE_ASM(fldProcOptionGetFlag);
+s32 fldProcOptionGetFlag(s32 id)
+{
+    return (fldProcOptionFlags[(u32)id >> 5] >> id) & 1;
+}
 INCLUDE_ASM(fldOptionSetFlag);
 s32 fldOptionGetFlagBit1(void)
 {
     return (((u8 *)fldProcOptionFlags)[0] >> 1) & 1;
 }
 
-INCLUDE_ASM(fldOptionSetFlagBit1);
+void fldOptionSetFlagBit1(bool bEnable)
+{
+    u32 bit = 0;
+    if (bEnable)
+    {
+        bit = 2;
+    }
+    fldProcOptionFlags[0] = (fldProcOptionFlags[0] & ~2u) | bit;
+    fldProcOptionDirty = 1;
+}
 s32 cmpCheckProcOptionFlagBit2(void)
 {
     return (((u8 *)fldProcOptionFlags)[0] >> 2) & 1;
