@@ -73,7 +73,7 @@ void _FormationLoadFileJob(gfdJobWork *pWork)
     *pDone = 1;
 }
 
-INCLUDE_ASM(_ZN3btl9Formation4LoadEPKc);
+INCLUDE_ASM(_ZN3btl9Formation4LoadEPvjb);
 void _FormationLoadDataJob(gfdJobWork *pWork)
 {
     void **pArgs = reinterpret_cast<void **>(pWork->userData);

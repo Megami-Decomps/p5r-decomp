@@ -706,7 +706,32 @@ void fldLocalSetDungeonBlurVisible(fldMainWork_t *pWork, char flag)
     }
 }
 
-INCLUDE_ASM(fldLocalSetDungeonBlurPower);
+void fldLocalSetDungeonBlurPower(fldMainWork_t *pWork, f32 power)
+{
+    gfdTask *pFilter = appResrcFieldGetDngFilterTaskID(pWork->resource.bg.pRes);
+    fldDungeonBlurResource *pBlur;
+    fldLocalResChgCounter *pCounter;
+    f32 level;
+
+    if (pFilter)
+    {
+        pBlur = pWork->resource.blur.pBlurRes;
+        if ((pBlur->typeTag >> 58) != 11)
+        {
+            pBlur = NULL;
+        }
+        pCounter = pBlur->pResCounter;
+        if (!pCounter || (pCounter->pUnit->flags & 1))
+        {
+            level = 255.0f;
+        }
+        else
+        {
+            level = pCounter->pUnit->mode;
+        }
+        fldDngFilterSetDefaultAlpha(pFilter, (s32)(level * power + 0.0f));
+    }
+}
 void fldLocalSetVisible(fldMainWork_t *pWork, char bVisible)
 {
     fldLocalPanelHolder *pHolder = (fldLocalPanelHolder *)pWork;
@@ -840,9 +865,59 @@ void fldLocalLoadCameraBuf(fldMainWork_t *pWork)
     fldCameraSetRotate(pCamera, fldCameraGetNowPitchAngle(pCamera), pWork->cameraYaw);
 }
 
-INCLUDE_ASM(fldLocalSetCenterPos);
-INCLUDE_ASM(fldLocalSetCenterView);
-INCLUDE_ASM(fldLocalSetPartyPos);
+void fldLocalSetCenterPos(fldMainWork_t *pWork, fldLocalPos *pPos, fldLocalRot *pRot)
+{
+    _VmathVector3 pos;
+
+    pos.x = pPos->posX;
+    pos.y = pPos->posY;
+    pos.z = pPos->posZ;
+    fldLocalCheckGroundPos(pWork, &pos, 40.0f, 1.0e10f);
+    pWork->center.pos.x = pos.x;
+    pWork->center.pos.y = pos.y;
+    pWork->center.pos.z = pos.z;
+    pWork->center.rot.r.x = pRot->x;
+    pWork->center.rot.r.y = pRot->y;
+    pWork->center.rot.r.z = pRot->z;
+    pWork->center.rot.r.w = pRot->w;
+    fldLocalSetPartyPos(pWork);
+}
+void fldLocalSetCenterView(fldMainWork_t *pWork, fldLocalPathWork *pPath, fldLocalRot *pRot)
+{
+    _VmathVector3 pos;
+
+    pos.x = pPath->posX;
+    pos.y = pPath->posY;
+    pos.z = pPath->posZ;
+    fldLocalCheckGroundPos(pWork, &pos, 40.0f, 1.0e10f);
+    pWork->center.pos.x = pos.x;
+    pWork->center.pos.y = pos.y;
+    pWork->center.pos.z = pos.z;
+    pWork->center.rot.r.x = pRot->x;
+    pWork->center.rot.r.y = pRot->y;
+    pWork->center.rot.r.z = pRot->z;
+    pWork->center.rot.r.w = pRot->w;
+}
+void fldLocalSetPartyPos(fldMainWork_t *pWork)
+{
+    u8 order[4];
+    _VmathVector3 pos;
+    s32 num = fldPartyGetActiveOrder(pWork->resource.tasks.pFieldTask, order);
+    f32 ofsRad = fldMiscRandFloat(0.0f);
+    s32 i;
+
+    for (i = 0; i < num; i++)
+    {
+        fldPartyGetStandardPos(pWork->resource.tasks.pFieldTask, &pWork->center.pos, &pWork->center.rot.q, order[i], ofsRad, &pos);
+        pWork->partyPos[i].pos.x = pos.x;
+        pWork->partyPos[i].pos.y = pos.y;
+        pWork->partyPos[i].pos.z = pos.z;
+        pWork->partyPos[i].rot.r.x = pWork->center.rot.r.x;
+        pWork->partyPos[i].rot.r.y = pWork->center.rot.r.y;
+        pWork->partyPos[i].rot.r.z = pWork->center.rot.r.z;
+        pWork->partyPos[i].rot.r.w = pWork->center.rot.r.w;
+    }
+}
 INCLUDE_ASM(fldLocalSetPcPoseByDir);
 INCLUDE_ASM(fldLocalSetPcPoseByIndex);
 INCLUDE_ASM(fldLocalStorePoseBuf);

@@ -329,7 +329,7 @@ void evtCommandFreeInstance(evtCommandInstance *pCommand)
     }
 }
 
-void evtCommandReset(evtCommandWork_s *a_hCommand)
+NOINLINE void evtCommandReset(evtCommandWork_s *a_hCommand)
 {
     evtCommandInstance *pCommand = (evtCommandInstance *)a_hCommand;
 
@@ -825,7 +825,53 @@ void evtCommandReleaseTexScale(evtReleaseTexScaleCmdWork * a0)
     *ppMover = NULL;
 }
 
-INCLUDE_ASM(evtCommandRequest_CAMERA_MOVE_ASSET);
+char evtCommandRequest_CAMERA_MOVE_ASSET(evtCommandWork_s *work)
+{
+    s32 animCount;
+    s32 paramId;
+    evtCommandCameraMoveAnim *pAnim;
+    evtCommandCameraMoveParam *pParam;
+    evtFileAssetListData_s *pAsset;
+    gfdMesh *pMesh;
+
+    if (work->pUpdateWork == NULL)
+    {
+        return 0;
+    }
+    pAnim = (evtCommandCameraMoveAnim *)work->pWork;
+    pParam = (evtCommandCameraMoveParam *)work->pCommonWork->pParam;
+    pAsset = evtFileGetAssetHandle(work->hFile, pParam->assetId);
+    if (evtFileAssetGetResrcTypeMajor(pAsset) != 7)
+    {
+        return 0;
+    }
+    pMesh = evtFileAssetGetMesh(pAsset);
+    if (pMesh == NULL)
+    {
+        return 0;
+    }
+    if (!(evtFileAssetIsRegistered(pAsset) & 1))
+    {
+        evtFileAssetRegister(pAsset, 0);
+    }
+    pAnim->pAnimController = gfdMeshGetAnimController(pMesh);
+    if (pAnim->pAnimController == NULL)
+    {
+        return 0;
+    }
+    animCount = gfdAnimControllerGetBaseAnimationCount(pAnim->pAnimController);
+    paramId = pParam->paramId;
+    if (paramId >= animCount)
+    {
+        return 0;
+    }
+    gfdAnimControllerSetAnimation(pAnim->pAnimController, 0, paramId, 0.0f, 1.0f, 0);
+    gfdAnimControllerSetSpeed(pAnim->pAnimController, 0, 0.0f);
+    pAnim->frame = 0;
+    pAnim->duration = gfdAnimControllerGetDuration(pAnim->pAnimController, 0);
+    work->pCamera->moveCmdId = work->pCommonWork->flags;
+    return 1;
+}
 INCLUDE_ASM(evtCommandUpdate_CAMERA_MOVE_ASSET);
 void evtCommandDestroy_CAMERA_MOVE_ASSET(evtCommandWork_s *)
 {

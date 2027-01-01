@@ -24,7 +24,7 @@ gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 
     return pFiber;
 }
 
-INCLUDE_ASM(_Z11_FiberEntryy);
+INCLUDE_ASM(_Z11_FiberEntryPN3gfw5FiberE);
 void gfw::Fiber::Switch()
 {
     u32 counter = gfdGetLoopCounter();

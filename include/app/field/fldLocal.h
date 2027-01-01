@@ -40,6 +40,18 @@ OFFSET_ASSERT(fldATDngQuestCheckWork, entryIdx, 512);
 OFFSET_ASSERT(fldATDngQuestCheckWork, unk202, 514);
 OFFSET_ASSERT(fldATDngQuestCheckWork, pObjHeader, 672);
 
+/// Size 0x7850.
+typedef struct fldDungeonBlurResource_tag
+{
+    u64 typeTag; ///< 0x0
+    u8 unk8[30784]; ///< 0x8
+    fldLocalResChgCounter *pResCounter; ///< 0x7848
+} fldDungeonBlurResource;
+SIZE_ASSERT(fldDungeonBlurResource, 30800);
+OFFSET_ASSERT(fldDungeonBlurResource, typeTag, 0);
+OFFSET_ASSERT(fldDungeonBlurResource, unk8, 8);
+OFFSET_ASSERT(fldDungeonBlurResource, pResCounter, 30792);
+
 /// Size 0x44.
 typedef struct PACKED fldEncountData_tag
 {
@@ -269,6 +281,20 @@ typedef struct fldLocalBGMWork_tag
 SIZE_ASSERT(fldLocalBGMWork, 488);
 OFFSET_ASSERT(fldLocalBGMWork, unk0, 0);
 OFFSET_ASSERT(fldLocalBGMWork, flags, 480);
+
+/// Size 0x8.
+typedef struct fldLocalBlurParam_tag
+{
+    s8 flags; ///< 0x0
+    u8 unk1[3]; ///< 0x1
+    u8 mode; ///< 0x4
+    u8 unk5[3]; ///< 0x5
+} fldLocalBlurParam;
+SIZE_ASSERT(fldLocalBlurParam, 8);
+OFFSET_ASSERT(fldLocalBlurParam, flags, 0);
+OFFSET_ASSERT(fldLocalBlurParam, unk1, 1);
+OFFSET_ASSERT(fldLocalBlurParam, mode, 4);
+OFFSET_ASSERT(fldLocalBlurParam, unk5, 5);
 
 /// Size 0x8.
 typedef struct fldLocalBtlEndFadeState_tag
@@ -932,9 +958,9 @@ OFFSET_ASSERT(fldLocalPartySave_t, spJ, 220);
 /// Size 0x1020.
 typedef struct fldLocalPathWork_tag
 {
-    s32 posX; ///< 0x0
-    s32 posY; ///< 0x4
-    s32 posZ; ///< 0x8
+    f32 posX; ///< 0x0
+    f32 posY; ///< 0x4
+    f32 posZ; ///< 0x8
     u8 unkc[4]; ///< 0xC
     s8 kind; ///< 0x10
     s8 subKind; ///< 0x11
@@ -980,6 +1006,40 @@ OFFSET_ASSERT(fldLocalPlace, unk0, 0);
 OFFSET_ASSERT(fldLocalPlace, pParent, 16);
 OFFSET_ASSERT(fldLocalPlace, num, 24);
 
+/// Size 0x10.
+typedef struct fldLocalRot_tag
+{
+    s32 x; ///< 0x0
+    s32 y; ///< 0x4
+    s32 z; ///< 0x8
+    s32 w; ///< 0xC
+} fldLocalRot;
+SIZE_ASSERT(fldLocalRot, 16);
+OFFSET_ASSERT(fldLocalRot, x, 0);
+OFFSET_ASSERT(fldLocalRot, y, 4);
+OFFSET_ASSERT(fldLocalRot, z, 8);
+OFFSET_ASSERT(fldLocalRot, w, 12);
+
+/// Size 0x10.
+union fldLocalPosRot_tag_10_u
+{
+    fldLocalRot r; ///< 0x0
+    _VmathQuat q; ///< 0x0
+};
+SIZE_ASSERT(fldLocalPosRot_tag_10_u, 16);
+OFFSET_ASSERT(fldLocalPosRot_tag_10_u, r, 0);
+OFFSET_ASSERT(fldLocalPosRot_tag_10_u, q, 0);
+
+/// Size 0x20.
+typedef struct fldLocalPosRot_tag
+{
+    _VmathVector3 pos; ///< 0x0
+    fldLocalPosRot_tag_10_u rot; ///< 0x10
+} fldLocalPosRot;
+SIZE_ASSERT(fldLocalPosRot, 32);
+OFFSET_ASSERT(fldLocalPosRot, pos, 0);
+OFFSET_ASSERT(fldLocalPosRot, rot, 16);
+
 /// Size 0xC.
 typedef struct fldLocalPos_tag
 {
@@ -1001,6 +1061,18 @@ typedef struct fldLocalReporterWork_tag
 SIZE_ASSERT(fldLocalReporterWork, 272);
 OFFSET_ASSERT(fldLocalReporterWork, unk0, 0);
 OFFSET_ASSERT(fldLocalReporterWork, pTask, 264);
+
+/// Size 0x18.
+typedef struct fldLocalResChgCounter_tag
+{
+    s32 count; ///< 0x0
+    u8 unk4[12]; ///< 0x4
+    fldLocalBlurParam *pUnit; ///< 0x10
+} fldLocalResChgCounter;
+SIZE_ASSERT(fldLocalResChgCounter, 24);
+OFFSET_ASSERT(fldLocalResChgCounter, count, 0);
+OFFSET_ASSERT(fldLocalResChgCounter, unk4, 4);
+OFFSET_ASSERT(fldLocalResChgCounter, pUnit, 16);
 
 /// Size 0x22.
 typedef struct fldLocalResrcHandle_tag
@@ -1041,20 +1113,6 @@ typedef struct fldLocalResrcWork_tag
 SIZE_ASSERT(fldLocalResrcWork, 485);
 OFFSET_ASSERT(fldLocalResrcWork, unk0, 0);
 OFFSET_ASSERT(fldLocalResrcWork, stateFlags, 484);
-
-/// Size 0x10.
-typedef struct fldLocalRot_tag
-{
-    s32 x; ///< 0x0
-    s32 y; ///< 0x4
-    s32 z; ///< 0x8
-    s32 w; ///< 0xC
-} fldLocalRot;
-SIZE_ASSERT(fldLocalRot, 16);
-OFFSET_ASSERT(fldLocalRot, x, 0);
-OFFSET_ASSERT(fldLocalRot, y, 4);
-OFFSET_ASSERT(fldLocalRot, z, 8);
-OFFSET_ASSERT(fldLocalRot, w, 12);
 
 /// Size 0x638.
 typedef struct fldLocalSceneVisibleWork_tag
@@ -1166,20 +1224,6 @@ typedef struct fldLocalVecBuf_tag
 SIZE_ASSERT(fldLocalVecBuf, 2);
 OFFSET_ASSERT(fldLocalVecBuf, value, 0);
 
-/// Size 0x10.
-typedef struct fldLocalView_tag
-{
-    u8 unk0[4]; ///< 0x0
-    s32 rotX; ///< 0x4
-    s32 rotY; ///< 0x8
-    s32 rotZ; ///< 0xC
-} fldLocalView;
-SIZE_ASSERT(fldLocalView, 16);
-OFFSET_ASSERT(fldLocalView, unk0, 0);
-OFFSET_ASSERT(fldLocalView, rotX, 4);
-OFFSET_ASSERT(fldLocalView, rotY, 8);
-OFFSET_ASSERT(fldLocalView, rotZ, 12);
-
 /// Size 0x1E8.
 typedef struct fldLocalWalkWork_tag
 {
@@ -1210,6 +1254,30 @@ SIZE_ASSERT(fldMainBgBitTasks, 432);
 OFFSET_ASSERT(fldMainBgBitTasks, unk0, 0);
 OFFSET_ASSERT(fldMainBgBitTasks, pMissionPanel, 424);
 
+/// Size 0x388.
+typedef struct fldMainBgResBlock_tag
+{
+    u8 unk0[424]; ///< 0x0
+    appResrcUnit *pRes; ///< 0x1A8
+    u8 unk1b0[472]; ///< 0x1B0
+} fldMainBgResBlock;
+SIZE_ASSERT(fldMainBgResBlock, 904);
+OFFSET_ASSERT(fldMainBgResBlock, unk0, 0);
+OFFSET_ASSERT(fldMainBgResBlock, pRes, 424);
+OFFSET_ASSERT(fldMainBgResBlock, unk1b0, 432);
+
+/// Size 0x388.
+typedef struct fldMainBlurResBlock_tag
+{
+    u8 unk0[424]; ///< 0x0
+    fldDungeonBlurResource *pBlurRes; ///< 0x1A8
+    u8 unk1b0[472]; ///< 0x1B0
+} fldMainBlurResBlock;
+SIZE_ASSERT(fldMainBlurResBlock, 904);
+OFFSET_ASSERT(fldMainBlurResBlock, unk0, 0);
+OFFSET_ASSERT(fldMainBlurResBlock, pBlurRes, 424);
+OFFSET_ASSERT(fldMainBlurResBlock, unk1b0, 432);
+
 /// Size 0x700.
 typedef union fldMainEnemySlot_tag
 {
@@ -1237,6 +1305,18 @@ OFFSET_ASSERT(fldMainFieldWork, unk100, 256);
 OFFSET_ASSERT(fldMainFieldWork, flags, 480);
 OFFSET_ASSERT(fldMainFieldWork, unk1e8, 488);
 OFFSET_ASSERT(fldMainFieldWork, pResrcUnit, 672);
+
+/// Size 0x388.
+typedef struct fldMainHitBlock_tag
+{
+    u8 unk0[424]; ///< 0x0
+    void *pHitWork; ///< 0x1A8
+    u8 unk1b0[472]; ///< 0x1B0
+} fldMainHitBlock;
+SIZE_ASSERT(fldMainHitBlock, 904);
+OFFSET_ASSERT(fldMainHitBlock, unk0, 0);
+OFFSET_ASSERT(fldMainHitBlock, pHitWork, 424);
+OFFSET_ASSERT(fldMainHitBlock, unk1b0, 432);
 
 /// Size 0x388.
 typedef struct fldMainMesBlock_tag
@@ -1344,6 +1424,9 @@ union fldMainWork_tag_F8_u
     gfdTask *pFieldTask; ///< 0x0
     fldMainMesBlock mes; ///< 0x0
     fldMainResTasks tasks; ///< 0x0
+    fldMainHitBlock hit; ///< 0x0
+    fldMainBgResBlock bg; ///< 0x0
+    fldMainBlurResBlock blur; ///< 0x0
 };
 SIZE_ASSERT(fldMainWork_tag_F8_u, 904);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, b, 0);
@@ -1353,6 +1436,9 @@ OFFSET_ASSERT(fldMainWork_tag_F8_u, q, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, pFieldTask, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, mes, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, tasks, 0);
+OFFSET_ASSERT(fldMainWork_tag_F8_u, hit, 0);
+OFFSET_ASSERT(fldMainWork_tag_F8_u, bg, 0);
+OFFSET_ASSERT(fldMainWork_tag_F8_u, blur, 0);
 
 /// Size 0x1020.
 union fldMainWork_tag_488_u
@@ -1449,7 +1535,10 @@ typedef struct fldMainWork_tag
     s32 defaultCamMode; ///< 0x9300
     s32 defaultCamPreset; ///< 0x9304
     f32 deltaTime; ///< 0x9308
-    u8 unk930c[28484]; ///< 0x930C
+    u8 unk930c[28292]; ///< 0x930C
+    fldLocalPosRot center; ///< 0x10190
+    fldLocalPosRot partyPos[4]; ///< 0x101B0
+    u8 unk10230[32]; ///< 0x10230
     f32 cameraYaw; ///< 0x10250
     u8 unk10254[9588]; ///< 0x10254
     u16 emyEncFlags; ///< 0x127C8
@@ -1544,6 +1633,9 @@ OFFSET_ASSERT(fldMainWork_t, defaultCamMode, 37632);
 OFFSET_ASSERT(fldMainWork_t, defaultCamPreset, 37636);
 OFFSET_ASSERT(fldMainWork_t, deltaTime, 37640);
 OFFSET_ASSERT(fldMainWork_t, unk930c, 37644);
+OFFSET_ASSERT(fldMainWork_t, center, 65936);
+OFFSET_ASSERT(fldMainWork_t, partyPos, 65968);
+OFFSET_ASSERT(fldMainWork_t, unk10230, 66096);
 OFFSET_ASSERT(fldMainWork_t, cameraYaw, 66128);
 OFFSET_ASSERT(fldMainWork_t, unk10254, 66132);
 OFFSET_ASSERT(fldMainWork_t, emyEncFlags, 75720);
@@ -1820,9 +1912,9 @@ s32 fldLocalGetDefaultCamPreset(fldLocalStateWork *pWork);
 s32 fldLocalGetDefaultCamMode(fldMainWork_t *pWork);
 void fldLocalStoreCameraBuf(fldMainWork_t *pWork);
 void fldLocalLoadCameraBuf(fldMainWork_t *pWork);
-void fldLocalSetCenterPos(fldMainWork_t *a0, fldLocalPos *a1, fldLocalRot *a2);
-void fldLocalSetCenterView(fldMainWork_t *a0, fldLocalPathWork *a1, fldLocalView *a2);
-void fldLocalSetPartyPos(fldMainWork_t *a0);
+void fldLocalSetCenterPos(fldMainWork_t *pWork, fldLocalPos *pPos, fldLocalRot *pRot);
+void fldLocalSetCenterView(fldMainWork_t *pWork, fldLocalPathWork *pPath, fldLocalRot *pRot);
+void fldLocalSetPartyPos(fldMainWork_t *pWork);
 void fldLocalSetPcPoseByDir(fldMainWork_t *a0, fldLocalPlace *a1);
 void fldLocalSetPcPoseByIndex(fldMainWork_t *a0, u32 a1);
 void fldLocalStorePoseBuf(fldMainWork_t *pWork);

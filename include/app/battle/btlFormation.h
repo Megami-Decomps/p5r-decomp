@@ -32,7 +32,7 @@ public:
     virtual ~Formation();
     Formation();
     void Reset();
-    void Load(char const*a0);
+    void Load(void *pData, u32 size, bool bImmediate);
     static s32 GetScaleType(f32 radius, f32 top);
     static s32 GetScaleTypeByTop(f32 top);
     s64 CreateDefaultPlayerData(gfw::ObjectList<btl::FormationData>&a0, btl::Package *a1, btl::Formation::Type a2, u32 a3);
@@ -447,28 +447,6 @@ OFFSET_ASSERT(btlFormationPack, slotId, 448);
 OFFSET_ASSERT(btlFormationPack, slotNum, 450);
 OFFSET_ASSERT(btlFormationPack, groupId, 452);
 OFFSET_ASSERT(btlFormationPack, groupNum, 454);
-
-/// Size 0x15C20.
-typedef struct btlFormationLoadedTable_tag
-{
-    u8 unk0[8]; ///< 0x0
-    u8 isLoaded; ///< 0x8
-    u8 unk9[7]; ///< 0x9
-    btlFormationPack formationPack; ///< 0x10
-    u8 unk1d8[88632]; ///< 0x1D8
-    s64 loadedIdx; ///< 0x15C10
-    u8 isDirty; ///< 0x15C18
-    u8 unk15c19[7]; ///< 0x15C19
-} btlFormationLoadedTable;
-SIZE_ASSERT(btlFormationLoadedTable, 89120);
-OFFSET_ASSERT(btlFormationLoadedTable, unk0, 0);
-OFFSET_ASSERT(btlFormationLoadedTable, isLoaded, 8);
-OFFSET_ASSERT(btlFormationLoadedTable, unk9, 9);
-OFFSET_ASSERT(btlFormationLoadedTable, formationPack, 16);
-OFFSET_ASSERT(btlFormationLoadedTable, unk1d8, 472);
-OFFSET_ASSERT(btlFormationLoadedTable, loadedIdx, 89104);
-OFFSET_ASSERT(btlFormationLoadedTable, isDirty, 89112);
-OFFSET_ASSERT(btlFormationLoadedTable, unk15c19, 89113);
 
 /// Size 0x990.
 typedef struct btlFormationPackage_tag

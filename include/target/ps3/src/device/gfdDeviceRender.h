@@ -2418,12 +2418,10 @@ typedef struct gfdGlobal_tag
     f32 cmpGraphicsTarget; ///< 0x2BC0
     f32 renderScale; ///< 0x2BC4
     u8 pad2BC8[8]; ///< 0x2BC8
-    void *gfdPhysicsGravityXY; ///< 0x2BD0
-    u32 gfdPhysicsGravityZ; ///< 0x2BD8
-    u8 pad2BDC[4]; ///< 0x2BDC
-    void *gfdShakeOrigin; ///< 0x2BE0
-    u32 gfdShakeAmplitude; ///< 0x2BE8
-    u8 pad2BEC[4]; ///< 0x2BEC
+    gfdCommonVec3 gfdPhysicsGravity; ///< 0x2BD0
+    u8 pad_2bdc[4]; ///< 0x2BDC
+    gfdCommonVec3 gfdShakeOffset; ///< 0x2BE0
+    u8 pad_2bec[4]; ///< 0x2BEC
     gfdCommonVec3 windDirection; ///< 0x2BF0
     u8 pad2BFC[4]; ///< 0x2BFC
     gfdRange windPower; ///< 0x2C00
@@ -2923,12 +2921,10 @@ OFFSET_ASSERT(gfdGlobal, pad2BBC, 11196);
 OFFSET_ASSERT(gfdGlobal, cmpGraphicsTarget, 11200);
 OFFSET_ASSERT(gfdGlobal, renderScale, 11204);
 OFFSET_ASSERT(gfdGlobal, pad2BC8, 11208);
-OFFSET_ASSERT(gfdGlobal, gfdPhysicsGravityXY, 11216);
-OFFSET_ASSERT(gfdGlobal, gfdPhysicsGravityZ, 11224);
-OFFSET_ASSERT(gfdGlobal, pad2BDC, 11228);
-OFFSET_ASSERT(gfdGlobal, gfdShakeOrigin, 11232);
-OFFSET_ASSERT(gfdGlobal, gfdShakeAmplitude, 11240);
-OFFSET_ASSERT(gfdGlobal, pad2BEC, 11244);
+OFFSET_ASSERT(gfdGlobal, gfdPhysicsGravity, 11216);
+OFFSET_ASSERT(gfdGlobal, pad_2bdc, 11228);
+OFFSET_ASSERT(gfdGlobal, gfdShakeOffset, 11232);
+OFFSET_ASSERT(gfdGlobal, pad_2bec, 11244);
 OFFSET_ASSERT(gfdGlobal, windDirection, 11248);
 OFFSET_ASSERT(gfdGlobal, pad2BFC, 11260);
 OFFSET_ASSERT(gfdGlobal, windPower, 11264);

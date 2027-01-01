@@ -4616,11 +4616,47 @@ INCLUDE_ASM(fldScript_FLD_REQ_SCN_CHANGE);
 INCLUDE_ASM(fldScript_FLD_SYNC_SCN_CHANGE);
 INCLUDE_ASM(fldScript_FLD_REQ_NEXT_SCN_FADE);
 INCLUDE_ASM(fldScript_FLD_HIT_SET_TYPE);
-INCLUDE_ASM(fldScript_FLD_HIT_RESET_TYPE);
+s32 fldScript_FLD_HIT_RESET_TYPE(void)
+{
+    s32 type = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptHitWork *pHit = (fldScriptHitWork *)pWork->resource.hit.pHitWork;
+
+        if (pHit != NULL)
+        {
+            if ((pHit->kindTag >> 58) == 11)
+            {
+                fldHitTableResetType(pHit->pHitTable, type);
+            }
+        }
+    }
+    return 1;
+}
 INCLUDE_ASM(fldScript_FLD_HIT_GET_TYPE);
 INCLUDE_ASM(fldScript_FLD_HIT_GET_NAMEID);
 INCLUDE_ASM(fldScript_FLD_SOBJHIT_SET_TYPE);
-INCLUDE_ASM(fldScript_FLD_SOBJHIT_RESET_TYPE);
+s32 fldScript_FLD_SOBJHIT_RESET_TYPE(void)
+{
+    s32 type = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptSobjHitWork *pHit = (fldScriptSobjHitWork *)pWork->resource.hit.pHitWork;
+
+        if (pHit != NULL)
+        {
+            if ((pHit->hitHead >> 58) == 11)
+            {
+                fldHitTableResetType(pHit->pHitTable, type);
+            }
+        }
+    }
+    return 1;
+}
 INCLUDE_ASM(fldScript_FLD_SOBJHIT_GET_TYPE);
 INCLUDE_ASM(fldScript_FLD_SOBJHIT_GET_NAMEID);
 INCLUDE_ASM(fldScript_FLD_HIT_ADD_ICON);

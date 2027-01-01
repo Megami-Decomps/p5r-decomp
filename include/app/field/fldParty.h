@@ -4773,7 +4773,7 @@ s64 fldPartyUpdateUnitMoves(fldPCParty *a0, long double a1);
 void checkStateHit(s64 a0, fldPartyStateWork *a1);
 void fldPartyMoveUpdate(fldBGObjTaskWork *a0, s64 a1, f32 a3);
 s64 fldPartyAnimUpdate(gfdTask *a0, long double a1);
-s64 fldPartyGetActiveOrder(gfdTask *a1, s64 a2);
+s32 fldPartyGetActiveOrder(gfdTask *pTask, u8 *pOrder);
 void fldPartyGetStandardPos(gfdTask *pTask, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, s32 index, f32 ofsRad, _VmathVector3 *pPos);
 void getStandardPos(gfdTask_tag_48_t *pWork, _VmathVector3 *pBasePos, _VmathQuat *pBaseRot, u32 base, u32 index, u32 last, _VmathVector3 *pPos, f32 ofsRad);
 s64 fldPartySetStdPos(gfdTask *a0);

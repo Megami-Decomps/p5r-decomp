@@ -37,6 +37,18 @@ OFFSET_ASSERT(fldScriptEnemyUnit, pInfo, 0);
 OFFSET_ASSERT(fldScriptEnemyUnit, unk8, 8);
 OFFSET_ASSERT(fldScriptEnemyUnit, pLayout, 1688);
 
+/// Size 0x14B0.
+typedef struct fldScriptHitWork_tag
+{
+    s64 kindTag; ///< 0x0
+    u8 unk8[5280]; ///< 0x8
+    s64 pHitTable; ///< 0x14A8
+} fldScriptHitWork;
+SIZE_ASSERT(fldScriptHitWork, 5296);
+OFFSET_ASSERT(fldScriptHitWork, kindTag, 0);
+OFFSET_ASSERT(fldScriptHitWork, unk8, 8);
+OFFSET_ASSERT(fldScriptHitWork, pHitTable, 5288);
+
 /// Size 0x7838.
 typedef struct fldScriptManagerWork_tag
 {
@@ -60,6 +72,18 @@ typedef struct fldScriptQuat_tag
 SIZE_ASSERT(fldScriptQuat, 8);
 OFFSET_ASSERT(fldScriptQuat, quatX, 0);
 OFFSET_ASSERT(fldScriptQuat, unk4, 4);
+
+/// Size 0x14C0.
+typedef struct fldScriptSobjHitWork_tag
+{
+    s64 hitHead; ///< 0x0
+    u8 unk8[5296]; ///< 0x8
+    s64 pHitTable; ///< 0x14B8
+} fldScriptSobjHitWork;
+SIZE_ASSERT(fldScriptSobjHitWork, 5312);
+OFFSET_ASSERT(fldScriptSobjHitWork, hitHead, 0);
+OFFSET_ASSERT(fldScriptSobjHitWork, unk8, 8);
+OFFSET_ASSERT(fldScriptSobjHitWork, pHitTable, 5304);
 
 /// Size 0xEEC8.
 typedef struct fldScriptUnits_tag

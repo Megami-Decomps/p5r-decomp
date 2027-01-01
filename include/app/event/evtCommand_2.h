@@ -69,6 +69,30 @@ SIZE_ASSERT(evtCommandBoneSync, 48);
 OFFSET_ASSERT(evtCommandBoneSync, unk0, 0);
 OFFSET_ASSERT(evtCommandBoneSync, pNodeHierarchy, 40);
 
+/// Size 0x10.
+typedef struct evtCommandCameraMoveAnim_tag
+{
+    s64 pAnimController; ///< 0x0
+    s32 frame; ///< 0x8
+    f32 duration; ///< 0xC
+} evtCommandCameraMoveAnim;
+SIZE_ASSERT(evtCommandCameraMoveAnim, 16);
+OFFSET_ASSERT(evtCommandCameraMoveAnim, pAnimController, 0);
+OFFSET_ASSERT(evtCommandCameraMoveAnim, frame, 8);
+OFFSET_ASSERT(evtCommandCameraMoveAnim, duration, 12);
+
+/// Size 0x10.
+typedef struct evtCommandCameraMoveParam_tag
+{
+    u8 unk0[8]; ///< 0x0
+    s32 assetId; ///< 0x8
+    s32 paramId; ///< 0xC
+} evtCommandCameraMoveParam;
+SIZE_ASSERT(evtCommandCameraMoveParam, 16);
+OFFSET_ASSERT(evtCommandCameraMoveParam, unk0, 0);
+OFFSET_ASSERT(evtCommandCameraMoveParam, assetId, 8);
+OFFSET_ASSERT(evtCommandCameraMoveParam, paramId, 12);
+
 /// Size 0x18.
 struct evtCommandCommonPfxListData_t
 {

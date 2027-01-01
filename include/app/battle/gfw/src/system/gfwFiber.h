@@ -48,5 +48,5 @@ extern const char *gfwFiberData HIDDEN;
 #endif
 
 #ifdef __cplusplus
-s32 _FiberEntry(unsigned long long arg) HIDDEN;
+s32 _FiberEntry(gfw::Fiber *pFiber) HIDDEN;
 #endif
