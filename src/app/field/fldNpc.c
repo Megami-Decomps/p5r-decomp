@@ -83,7 +83,27 @@ INCLUDE_ASM(fldNpcClone);
 INCLUDE_ASM(fldNpcCtrlTask);
 INCLUDE_ASM(fldNpcCtrlUpdate);
 INCLUDE_ASM(fldNpcCtrlShutdown);
-INCLUDE_ASM(fldNpcCtrlPause);
+void fldNpcCtrlPause(gfdTask *pNpc, bool bPause)
+{
+    if (pNpc == NULL)
+    {
+        return;
+    }
+    fldNpcWork *pWork = (fldNpcWork *)pNpc->workData;
+    s32 state = pWork->state;
+    if (bPause)
+    {
+        if (state != 11)
+        {
+            pWork->state = 11;
+            pWork->prevState = state;
+        }
+    }
+    else if (state == 11)
+    {
+        pWork->state = pWork->prevState;
+    }
+}
 INCLUDE_ASM(fldNpcCheckDataDivIndex);
 INCLUDE_ASM(fldNpcReload);
 INCLUDE_ASM(fldNpcSetSuspend);
@@ -146,10 +166,36 @@ void fldNpcSetTimeScale(fldNpcSpeedTask *pTask, f32 scale)
     }
 }
 
-INCLUDE_ASM(fldNpcIsDone);
+bool fldNpcIsDone(gfdTask *pNpc)
+{
+    if (pNpc != NULL)
+    {
+        fldNpcWork *pWork = (fldNpcWork *)pNpc->workData;
+        s32 state = pWork->state;
+        if (state != 10)
+        {
+            bool bPrevDone = pWork->prevState == 10;
+            bool bStateDone = state == 12;
+            return bStateDone | bPrevDone;
+        }
+    }
+    return true;
+}
 INCLUDE_ASM(fldNpcTakeFirstUpdate);
 INCLUDE_ASM(fldNpcCheckAllReady);
-INCLUDE_ASM(fldNpcStateResume);
+s64 fldNpcStateResume(gfdTask *pNpc)
+{
+    if (pNpc == NULL)
+    {
+        return 1;
+    }
+    fldNpcWork *pWork = (fldNpcWork *)pNpc->workData;
+    if (pWork->state == 11)
+    {
+        pWork->state = pWork->prevState;
+    }
+    return fldNpcCheckAllReady(pNpc);
+}
 INCLUDE_ASM(fldNpcStateSearchId);
 INCLUDE_ASM(fldNpcSyncFade);
 INCLUDE_ASM(syncResrcBillBoardRead);

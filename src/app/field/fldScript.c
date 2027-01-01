@@ -1436,7 +1436,46 @@ s32 fldScript_FLD_PC_GET_RESHND(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_PC_GET_CURRENT_RESHND);
+s32 fldScript_FLD_PC_GET_CURRENT_RESHND(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    appResrcUnit *pUnit;
+    s64 slot;
+
+    if (pWork != NULL) {
+        pUnit = fldResourceGetSlot(*(gfdTask **)&pWork->resource.q[0], index);
+        if (pUnit == NULL) {
+            if (index != 0) {
+                slot = (s64)index - 1;
+                if (fldUnitCheckValid((fldUnit_t *)&pWork->emyInfo.partyRes[slot])) {
+                    pUnit = pWork->emyInfo.partyRes[slot].pRes;
+                    if (pUnit == NULL) {
+                        goto none;
+                    }
+                } else {
+                    pUnit = pWork->emyInfo.party[slot].info.pRes;
+                    if (pUnit == NULL) {
+                        goto none;
+                    }
+                }
+            } else {
+                pUnit = (appResrcUnit *)fldLocalGetPCResrc(pWork);
+                if (pUnit == NULL) {
+                    goto none;
+                }
+            }
+            if (!(((u8)(pUnit->stat >> 16)) & 8)) {
+                goto none;
+            }
+        }
+        scrSetIntReturnValue(pUnit->scriptId);
+        return 1;
+    }
+none:
+    scrSetIntReturnValue(-1);
+    return 1;
+}
 INCLUDE_ASM(fldScript_FLD_PC_ID_GET_RESHND);
 INCLUDE_ASM(fldScript_FLD_PC_ID_GET_CURRENT_RESHND);
 INCLUDE_ASM(fldScript_FLD_PC_GET_ID);

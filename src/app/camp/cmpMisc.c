@@ -433,7 +433,30 @@ INCLUDE_ASM(cmpMiscSkillAddArseneStart);
 INCLUDE_ASM(scrCommand_SKILL_ADD_ARSENE);
 INCLUDE_ASM(cmpMiscSkillAddExStart);
 INCLUDE_ASM(cmpMiscSkillAddExMain);
-INCLUDE_ASM(cmpMiscSkillAddExEnd);
+void cmpMiscSkillAddExEnd(gfdTask *pTask)
+{
+    gfdTask_tag_48_t *pData = (gfdTask_tag_48_t *)pTask->workData;
+    gfdTask_tag_50_t *pWork;
+    void **pType;
+
+    if (pData->pTable != NULL) {
+        j_gfdTaskKill_0(pData->pTable);
+        pData->pTable = NULL;
+    }
+    evtTaskSetEvtActive(1);
+    gfdMemFree(pData);
+    pWork = pTask->pWork;
+    if (pWork != NULL) {
+        pType = pWork->pVtbl->pGet(pWork);
+        while (pType != NULL) {
+            if (pType == cmpMiscSkillAddExTypeInfo) {
+                pWork->pVtbl->pRun(pWork);
+                return;
+            }
+            pType = (void **)*pType;
+        }
+    }
+}
 INCLUDE_ASM(cmpMiscGetSkillAddList);
 INCLUDE_ASM(scrCommand_FRIEND_SKILL_ADD);
 INCLUDE_ASM(scrCommand_CHK_FRIEND_SKILL_ADD);

@@ -82,7 +82,53 @@ NOINLINE s32 fldMainSyncReadyCheck(fldMainWork_t *pWork, bool bReady)
     return 1;
 }
 
-INCLUDE_ASM(fldMainSetMesMode);
+NOINLINE void fldMainSetMesMode(fldMainWork_t *pWork, bool bEnable)
+{
+    u32 *pLockFlags = &pWork->lockFlags;
+    u32 lockFlags = *pLockFlags;
+    if (bEnable)
+    {
+        if (lockFlags & 1)
+        {
+            return;
+        }
+        if (pWork->resource.b[273] & 4)
+        {
+            itfMesManagerVoiceCreate(3);
+        }
+        else if (fldLocalCheckDungeon(pWork))
+        {
+            itfMesManagerVoiceCreate(12);
+        }
+        if (pWork->resource.mes.pMesRes->mesFlags & 0x40)
+        {
+            itfMesManagerEnableBacklogDraw();
+        }
+        itfMesManagerSetMesLock();
+        *pLockFlags |= 1;
+    }
+    else
+    {
+        if (!(lockFlags & 1))
+        {
+            return;
+        }
+        if (pWork->resource.b[273] & 4)
+        {
+            fldLocalCheckEventSoundLoaded();
+        }
+        itfMesManagerVoiceDestroy();
+        fldSoundApplySelectorLabels();
+        freeSndMngReadFile(60);
+        itfMesManagerClearMesLock();
+        itfMesManagerDrawBacklogEntry();
+        if (evtSoundIsSkipFastRunning())
+        {
+            evtEplSetFlagBit10(1);
+        }
+        *pLockFlags &= ~1;
+    }
+}
 INCLUDE_ASM(fldMainSetPause);
 NOINLINE void fldMenuSetLock(fldBacklogWork *pWork, bool bLock)
 {
@@ -738,32 +784,33 @@ INCLUDE_ASM(j_fldLocalCheckDungeonFlag_0);
 INCLUDE_ASM(fldMainStoreGlobalBackup);
 INCLUDE_ASM(fldMainClearGlobalBackup);
 INCLUDE_ASM(fldMainCanPlayBgm);
-#ifdef NON_MATCHING
-// 15/44 words differ
-void fldMainSetSearchMode(char bEnable)
+NOINLINE void fldMainSetSearchMode(bool bSearch)
 {
     gfdTask *pTask = fldLocalGetFieldTask();
-    if (pTask) {
-        fldMainCoverOwner *pWork = (fldMainCoverOwner *)pTask->workData;
-        bool bMonotone = fldEnvCheckMonotone(pWork->pPcTask) & 1;
-        if (bEnable & 1) {
-            if (!bMonotone) {
-                fldPCSetSearchModeEnable(pWork->pPcTask, 1);
-                fldEnvSetMonotone(pWork->pPcTask, 1);
-                fldMainSetSearchEffect(pWork->pPcTask, 1);
-                fldBGObjReqSearchObject(pWork->pPcTask, 1);
-            }
-        } else if (bMonotone) {
-            fldPCSetSearchModeEnable(pWork->pPcTask, 0);
-            fldMainSetSearchEffect(pWork->pPcTask, 0);
-            fldEnvSetMonotone(pWork->pPcTask, 0);
-            fldBGObjReqSearchObject(pWork->pPcTask, 0);
+    if (pTask == NULL)
+    {
+        return;
+    }
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    bool bMonotone = fldEnvCheckMonotone(pWork->resource.pFieldTask);
+    if (bSearch)
+    {
+        if (!bMonotone)
+        {
+            fldPCSetSearchModeEnable(pWork->resource.pFieldTask, 1);
+            fldEnvSetMonotone(pWork->resource.pFieldTask, 1);
+            fldMainSetSearchEffect(pWork->resource.pFieldTask, 1);
+            fldBGObjReqSearchObject(pWork->resource.pFieldTask, 1);
         }
     }
+    else if (bMonotone)
+    {
+        fldPCSetSearchModeEnable(pWork->resource.pFieldTask, 0);
+        fldMainSetSearchEffect(pWork->resource.pFieldTask, 0);
+        fldEnvSetMonotone(pWork->resource.pFieldTask, 0);
+        fldBGObjReqSearchObject(pWork->resource.pFieldTask, 0);
+    }
 }
-#else
-INCLUDE_ASM(fldMainSetSearchMode);
-#endif
 
 f32 fldMainGetFieldTask(void)
 {

@@ -353,13 +353,143 @@ f32 gfw::Actor::GetAnimationSpeed()
     return m_sync.typed.m_AnimSpeed;
 }
 
-INCLUDE_ASM(_ZN3gfw5Actor17SetAnimationSpeedEf);
+void gfw::Actor::SetAnimationSpeed(f32 speed)
+{
+    f32 scaled = m_sync.typed.m_AnimBlendRate * speed;
+    gfdAnimController *ctrl = gfdMeshGetAnimController(m_pMesh);
+    if (ctrl) {
+        gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+        if (m_pResrc) {
+            gfdMesh *gun = appResrcModelGetGunMesh_0(m_pResrc, 0);
+            if (gun) {
+                ctrl = gfdMeshGetAnimController(gun);
+                if (ctrl) {
+                    gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+                }
+            }
+            gun = appResrcModelGetGunMesh_0(m_pResrc, 1);
+            if (gun) {
+                ctrl = gfdMeshGetAnimController(gun);
+                if (ctrl) {
+                    gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+                }
+            }
+        }
+    }
+    if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
+        ctrl = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+        if (ctrl) {
+            gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+        }
+        if (m_pSynchroResrc) {
+            gfdMesh *gun = appResrcModelGetGunMesh_0(m_pSynchroResrc, 0);
+            if (gun) {
+                ctrl = gfdMeshGetAnimController(gun);
+                if (ctrl) {
+                    gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+                }
+            }
+            gun = appResrcModelGetGunMesh_0(m_pSynchroResrc, 1);
+            if (gun) {
+                ctrl = gfdMeshGetAnimController(gun);
+                if (ctrl) {
+                    gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+                }
+            }
+        }
+    }
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1)) {
+        ctrl = gfdMeshGetAnimController(m_pMeshData);
+        if (ctrl) {
+            gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+        }
+        if (m_pSynchroUnit) {
+            gfdMesh *gun = appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), 0);
+            if (gun) {
+                ctrl = gfdMeshGetAnimController(gun);
+                if (ctrl) {
+                    gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+                }
+            }
+            gun = appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), 1);
+            if (gun) {
+                ctrl = gfdMeshGetAnimController(gun);
+                if (ctrl) {
+                    gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+                }
+            }
+        }
+    }
+    m_sync.typed.m_AnimSpeed = speed;
+}
 f32 gfw::Actor::GetAnimationBlendRate()
 {
     return m_sync.typed.m_AnimBlendRate;
 }
 
-INCLUDE_ASM(_ZN3gfw5Actor28SetAdditionalAnimationWeightEjf);
+void gfw::Actor::SetAdditionalAnimationWeight(u32 track, f32 weight)
+{
+    f32 scaled = m_sync.typed.m_AnimSpeed * weight;
+    gfdAnimController *ctrl = gfdMeshGetAnimController(m_pMesh);
+    if (ctrl) {
+        gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+        gfdMesh *gun = appResrcModelGetGunMesh_0(m_pResrc, 0);
+        if (gun) {
+            ctrl = gfdMeshGetAnimController(gun);
+            if (ctrl) {
+                gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+            }
+        }
+        gun = appResrcModelGetGunMesh_0(m_pResrc, 1);
+        if (gun) {
+            ctrl = gfdMeshGetAnimController(gun);
+            if (ctrl) {
+                gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+            }
+        }
+    }
+    if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
+        ctrl = gfdMeshGetAnimController(static_cast<gfdMesh *>(m_pSynchroMesh));
+        if (ctrl) {
+            gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+        }
+        gfdMesh *gun = appResrcModelGetGunMesh_0(m_pSynchroResrc, 0);
+        if (gun) {
+            ctrl = gfdMeshGetAnimController(gun);
+            if (ctrl) {
+                gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+            }
+        }
+        gun = appResrcModelGetGunMesh_0(m_pSynchroResrc, 1);
+        if (gun) {
+            ctrl = gfdMeshGetAnimController(gun);
+            if (ctrl) {
+                gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+            }
+        }
+    }
+    if (m_pMeshData && (UpdateSynchroMeshNode() & 1)) {
+        ctrl = gfdMeshGetAnimController(m_pMeshData);
+        if (ctrl) {
+            gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+        }
+        gfdMesh *gun = appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), 0);
+        if (gun) {
+            ctrl = gfdMeshGetAnimController(gun);
+            if (ctrl) {
+                gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+            }
+        }
+        gun = appResrcModelGetGunMesh_0(reinterpret_cast<appResrcUnit *>(m_pSynchroUnit), 1);
+        if (gun) {
+            ctrl = gfdMeshGetAnimController(gun);
+            if (ctrl) {
+                gfdAnimControllerSetSpeed(ctrl, 0, scaled);
+            }
+        }
+    }
+    m_sync.typed.m_AnimBlendRate = weight;
+}
 void gfw::Actor::ClearAnimation(u32 track, f32 speed)
 {
     gfdAnimController *controller = gfdMeshGetAnimController(m_pMesh);

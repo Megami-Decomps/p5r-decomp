@@ -30,7 +30,31 @@ INCLUDE_ASM(fldEmyBaseGreetEnd);
 INCLUDE_ASM(fldSupportMsgStop);
 INCLUDE_ASM(fldEnemyInfoInit);
 INCLUDE_ASM(fldEnemyFindKamenEyeNode);
-INCLUDE_ASM(fldEnemyInfoRelease);
+void fldEnemyInfoRelease(fldUnit_t *pUnit)
+{
+    fldEnemyAiParam *pParam = (fldEnemyAiParam *)pUnit->pEmyInfo;
+
+    if (pParam)
+    {
+        fldEnemyInfoReleaseFuncTable[(u16)pParam->checkId](pUnit);
+        pUnit->pEmyInfo = 0;
+    }
+    if (fldLocalCheckTaskExist(pUnit->pEplTask, pUnit->eplUid))
+    {
+        fldEPLRelease(pUnit->pEplTask);
+        pUnit->eplUid = 0;
+        pUnit->pEplTask = NULL;
+    }
+    if (pUnit->pSoundItems)
+    {
+        fldEmyResrcRelease(pUnit->pRes, pUnit->pSoundItems);
+        gfdItemArrayRelease(pUnit->pSoundItems);
+        pUnit->pSoundItems = NULL;
+    }
+    fldUnitRemoveAllSoundPlayer(&pUnit->pRes);
+    fldUnitRelease(pUnit);
+    fldUnitReleaseResources(pUnit);
+}
 void fldEnemyResrcSetup(appResrcUnit **resrc, appResrcUnit *node, appResrcUnit *mesh)
 {
     fldEnemyResrc *pResrc = (fldEnemyResrc *)resrc;
