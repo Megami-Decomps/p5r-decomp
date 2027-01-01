@@ -189,7 +189,7 @@ typedef struct fldDngCellGrid_tag
     u8 unk1d60[8]; ///< 0x1D60
     s64 unk1d68; ///< 0x1D68
     s32 updateNum; ///< 0x1D70
-    u8 unk1d74[4]; ///< 0x1D74
+    u8 pad_1d74[4]; ///< 0x1D74
 } fldDngCellGrid;
 SIZE_ASSERT(fldDngCellGrid, 7544);
 OFFSET_ASSERT(fldDngCellGrid, unk0, 0);
@@ -204,7 +204,7 @@ OFFSET_ASSERT(fldDngCellGrid, unk1d5c, 7516);
 OFFSET_ASSERT(fldDngCellGrid, unk1d60, 7520);
 OFFSET_ASSERT(fldDngCellGrid, unk1d68, 7528);
 OFFSET_ASSERT(fldDngCellGrid, updateNum, 7536);
-OFFSET_ASSERT(fldDngCellGrid, unk1d74, 7540);
+OFFSET_ASSERT(fldDngCellGrid, pad_1d74, 7540);
 
 /// Size 0x5930.
 typedef struct fldDngCellListWork_tag
