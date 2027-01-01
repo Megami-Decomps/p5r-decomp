@@ -37,6 +37,7 @@ void fldPartyInfoInit(fldPtyInfo_t *pPtyInfo, appResrcUnit *pRes, u32 uid, void 
     fldFSMInit(&pPtyInfo->fsm, &fldPartyFsmTable, 18, pPtyInfo);
     fldFSMSetState(&pPtyInfo->fsm, 3);
 }
+
 void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
 {
     if (fldLocalCheckTaskRun(pPtyInfo->pTask, pPtyInfo->taskId) & 1)
@@ -475,6 +476,7 @@ s32 coverTrans(fldPartyTransState *pState)
     }
     return -1;
 }
+
 INCLUDE_ASM(behindEntry);
 #ifdef NON_MATCHING
 // 34/52 words differ
@@ -522,27 +524,24 @@ s32 behindExit(fldPartySlotUnit *pUnit)
 }
 
 #ifdef NON_MATCHING
-// 28/40 words differ
+// 10/40 words differ
 s32 behindTrans(fldPartyBehindState *pState)
 {
-    fldUnit_t *pUnit;
-
-    if (!(pState->pCurWork->offset >= 0.16666667f))
+    if (pState->pCurWork->offset >= 0.16666667f)
     {
-        return -1;
-    }
-    pUnit = &pState->pMainWork->pcUnit;
-    if (fldPCCheckCoverMoved((fldPCInfo_t *)pUnit) & 1)
-    {
-        return 1;
-    }
-    if (fldPCIsStealth((fldPCStealthWork *)pUnit) & 1)
-    {
-        return -1;
-    }
-    if (!fldPCCheckFrameOut((fldPCHiddenWork *)pUnit))
-    {
-        return 1;
+        fldPCInfo_t *pPC = (fldPCInfo_t *)&pState->pMainWork->pcUnit;
+        if (fldPCCheckCoverMoved(pPC) & 1)
+        {
+            return 1;
+        }
+        if (fldPCIsStealth((fldPCStealthWork *)pPC) & 1)
+        {
+            return -1;
+        }
+        if (!fldPCCheckFrameOut((fldPCHiddenWork *)pPC))
+        {
+            return 1;
+        }
     }
     return -1;
 }

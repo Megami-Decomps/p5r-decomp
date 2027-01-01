@@ -24,6 +24,8 @@
 #include "app/event/evtMath.h"
 #include "target/core/src/graphics/gfdNode.h"
 #include "target/core/src/math/gfdMath.h"
+#include "target/core/src/graphics/gfdMesh.h"
+#include "target/core/src/animation/gfdAnimationController.h"
 
 INCLUDE_ASM(evtCommandCommonSetCurrentWork);
 INCLUDE_ASM(evtCommandGetCommonWork);
@@ -35,70 +37,70 @@ evtCommandCommonWork_t *evtCommandCommonCreateWork(void)
     evtCommandCommonWork *pParams = (evtCommandCommonWork *)pWork;
 
     gfdDevMemSetZero(pWork, 1664);
-    pParams->intParams[0] = -1;
-    pParams->intParams[1] = -1;
-    pParams->intParams[2] = -1;
-    pParams->intParams[3] = -1;
-    pParams->intParams[4] = -1;
-    pParams->intParams[5] = -1;
-    pParams->intParams[6] = -1;
-    pParams->intParams[7] = -1;
-    pParams->intParams[8] = -1;
-    pParams->intParams[9] = -1;
-    pParams->intParams[10] = -1;
-    pParams->intParams[11] = -1;
-    pParams->intParams[12] = -1;
-    pParams->intParams[13] = -1;
-    pParams->intParams[14] = -1;
-    pParams->intParams[15] = -1;
-    pParams->intParams[16] = -1;
-    pParams->intParams[17] = -1;
-    pParams->intParams[18] = -1;
-    pParams->intParams[19] = -1;
-    pParams->intParams[20] = -1;
-    pParams->intParams[21] = -1;
-    pParams->intParams[22] = -1;
-    pParams->intParams[23] = -1;
-    pParams->intParams[24] = -1;
-    pParams->intParams[25] = -1;
-    pParams->intParams[26] = -1;
-    pParams->intParams[27] = -1;
-    pParams->intParams[28] = -1;
-    pParams->intParams[29] = -1;
-    pParams->intParams[30] = -1;
-    pParams->intParams[31] = -1;
-    pParams->intParams[32] = -1;
-    pParams->intParams[33] = -1;
-    pParams->intParams[34] = -1;
-    pParams->intParams[35] = -1;
-    pParams->intParams[36] = -1;
-    pParams->intParams[37] = -1;
-    pParams->intParams[38] = -1;
-    pParams->intParams[39] = -1;
-    pParams->intParams[40] = -1;
-    pParams->intParams[41] = -1;
-    pParams->intParams[42] = -1;
-    pParams->intParams[43] = -1;
-    pParams->intParams[44] = -1;
-    pParams->intParams[45] = -1;
-    pParams->intParams[46] = -1;
     pParams->intParams[47] = -1;
-    pParams->intParams[48] = 0;
-    pParams->intParams[49] = 0;
-    pParams->intParams[50] = 0;
-    pParams->intParams[51] = 0;
-    pParams->intParams[52] = 0;
-    pParams->intParams[53] = 0;
-    pParams->intParams[54] = 0;
-    pParams->intParams[55] = 0;
-    pParams->intParams[56] = 0;
-    pParams->intParams[57] = 0;
-    pParams->intParams[58] = 0;
-    pParams->intParams[59] = 0;
-    pParams->intParams[60] = 0;
-    pParams->intParams[61] = 0;
-    pParams->intParams[62] = 0;
+    pParams->intParams[46] = -1;
+    pParams->intParams[45] = -1;
+    pParams->intParams[44] = -1;
+    pParams->intParams[43] = -1;
+    pParams->intParams[42] = -1;
+    pParams->intParams[41] = -1;
+    pParams->intParams[40] = -1;
+    pParams->intParams[39] = -1;
+    pParams->intParams[38] = -1;
+    pParams->intParams[37] = -1;
+    pParams->intParams[36] = -1;
+    pParams->intParams[35] = -1;
+    pParams->intParams[34] = -1;
+    pParams->intParams[33] = -1;
+    pParams->intParams[32] = -1;
+    pParams->intParams[31] = -1;
+    pParams->intParams[30] = -1;
+    pParams->intParams[29] = -1;
+    pParams->intParams[28] = -1;
+    pParams->intParams[27] = -1;
+    pParams->intParams[26] = -1;
+    pParams->intParams[25] = -1;
+    pParams->intParams[24] = -1;
+    pParams->intParams[23] = -1;
+    pParams->intParams[22] = -1;
+    pParams->intParams[21] = -1;
+    pParams->intParams[20] = -1;
+    pParams->intParams[19] = -1;
+    pParams->intParams[18] = -1;
+    pParams->intParams[17] = -1;
+    pParams->intParams[16] = -1;
+    pParams->intParams[15] = -1;
+    pParams->intParams[14] = -1;
+    pParams->intParams[13] = -1;
+    pParams->intParams[12] = -1;
+    pParams->intParams[11] = -1;
+    pParams->intParams[10] = -1;
+    pParams->intParams[9] = -1;
+    pParams->intParams[8] = -1;
+    pParams->intParams[7] = -1;
+    pParams->intParams[6] = -1;
+    pParams->intParams[5] = -1;
+    pParams->intParams[4] = -1;
+    pParams->intParams[3] = -1;
+    pParams->intParams[2] = -1;
+    pParams->intParams[1] = -1;
+    pParams->intParams[0] = -1;
     pParams->intParams[63] = 0;
+    pParams->intParams[62] = 0;
+    pParams->intParams[61] = 0;
+    pParams->intParams[60] = 0;
+    pParams->intParams[59] = 0;
+    pParams->intParams[58] = 0;
+    pParams->intParams[57] = 0;
+    pParams->intParams[56] = 0;
+    pParams->intParams[55] = 0;
+    pParams->intParams[54] = 0;
+    pParams->intParams[53] = 0;
+    pParams->intParams[52] = 0;
+    pParams->intParams[51] = 0;
+    pParams->intParams[50] = 0;
+    pParams->intParams[49] = 0;
+    pParams->intParams[48] = 0;
     pWork->taskId = 0;
     pWork->pPfxList = utlListCreateHandle();
     pWork->pMover = (s64)evtMoverCreateHandle();
@@ -106,12 +108,9 @@ evtCommandCommonWork_t *evtCommandCommonCreateWork(void)
     pWork->pendingTaskId = 0;
     pWork->handle = 0;
     evtCommandCommonResetWork(pWork);
-    u32 width = j_gfdDeviceGetWidthA();
-    u32 height = j_gfdDeviceGetHeight();
-    pWork->pBlankTexture = (s64)gfdTextureCreateBlank(width, height, 4, 0);
+    pWork->pBlankTexture = (s64)gfdTextureCreateBlank(j_gfdDeviceGetWidthA(), j_gfdDeviceGetHeight(), 4, 0);
     return pWork;
 }
-
 #else
 INCLUDE_ASM(evtCommandCommonCreateWork);
 #endif
@@ -170,21 +169,32 @@ evtCommandCommonPfxListData_t *evtCommandCommonGetPfxListData(evtCommandCommonWo
 // 2/64 words differ
 void evtCommandCommonAddPfx(evtCommandCommonWork_t *a_pCommonWork, u32 a_CommandID, u32 a_CommandType, void *a_pParams, u32 a_ParamsSize)
 {
-    if (a_ParamsSize == 0) {
+    utlListNodeWork_s *pNode;
+    evtCommandCommonPfxListData_t *pData;
+    evtCommandCommonPfxListData_t *pNew;
+    u64 size;
+
+    if (a_ParamsSize == 0)
+    {
         return;
     }
-    utlListNodeWork_s *pNode = utlListGetNodeTail(a_pCommonWork->pPfxList);
-    while (pNode != NULL) {
-        evtCommandCommonPfxListData_t *pData = (evtCommandCommonPfxListData_t *)utlListNodeGetData(pNode);
-        if (pData->commandId == a_CommandID && pData->commandType == a_CommandType) {
-            void *pDst = pData->pPfxOut;
-            gfdDevMemCopy(pDst, a_pParams, a_ParamsSize);
-            return;
+    pNode = utlListGetNodeTail(a_pCommonWork->pPfxList);
+    while (pNode != NULL)
+    {
+        pData = (evtCommandCommonPfxListData_t *)utlListNodeGetData(pNode);
+        if (pData->commandId == a_CommandID && pData->commandType == a_CommandType)
+        {
+            break;
         }
         pNode = utlListNodeGetPrev(pNode);
     }
-    evtCommandCommonPfxListData_t *pNew = (evtCommandCommonPfxListData_t *)gfdMemAllocCore(24);
-    u64 size = a_ParamsSize;
+    if (pNode != NULL)
+    {
+        gfdDevMemCopy(pData->pPfxOut, a_pParams, a_ParamsSize);
+        return;
+    }
+    pNew = (evtCommandCommonPfxListData_t *)gfdMemAllocCore(24);
+    size = a_ParamsSize;
     pNew->commandId = a_CommandID;
     pNew->commandType = a_CommandType;
     pNew->pPfxOut = gfdMemAllocCore(size);
@@ -370,26 +380,24 @@ INCLUDE_ASM(evtCommandTryRequest);
 s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
 {
     s32 flags;
+    s32 result = 0;
+    char bRequested;
 
-    if (pWork == NULL || pWork->pSelf != pWork)
+    if (pWork != NULL && pWork->pSelf == pWork)
     {
-        return 0;
+        evtCommandReset((evtCommandWork_s *)pWork);
+        bRequested = evtCommandRequest((evtCommandWork_s *)pWork);
+        flags = pWork->flags;
+        pWork->flags = flags | 0x10;
+        if ((bRequested & 1) && !(flags & 1) && evtGetCommandData(pWork->commandIndex)->RequestFunc != NULL)
+        {
+            result = ((char (*)(evtCommandRequestWork *))evtGetCommandData(pWork->commandIndex)->RequestFunc)(pWork);
+            pWork->flags |= 1;
+            result &= 1;
+        }
     }
-    evtCommandReset((evtCommandWork_s *)pWork);
-    char bRequested = evtCommandRequest((evtCommandWork_s *)pWork);
-
-    flags = pWork->flags;
-    pWork->flags = flags | 0x10;
-    if (!(bRequested & 1) || (flags & 1) || evtGetCommandData(pWork->commandIndex)->RequestFunc == NULL)
-    {
-        return 0;
-    }
-    char bResult = ((char (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->RequestFunc)((evtCommandWork_s *)pWork);
-
-    pWork->flags |= 1;
-    return bResult & 1;
+    return result;
 }
-
 #else
 INCLUDE_ASM(evtCommandTryRequestWork);
 #endif
@@ -704,6 +712,7 @@ u32 evtCommandUpdate_TEXTURE(evtCommandWork_s *work)
     pAnim->frame = frame + 1;
     return frame >= (s32)work->pCommonWork->frameSpan;
 }
+
 INCLUDE_ASM(evtCommandRender_TEXTURE);
 void evtCommandReleaseTexture(evtCommandReleaseTextureContext *pContext)
 {
@@ -760,6 +769,7 @@ u32 evtCommandUpdate_TEX_COLOR(evtCommandWork_s *work)
     evtFileAssetSetColor(pAsset, &pFade->color);
     return bContinue;
 }
+
 void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
 {
     utlMoverWork_s **ppMover = a0->pMoverWork;

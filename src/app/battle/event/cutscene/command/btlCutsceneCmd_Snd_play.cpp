@@ -49,6 +49,7 @@ btl::event::CutsceneCmd_Unit_motion::CutsceneCmd_Unit_motion()
     m_unk5c = 3;
     m_unk60 = -1;
 }
+
 void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *pCmd)
 {
     pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
@@ -61,7 +62,20 @@ INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Env_colorSet6UpdateEPNS0_18CutsceneCmdPac
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_padRumble_SPersonaC1Ev);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_padRumble_SPersonaD0Ev);
 INCLUDE_ASM(_ZN3btl5event30CutsceneCmd_padRumble_SPersona4LoadEv);
+#ifdef NON_MATCHING
+// 8/18 words differ
+btl::event::CutsceneCmd_Persona_load::CutsceneCmd_Persona_load()
+{
+    m_type = 100;
+    m_PersonaID = 0;
+    m_unk60 = 0;
+    m_unk68 = 0;
+    m_unk70 = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_loadC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_loadD0Ev);
 void btl::event::CutsceneCmd_Persona_load::Load()
 {
@@ -80,7 +94,20 @@ void btl::event::CutsceneCmd_Persona_load::Load()
     }
 }
 
+#ifdef NON_MATCHING
+// 6/17 words differ
+btl::event::CutsceneCmd_Persona_show::CutsceneCmd_Persona_show()
+{
+    m_PersonaID = 0;
+    m_unk5c = 0;
+    m_bVisible = 1;
+    m_pPersonaObject = 0;
+    m_type = 101;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_showC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_showD0Ev);
 void btl::event::CutsceneCmd_Persona_show::Load()
 {
@@ -99,7 +126,19 @@ void btl::event::CutsceneCmd_Persona_show::Load()
     }
 }
 
+#ifdef NON_MATCHING
+// 7/17 words differ
+btl::event::CutsceneCmd_Persona_hide::CutsceneCmd_Persona_hide()
+{
+    m_pPersonaObject = -1;
+    m_PersonaID = 0;
+    m_unk5c = 3;
+    m_type = 102;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideD0Ev);
 void btl::event::CutsceneCmd_Persona_hide::Load()
 {

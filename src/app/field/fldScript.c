@@ -1528,13 +1528,10 @@ s32 fldScript_FLD_EMY_MODEL_SET_VISIBLE(void)
         s32 visible = scrGetIntPara(0);
         f32 duration = (f32)scrGetIntPara(1) / 30.0f;
         fldMainEnemySlot *pSlot = &pWork->emyInfo.enemy[0];
-        s32 i;
+        s64 count;
 
-        for (i = 0; i < 20; i++, pSlot++)
+        for (count = 20; count != 0; count--, pSlot++)
         {
-            appResrcUnit *pRes;
-            fldMainWork_t *pMain;
-
             if (!fldUnitCheckValidAndFlagged((fldPartySlot *)pSlot))
             {
                 continue;
@@ -1547,8 +1544,9 @@ s32 fldScript_FLD_EMY_MODEL_SET_VISIBLE(void)
             {
                 continue;
             }
-            pRes = pSlot->unit.pRes;
-            pMain = fldScrGetMainWork();
+            appResrcUnit *pRes = pSlot->unit.pRes;
+            fldMainWork_t *pMain = fldScrGetMainWork();
+
             fldLocalAddResTask(pMain, pRes, fldScrModelVisibleStart(pRes, visible != 0, duration), 3);
         }
     }
@@ -1850,6 +1848,7 @@ s32 fldScript_FLD_CAMERA_BEHIND_LOCK(void)
     }
     return 1;
 }
+
 s32 fldScript_FLD_CAMERA_BEHIND_UNLOCK(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -1911,7 +1910,25 @@ s32 fldScript_FLD_CAMERA_FOVY_INTERP(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FOVY);
-INCLUDE_ASM(fldScript_FLD_CAMERA_SYNC_INTERP);
+s32 fldScript_FLD_CAMERA_SYNC_INTERP(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL)
+    {
+        return 1;
+    }
+    fldTaskSlot *pSlot = &pWork->effectTasks[-3];
+
+    if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid))
+    {
+        return 0;
+    }
+    pSlot->taskUid = 0;
+    pSlot->pTask = NULL;
+    return 1;
+}
+
 #ifdef NON_MATCHING
 // 47/116 words differ
 s32 fldScript_FLD_CAMERA_SET_FIXED(void)
@@ -3771,7 +3788,25 @@ INCLUDE_ASM(fldScript_FLD_ROADMAP_MMAP_CLOSE);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_MMAP_CLOSE_SYNC);
 INCLUDE_ASM(fldScript_FLD_ROADMAP_UPDATE);
 INCLUDE_ASM(fldScript_FLD_CAMERA_LOCK_INTERP);
-INCLUDE_ASM(fldScript_FLD_CAMERA_LOCK_SYNC_INTERP);
+s32 fldScript_FLD_CAMERA_LOCK_SYNC_INTERP(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork == NULL)
+    {
+        return 1;
+    }
+    fldTaskSlot *pSlot = &pWork->effectTasks[-3];
+
+    if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid))
+    {
+        return 0;
+    }
+    pSlot->taskUid = 0;
+    pSlot->pTask = NULL;
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EFFECT_START);
 INCLUDE_ASM(fldScriptGetFirstMissingTask);
 s32 fldScript_FLD_EFFECT_BANK_LOAD(void)
@@ -4309,6 +4344,7 @@ s32 fldScript_FLD_MISSION_LIST_ON(void)
     }
     return 1;
 }
+
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_ON_FORCE);
 s32 fldScript_FLD_MISSION_LIST_OFF(void)
 {

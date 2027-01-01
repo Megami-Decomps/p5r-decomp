@@ -8,22 +8,22 @@
 #include "lib/bullet/BulletCollision/CollisionDispatch/btCollisionObject.h"
 
 #ifdef NON_MATCHING
-// 11/12 words differ
+// 12/66 words differ
 bltCollisionWorld::bltCollisionWorld()
 {
-    gravity.w[2] = 0;
-    broadphase = nullptr;
-    collConfiguration = nullptr;
-    collDispatcher = nullptr;
-    solver = nullptr;
-    mutex = 0;
-    suspendCounter = 0;
-    createFunc = nullptr;
-    swappedCreateFunc = nullptr;
-    gravity.w[0] = 0;
-    gravity.w[1] = 0;
-    pPlugin = nullptr;
     pHook = nullptr;
+    pPlugin = nullptr;
+    gravity.w[2] = 0;
+    gravity.w[1] = 0;
+    gravity.w[0] = 0;
+    swappedCreateFunc = nullptr;
+    createFunc = nullptr;
+    suspendCounter = 0;
+    mutex = 0;
+    solver = nullptr;
+    collDispatcher = nullptr;
+    collConfiguration = nullptr;
+    broadphase = nullptr;
     colWorld = nullptr;
 }
 #else
