@@ -171,7 +171,7 @@ s32 fldLocalCheckFlagOff(void);
 void fldLocalSetBossScript(char flag);
 s64 fldLocalSetSpotFlag(s32 isSet);
 s64 fldLocalCheckSpotFlag(void);
-s64 fldLocalCheckBattleFlag(void);
+bool fldLocalCheckBattleFlag(void);
 s64 fldLocalFieldFlagSet(s64 a1);
 bool fldLocalFieldFlagGet(void);
 bool fldLocalCheckBkupFieldFlag(void);

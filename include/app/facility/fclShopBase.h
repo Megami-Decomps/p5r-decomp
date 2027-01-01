@@ -73,6 +73,28 @@ OFFSET_ASSERT(_fclShopBaseList_t, pItemList, 0);
 OFFSET_ASSERT(_fclShopBaseList_t, itemNum, 8);
 OFFSET_ASSERT(_fclShopBaseList_t, unkc, 12);
 
+/// Size 0x170.
+struct _fclShopBaseItemPage_t
+{
+    s16 flag; ///< 0x0
+    s16 cursor; ///< 0x2
+    s16 scroll; ///< 0x4
+    s16 kepCursor[10]; ///< 0x6
+    s16 kepScroll[10]; ///< 0x1A
+    u8 unk2e[18]; ///< 0x2E
+    _fclShopBaseList_t list; ///< 0x40
+    u8 unk50[288]; ///< 0x50
+};
+SIZE_ASSERT(_fclShopBaseItemPage_t, 368);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, flag, 0);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, cursor, 2);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, scroll, 4);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, kepCursor, 6);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, kepScroll, 26);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, unk2e, 46);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, list, 64);
+OFFSET_ASSERT(_fclShopBaseItemPage_t, unk50, 80);
+
 /// Size 0x40.
 struct _fclShopBaseItemWork_t
 {
@@ -1190,7 +1212,7 @@ s64 fclShopBaseMergeAdaptive(s64 result, fclShopBaseSortRow *a1, fclShopBaseSort
 void fclShopBaseCreateSellItemList(fclShopBaseSellListWork *a0, void *a1);
 void fclShopBaseAddSellItemListEx(fclShopBaseSellListWork *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s64 fclShopBaseCompareItemCategory(fclShopBaseItemLeft *a0, fclShopBaseItemRight *a1) HIDDEN;
-void fclShopBaseItemListReset(_fclShopBaseItemWork_t *pItemWork);
+void fclShopBaseItemListReset(_fclShopBaseItemPage_t *pItemWork);
 void fclShopBaseSortBuyItemList(fclShopBaseItemListWork *a0, s64 a1, u32 a2, char a3);
 s64 fclShopBaseAddBuyEquipOther(fclShopBaseItemListWork *a0, s64 a1, s64 a3);
 s64 fclShopBaseCompareItemCategoryDesc(fclShopBaseItemAltLeft *a0, fclShopBaseItemAltRight *a1) HIDDEN;

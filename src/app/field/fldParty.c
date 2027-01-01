@@ -72,12 +72,32 @@ INCLUDE_ASM(fldPartyForceApproach);
 INCLUDE_ASM(getLeaveDir);
 INCLUDE_ASM(fldPartyForceHide);
 INCLUDE_ASM(fldPartyUpdateFlags);
-INCLUDE_ASM(fldPartyClearCoverState);
+void fldPartyClearCoverState(gfdTask *pTask)
+{
+    fldPartyMgr *pMgr = (fldPartyMgr *)pTask->workData;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fldUnitCheckValidAndFlagged((fldPartySlot *)&pMgr->slotUnits[i])) {
+            fldFSMSetState(&pMgr->slotUnits[i].fsm, 1);
+        }
+    }
+}
 void fldPartyNop()
 {
 }
 
-INCLUDE_ASM(fldPartySyncCoverState);
+void fldPartySyncCoverState(gfdTask *pTask)
+{
+    fldPartyMgr *pMgr = (fldPartyMgr *)pTask->workData;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fldUnitCheckValidAndFlagged((fldPartySlot *)&pMgr->slotUnits[i])) {
+            fldFSMSetState(&pMgr->slotUnits[i].fsm, 8);
+        }
+    }
+}
 INCLUDE_ASM(fldPartyReqFrameOut);
 INCLUDE_ASM(fldPartySetFsmDefault);
 INCLUDE_ASM(fldPartyFsmRestart);
@@ -331,7 +351,27 @@ INCLUDE_ASM(fldPartyUpdateRotation);
 INCLUDE_ASM(fldPartyEndSearch);
 INCLUDE_ASM(repopTrans);
 INCLUDE_ASM(accessEntry);
-INCLUDE_ASM(accessRun);
+s32 accessRun(fldPartyAccessRunState *pState, f32 deltaTime)
+{
+    fldPartyCPosState *pRunTimer = pState->pRunTimer;
+    fldMainWork_t *pMainWork = pState->pMainWork;
+
+    pRunTimer->timer = pRunTimer->timer + deltaTime;
+    if (!(pRunTimer->flags & 2) && (fldLocalCRunEffCheckRun(pState->pTask) & 1)) {
+        fldCPos_t *pCPos = fldLocalGetCPos(pMainWork, pRunTimer->cposId);
+        s32 side = (pRunTimer->cposId >> 16) & 1;
+        _VmathVector3 *pDir = &pCPos->cameraDir[side];
+        _VmathVector3 *pNormal = &pCPos->nearWallNormal[side];
+        f32 dirX = pDir->x;
+        f32 dirZ = pDir->z;
+        f32 normalX = pNormal->x;
+        f32 normalZ = pNormal->z;
+
+        fldUnitSetCoverDir((fldUnit_t *)pState, !(((dirZ * normalX) - (dirX * normalZ)) > 0.0f));
+        pRunTimer->flags |= 2;
+    }
+    return 0;
+}
 s32 accessExit(fldPartyTaskWork *pWork)
 {
     if (fldLocalCheckTaskRun(pWork->pTask, pWork->taskUid) & 1)

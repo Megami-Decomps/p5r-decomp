@@ -1253,7 +1253,7 @@ SIZE_ASSERT(fldNpcTransformWork, 744);
 OFFSET_ASSERT(fldNpcTransformWork, unk0, 0);
 OFFSET_ASSERT(fldNpcTransformWork, pTarget, 736);
 
-/// Size 0x300.
+/// Size 0x318.
 typedef struct fldNpcWork_tag
 {
     s32 flags; ///< 0x0
@@ -1301,8 +1301,10 @@ typedef struct fldNpcWork_tag
     s32 extraFlags; ///< 0x2E8
     u8 unk2ec[12]; ///< 0x2EC
     gfdTask *pTask; ///< 0x2F8
+    u8 unk300[20]; ///< 0x300
+    s32 isInit; ///< 0x314
 } fldNpcWork;
-SIZE_ASSERT(fldNpcWork, 768);
+SIZE_ASSERT(fldNpcWork, 792);
 OFFSET_ASSERT(fldNpcWork, flags, 0);
 OFFSET_ASSERT(fldNpcWork, state, 4);
 OFFSET_ASSERT(fldNpcWork, prevState, 8);
@@ -1348,6 +1350,8 @@ OFFSET_ASSERT(fldNpcWork, pExtra, 736);
 OFFSET_ASSERT(fldNpcWork, extraFlags, 744);
 OFFSET_ASSERT(fldNpcWork, unk2ec, 748);
 OFFSET_ASSERT(fldNpcWork, pTask, 760);
+OFFSET_ASSERT(fldNpcWork, unk300, 768);
+OFFSET_ASSERT(fldNpcWork, isInit, 788);
 
 /// Size 0x40.
 typedef struct fldNpc_tag

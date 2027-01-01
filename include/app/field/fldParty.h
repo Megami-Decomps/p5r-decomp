@@ -423,7 +423,7 @@ typedef struct fldPartyAccessRunState_tag
     u8 unk5e0[88]; ///< 0x5E0
     gfdTask *pTask; ///< 0x638
     u8 unk640[48]; ///< 0x640
-    s64 pRunTimer; ///< 0x670
+    fldPartyCPosState *pRunTimer; ///< 0x670
 } fldPartyAccessRunState;
 SIZE_ASSERT(fldPartyAccessRunState, 1656);
 OFFSET_ASSERT(fldPartyAccessRunState, unk0, 0);
@@ -467,15 +467,25 @@ OFFSET_ASSERT(fldPartyAllyUnitView, dungeonParam, 26);
 OFFSET_ASSERT(fldPartyAllyUnitView, unk1c, 28);
 OFFSET_ASSERT(fldPartyAllyUnitView, pPosTable, 1648);
 
-/// Size 0xC4.
+/// Size 0x158.
 typedef struct fldPartyCPosState_tag
 {
-    u8 unk0[192]; ///< 0x0
+    u8 unk0[16]; ///< 0x0
+    f32 timer; ///< 0x10
+    u8 unk14[172]; ///< 0x14
     s32 cposId; ///< 0xC0
+    u8 unkc4[144]; ///< 0xC4
+    u16 flags; ///< 0x154
+    u8 unk156[2]; ///< 0x156
 } fldPartyCPosState;
-SIZE_ASSERT(fldPartyCPosState, 196);
+SIZE_ASSERT(fldPartyCPosState, 344);
 OFFSET_ASSERT(fldPartyCPosState, unk0, 0);
+OFFSET_ASSERT(fldPartyCPosState, timer, 16);
+OFFSET_ASSERT(fldPartyCPosState, unk14, 20);
 OFFSET_ASSERT(fldPartyCPosState, cposId, 192);
+OFFSET_ASSERT(fldPartyCPosState, unkc4, 196);
+OFFSET_ASSERT(fldPartyCPosState, flags, 340);
+OFFSET_ASSERT(fldPartyCPosState, unk156, 342);
 
 /// Size 0x640.
 typedef struct fldPartyCheckWork_tag
@@ -2027,17 +2037,19 @@ OFFSET_ASSERT(fldPartyMember, flags, 1506);
 OFFSET_ASSERT(fldPartyMember, unk5e4, 1508);
 OFFSET_ASSERT(fldPartyMember, pTurn, 1648);
 
-/// Size 0x678.
+/// Size 0x680.
 typedef struct fldPartySlotUnit_tag
 {
     u8 unk0[1600]; ///< 0x0
     fldFSM_t fsm; ///< 0x640
     fldPartyExitWork *pState; ///< 0x670
+    u8 unk678[8]; ///< 0x678
 } fldPartySlotUnit;
-SIZE_ASSERT(fldPartySlotUnit, 1656);
+SIZE_ASSERT(fldPartySlotUnit, 1664);
 OFFSET_ASSERT(fldPartySlotUnit, unk0, 0);
 OFFSET_ASSERT(fldPartySlotUnit, fsm, 1600);
 OFFSET_ASSERT(fldPartySlotUnit, pState, 1648);
+OFFSET_ASSERT(fldPartySlotUnit, unk678, 1656);
 
 /// Size 0x141C8.
 typedef struct fldPartyMgr_tag
@@ -2045,8 +2057,8 @@ typedef struct fldPartyMgr_tag
     u8 unk0[9840]; ///< 0x0
     fldUnit_t pcUnit; ///< 0x2670
     u8 unk2d70[2096]; ///< 0x2D70
-    fldPartySlotUnit slotUnits; ///< 0x35A0
-    u8 unk3c18[66988]; ///< 0x3C18
+    fldPartySlotUnit slotUnits[4]; ///< 0x35A0
+    u8 unk4fa0[61988]; ///< 0x4FA0
     s32 count; ///< 0x141C4
 } fldPartyMgr;
 SIZE_ASSERT(fldPartyMgr, 82376);
@@ -2054,7 +2066,7 @@ OFFSET_ASSERT(fldPartyMgr, unk0, 0);
 OFFSET_ASSERT(fldPartyMgr, pcUnit, 9840);
 OFFSET_ASSERT(fldPartyMgr, unk2d70, 11632);
 OFFSET_ASSERT(fldPartyMgr, slotUnits, 13728);
-OFFSET_ASSERT(fldPartyMgr, unk3c18, 15384);
+OFFSET_ASSERT(fldPartyMgr, unk4fa0, 20384);
 OFFSET_ASSERT(fldPartyMgr, count, 82372);
 
 /// Size 0x678.
@@ -4782,7 +4794,7 @@ s64 fldPartyUpdateRotation(fldPartyMember *a0, f32 a1);
 s64 fldPartyEndSearch(fldPartyUnitAttach *a0);
 s32 repopTrans(fldPartyRepopState *a0);
 s32 accessEntry(fldPartyAccessState *a0);
-s32 accessRun(fldPartyAccessRunState *a0, f32 deltaTime);
+s32 accessRun(fldPartyAccessRunState *pState, f32 deltaTime);
 s32 accessExit(fldPartyTaskWork *pWork);
 s32 accessTrans(fldPartyAccessState *pState);
 s32 coverEntry(fldPartyMoveUnit *a0);

@@ -415,7 +415,24 @@ void fclShopBaseItemListReset(_fclShopBaseItemWork_t *pItemWork)
     gfdDevMemCopy(pKepScroll, savedScroll, 22);
 }
 #else
-INCLUDE_ASM(fclShopBaseItemListReset);
+void fclShopBaseItemListReset(_fclShopBaseItemPage_t *pItemWork)
+{
+    s16 savedCursor[11];
+    s16 savedScroll[11];
+    s16 *pKepCursor = &pItemWork->kepCursor[3];
+    s16 *pKepScroll;
+
+    gfdDevMemCopy(savedCursor, pKepCursor, 22);
+    pKepScroll = &pItemWork->kepScroll[4];
+    gfdDevMemCopy(savedScroll, pKepScroll, 22);
+    if (pItemWork->list.pItemList != NULL) {
+        gfdMemFree(pItemWork->list.pItemList);
+        pItemWork->list.pItemList = NULL;
+    }
+    gfdDevMemSet(pItemWork, 0, 368);
+    gfdDevMemCopy(pKepCursor, savedCursor, 22);
+    gfdDevMemCopy(pKepScroll, savedScroll, 22);
+}
 #endif
 
 INCLUDE_ASM(fclShopBaseSortBuyItemList);

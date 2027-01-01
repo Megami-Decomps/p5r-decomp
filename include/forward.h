@@ -407,6 +407,7 @@ typedef struct _fclSearchQuery_t _fclSearchQuery_t;
 typedef struct _fclShopBaseBuyWork_t _fclShopBaseBuyWork_t;
 typedef struct _fclShopBaseGreetWork_t _fclShopBaseGreetWork_t;
 typedef struct _fclShopBaseItemList_t _fclShopBaseItemList_t;
+typedef struct _fclShopBaseItemPage_t _fclShopBaseItemPage_t;
 typedef struct _fclShopBaseItemWork_t _fclShopBaseItemWork_t;
 typedef struct _fclShopBaseList_t _fclShopBaseList_t;
 typedef struct _fclShopBaseSellWork_t _fclShopBaseSellWork_t;

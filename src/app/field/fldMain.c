@@ -972,8 +972,6 @@ void fldMainSndRestore(void)
 
 
 INCLUDE_ASM(fldMainSetDngFilterFade);
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 f32 fldMainGetBattleRateA(void)
 {
     f32 rate = 1.0f;
@@ -984,9 +982,6 @@ f32 fldMainGetBattleRateA(void)
     }
     return rate;
 }
-#else
-INCLUDE_ASM(fldMainGetBattleRateA);
-#endif
 
 #ifdef NON_MATCHING
 // 15/44 words differ

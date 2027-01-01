@@ -183,7 +183,26 @@ bool fldNpcIsDone(gfdTask *pNpc)
     return true;
 }
 
-INCLUDE_ASM(fldNpcTakeFirstUpdate);
+bool fldNpcTakeFirstUpdate(gfdTask *pTask)
+{
+    if (pTask == NULL)
+    {
+        return true;
+    }
+    fldNpcWork *pWork = (fldNpcWork *)pTask->workData;
+    s32 state = pWork->state;
+    if (state != 10 && pWork->prevState != 10 && state != 12)
+    {
+        return false;
+    }
+    bool result = true;
+    if (pWork->isInit == 0)
+    {
+        pWork->isInit = 1;
+        result = false;
+    }
+    return result;
+}
 INCLUDE_ASM(fldNpcCheckAllReady);
 s64 fldNpcStateResume(gfdTask *pNpc)
 {
