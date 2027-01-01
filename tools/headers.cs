@@ -2707,7 +2707,7 @@ sealed partial class Emitter
             model.Skipped.Add($"function {f.Name}: {(hasThis ? "class not declared" : "type")}");
             return;
         }
-        string decl = cppRet.Declare(leaf + "(" + cppParameters.Value.Text + ")") + ";";
+        string decl = cppRet.Declare(leaf + "(" + cppParameters.Value.Text + ")") + (f.Hidden ? " " + Game.HiddenMacro : "") + ";";
         file.CppDecls.Add(space is null ? decl : Open(space) + decl + Close(space));
         file.Probes.Add((f.Name, cppRet.Declare((space is null ? "" : space + "::") + leaf + "(" + cppParameters.Value.Text + ")") + " {}"));
         Need(f.Type.Element, file.Needs);
