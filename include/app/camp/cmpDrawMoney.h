@@ -383,7 +383,7 @@ OFFSET_ASSERT(fclMoneyPanelState, isEnabled, 374);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s64 cmpDrawSprGetHeight(s64 a1, s64 a2);
+f32 cmpDrawSprGetHeight(sprWork_s *pSpr, s32 spriteId);
 void cmpMiscSpriteDraw(sprWork_s *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13);
 void j_cmpDrawScreenSprite(sprWork_s *result, s32 a1, s32 a3, u8 a4, u8 a5, u8 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12);
 void cmpDrawSprRenderCenterBase(sprWork_s *pSprM, s32 sprNo, f32 x, f32 y, f32 depth, u8 red, u8 green, u8 blue, u8 alpha, f32 scaleX, f32 scaleY, f32 mX, f32 mY, f32 rotate);

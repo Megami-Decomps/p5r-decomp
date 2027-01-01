@@ -4966,7 +4966,8 @@ OFFSET_ASSERT(shdPersonaLvUpTaskExitWork, pTexture, 176);
 /// Size 0xA0.
 typedef struct shdPersonaLvUpTaskWork_tag
 {
-    u8 unk0[18]; ///< 0x0
+    u8 endFlags; ///< 0x0
+    u8 unk1[17]; ///< 0x1
     s16 personaId; ///< 0x12
     u8 unk14[12]; ///< 0x14
     s32 seqState; ///< 0x20
@@ -4998,7 +4999,8 @@ typedef struct shdPersonaLvUpTaskWork_tag
     s32 bonusMax; ///< 0x9C
 } shdPersonaLvUpTaskWork;
 SIZE_ASSERT(shdPersonaLvUpTaskWork, 160);
-OFFSET_ASSERT(shdPersonaLvUpTaskWork, unk0, 0);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, endFlags, 0);
+OFFSET_ASSERT(shdPersonaLvUpTaskWork, unk1, 1);
 OFFSET_ASSERT(shdPersonaLvUpTaskWork, personaId, 18);
 OFFSET_ASSERT(shdPersonaLvUpTaskWork, unk14, 20);
 OFFSET_ASSERT(shdPersonaLvUpTaskWork, seqState, 32);

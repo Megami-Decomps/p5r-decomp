@@ -1820,7 +1820,7 @@ s64 fldLocalRetryATDng(void);
 s64 fldLocalResetDngState(void);
 s32 fldLocalGetDngId(u32 index);
 void fldLocalNoop_0(void);
-s32 fldLocalCheckATDungeon(fldLocalMainWorkView *a0);
+s32 fldLocalCheckATDungeon(fldLocalMainWorkView *pView);
 s64 fldLocalCheckATDngFloorBit3(s64 a1, s64 a2);
 u16 fldCmnGetATDngPack(u32 dngId);
 bool fldLocalCheckATDngFloorActive(fldMainWorkFloor *pWork);

@@ -93,7 +93,7 @@ void fldScriptDeceaseScrStart(void)
     fldRiskMeterCmnHeader *pHeader = fldRiskMeterGetCmnBlock();
     gfdTask *pTaskId;
 
-    fldScriptStart(8, *(void **)pHeader->unk0, pHeader->scriptId, 0);
+    fldScriptStart(8, pHeader->pData, pHeader->scriptId, 0);
     pTaskId = pScript->TaskID;
     if (pTaskId != NULL) {
         gfdTaskStartCore(NULL, "task_kill_delayed", 8, 0, 0, 0, (s32 (*)(gfdTask *, f32))taskKillDelayedUpdate, NULL, NULL, pTaskId, NULL);

@@ -30236,7 +30236,7 @@ struct fldLocal_B7FA00_ret_t
     u8 unk5[3]; ///< 0x5
     s32 floorCount; ///< 0x8
     u8 unkc[18]; ///< 0xC
-    fldLocalATDngFloor floors; ///< 0x1E
+    fldLocalATDngFloor floors[1]; ///< 0x1E
 };
 SIZE_ASSERT(fldLocal_B7FA00_ret_t, 60);
 OFFSET_ASSERT(fldLocal_B7FA00_ret_t, floorIdx, 0);

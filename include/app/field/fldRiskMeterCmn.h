@@ -4,13 +4,13 @@
 #include "forward.h"
 
 /// Size 0xC.
-typedef struct fldRiskMeterCmnHeader_tag
+typedef struct PACKED fldRiskMeterCmnHeader_tag
 {
-    u8 unk0[8]; ///< 0x0
+    void *pData; ///< 0x0
     s32 scriptId; ///< 0x8
 } fldRiskMeterCmnHeader;
 SIZE_ASSERT(fldRiskMeterCmnHeader, 12);
-OFFSET_ASSERT(fldRiskMeterCmnHeader, unk0, 0);
+OFFSET_ASSERT(fldRiskMeterCmnHeader, pData, 0);
 OFFSET_ASSERT(fldRiskMeterCmnHeader, scriptId, 8);
 
 /// Size 0xC.

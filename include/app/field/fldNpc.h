@@ -728,16 +728,6 @@ OFFSET_ASSERT(fldNpcResrcSlot, unk1f0, 496);
 OFFSET_ASSERT(fldNpcResrcSlot, pPakFile, 560);
 OFFSET_ASSERT(fldNpcResrcSlot, pExtra, 568);
 
-/// Size 0x258.
-typedef struct fldNpcResrcWork_tag
-{
-    u8 unk0[592]; ///< 0x0
-    s64 pRecordList; ///< 0x250
-} fldNpcResrcWork;
-SIZE_ASSERT(fldNpcResrcWork, 600);
-OFFSET_ASSERT(fldNpcResrcWork, unk0, 0);
-OFFSET_ASSERT(fldNpcResrcWork, pRecordList, 592);
-
 /// Size 0x50.
 typedef struct fldNpcRotateRef_tag
 {
@@ -1009,34 +999,6 @@ SIZE_ASSERT(fldNpcSlotResult, 56);
 OFFSET_ASSERT(fldNpcSlotResult, unk0, 0);
 OFFSET_ASSERT(fldNpcSlotResult, unk30, 48);
 
-/// Size 0x1F0.
-typedef struct fldNpcSlotState_tag
-{
-    s32 lockFlags; ///< 0x0
-    u8 unk4[220]; ///< 0x4
-    s32 stateFlags; ///< 0xE0
-    u8 unke4[220]; ///< 0xE4
-    s32 jobId; ///< 0x1C0
-    s32 jobPrev; ///< 0x1C4
-    u32 pHandle; ///< 0x1C8
-    u8 unk1cc[4]; ///< 0x1CC
-    s32 stateId; ///< 0x1D0
-    u8 unk1d4[20]; ///< 0x1D4
-    s64 pResrcUnit; ///< 0x1E8
-} fldNpcSlotState;
-SIZE_ASSERT(fldNpcSlotState, 496);
-OFFSET_ASSERT(fldNpcSlotState, lockFlags, 0);
-OFFSET_ASSERT(fldNpcSlotState, unk4, 4);
-OFFSET_ASSERT(fldNpcSlotState, stateFlags, 224);
-OFFSET_ASSERT(fldNpcSlotState, unke4, 228);
-OFFSET_ASSERT(fldNpcSlotState, jobId, 448);
-OFFSET_ASSERT(fldNpcSlotState, jobPrev, 452);
-OFFSET_ASSERT(fldNpcSlotState, pHandle, 456);
-OFFSET_ASSERT(fldNpcSlotState, unk1cc, 460);
-OFFSET_ASSERT(fldNpcSlotState, stateId, 464);
-OFFSET_ASSERT(fldNpcSlotState, unk1d4, 468);
-OFFSET_ASSERT(fldNpcSlotState, pResrcUnit, 488);
-
 /// Size 0x290.
 typedef struct fldNpcSlot_tag
 {
@@ -1259,7 +1221,11 @@ typedef struct fldNpcWork_tag
     s32 flags; ///< 0x0
     s32 state; ///< 0x4
     s32 prevState; ///< 0x8
-    u8 unkc[20]; ///< 0xC
+    s32 dataDivId; ///< 0xC
+    s32 dataDivSub; ///< 0x10
+    s32 dataDivType; ///< 0x14
+    s32 dataDivMode; ///< 0x18
+    s32 dataDivFlags; ///< 0x1C
     s64 pPakFirst; ///< 0x20
     s64 pPakSecond; ///< 0x28
     s64 pPakThird; ///< 0x30
@@ -1294,7 +1260,12 @@ typedef struct fldNpcWork_tag
     fldNpcSlot *pSlotsExtra; ///< 0x230
     u8 unk238[24]; ///< 0x238
     s64 pItems; ///< 0x250
-    u8 unk258[120]; ///< 0x258
+    u8 unk258[32]; ///< 0x258
+    gfdItemArray *pLookAtQueue; ///< 0x278
+    gfdItemArray *pTalkIconDispQueue; ///< 0x280
+    u8 unk288[8]; ///< 0x288
+    gfdItemArray *pTalkDisableQueue; ///< 0x290
+    u8 unk298[56]; ///< 0x298
     s64 pOwner; ///< 0x2D0
     s64 taskUid; ///< 0x2D8
     s64 pExtra; ///< 0x2E0
@@ -1308,7 +1279,11 @@ SIZE_ASSERT(fldNpcWork, 792);
 OFFSET_ASSERT(fldNpcWork, flags, 0);
 OFFSET_ASSERT(fldNpcWork, state, 4);
 OFFSET_ASSERT(fldNpcWork, prevState, 8);
-OFFSET_ASSERT(fldNpcWork, unkc, 12);
+OFFSET_ASSERT(fldNpcWork, dataDivId, 12);
+OFFSET_ASSERT(fldNpcWork, dataDivSub, 16);
+OFFSET_ASSERT(fldNpcWork, dataDivType, 20);
+OFFSET_ASSERT(fldNpcWork, dataDivMode, 24);
+OFFSET_ASSERT(fldNpcWork, dataDivFlags, 28);
 OFFSET_ASSERT(fldNpcWork, pPakFirst, 32);
 OFFSET_ASSERT(fldNpcWork, pPakSecond, 40);
 OFFSET_ASSERT(fldNpcWork, pPakThird, 48);
@@ -1344,6 +1319,11 @@ OFFSET_ASSERT(fldNpcWork, pSlotsExtra, 560);
 OFFSET_ASSERT(fldNpcWork, unk238, 568);
 OFFSET_ASSERT(fldNpcWork, pItems, 592);
 OFFSET_ASSERT(fldNpcWork, unk258, 600);
+OFFSET_ASSERT(fldNpcWork, pLookAtQueue, 632);
+OFFSET_ASSERT(fldNpcWork, pTalkIconDispQueue, 640);
+OFFSET_ASSERT(fldNpcWork, unk288, 648);
+OFFSET_ASSERT(fldNpcWork, pTalkDisableQueue, 656);
+OFFSET_ASSERT(fldNpcWork, unk298, 664);
 OFFSET_ASSERT(fldNpcWork, pOwner, 720);
 OFFSET_ASSERT(fldNpcWork, taskUid, 728);
 OFFSET_ASSERT(fldNpcWork, pExtra, 736);
@@ -1456,7 +1436,7 @@ gfdTask *fldNpcCtrlTask(s64 a0, s64 a1, s64 a2, u32 a3, u32 a4, s32 a5, char a6,
 s64 fldNpcCtrlUpdate(gfdTask *a1, long double a2) HIDDEN;
 void fldNpcCtrlShutdown(gfdTask *id) HIDDEN;
 void fldNpcCtrlPause(gfdTask *pNpc, bool bPause);
-bool fldNpcCheckDataDivIndex(gfdTask *result, s32 a1, s32 a3, s32 a4, s32 a5, s32 a6);
+bool fldNpcCheckDataDivIndex(gfdTask *pTask, s32 id, s32 sub, s32 type, s32 mode, s32 flags);
 s64 fldNpcReload(gfdTask *result);
 s64 fldNpcSetSuspend(gfdTask *a0, u64 a1);
 s64 fldNpcCtrlRemoveAllResource(fldNpcWork *a0);
@@ -1464,7 +1444,7 @@ void fldNpcRequestUpdate(fldNpcRequest *a0);
 void setupNpcData(fldNpcSet *a0);
 void fldNpcCtrlRemoveResource(gfdTask *id, u32 scriptID);
 gfdItemArray *gfdNavGenerateThread(gfdTask *a0, s32 a1, char a2);
-s64 syncResrcRead(fldNpcResrcWork *a0, s64 *a1);
+s64 syncResrcRead(fldNpcWork *pWork, fldNpcSlot *pSlot);
 s64 fldNpcSetDefMotion(gfdTask *result, u32 a1, u32 a3);
 fldNpcSlot *fldNpcFindById(gfdTask *pTask, u32 id);
 s64 fldNpcSetEmoteAnim(gfdTask *result, u32 a1, u32 a3);
@@ -1560,7 +1540,7 @@ s64 fldFreeWorkDataC(gfdTask *a0) HIDDEN;
 s64 fldFreePakWhenDone(gfdTask *a1) HIDDEN;
 s64 fldTaskFreeWorkData(gfdTask *a0) HIDDEN;
 s64 fldNpcAttachModelDetach(fldNpcResrcSlot *a0);
-s64 fldNpcIconRemove(void *a0, fldNpcSlotState *a1, char a2, char a3, char a4);
+s64 fldNpcIconRemove(fldNpcWork *pWork, fldNpcSlot *pSlot, char a2, char a3, char a4);
 s64 fldNpcUpdateIconFade(gfdTask *a1, f32 a2) HIDDEN;
 s64 fldFieldTaskFreeWorkData(gfdTask *a0) HIDDEN;
 s64 fldNpcCtrlScriptUpdate(gfdTask *id, long double deltaTime) HIDDEN;

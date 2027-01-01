@@ -617,7 +617,7 @@ f32 cmpMiscGetMenuItemRate(s64 a0, u16 a1);
 f32 cmpMiscGetTableCount(s32 a0, u8 a1, u8 a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8, f32 a9);
 f32 cmpMiscGetTableString(s32 a0, u8 a1, u8 a2, u8 a3, f32 a4, f32 a5, f32 a6, f32 a7, long double a8, f32 a9);
 void cmpFlagDraw(cmpMiscParamBlock *a0, gfdTexture *a1);
-void cmpDrawStatusSpr(s32 a0, u32 a1, u8 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+f32 cmpDrawStatusSpr(s32 statusId, u32 color, u8 alpha, f32 x, f32 y, f32 depth, f32 scale, f32 rotate);
 f32 cmpGetStatusSprWidth(s64 statusId);
 s32 cmpMiscGetSkillMask(s64 a1);
 s32 cmpMiscGetPartyList(cmpSlot *a0);

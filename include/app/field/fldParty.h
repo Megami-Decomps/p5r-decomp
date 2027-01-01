@@ -467,6 +467,36 @@ OFFSET_ASSERT(fldPartyAllyUnitView, dungeonParam, 26);
 OFFSET_ASSERT(fldPartyAllyUnitView, unk1c, 28);
 OFFSET_ASSERT(fldPartyAllyUnitView, pPosTable, 1648);
 
+/// Size 0x678.
+typedef struct fldPartyBehindState_tag
+{
+    u8 unk0[1496]; ///< 0x0
+    fldPartyMgr *pMainWork; ///< 0x5D8
+    u8 unk5e0[144]; ///< 0x5E0
+    fldPartyBehindWork *pCurWork; ///< 0x670
+} fldPartyBehindState;
+SIZE_ASSERT(fldPartyBehindState, 1656);
+OFFSET_ASSERT(fldPartyBehindState, unk0, 0);
+OFFSET_ASSERT(fldPartyBehindState, pMainWork, 1496);
+OFFSET_ASSERT(fldPartyBehindState, unk5e0, 1504);
+OFFSET_ASSERT(fldPartyBehindState, pCurWork, 1648);
+
+/// Size 0x158.
+typedef struct fldPartyBehindWork_tag
+{
+    u8 unk0[304]; ///< 0x0
+    _VmathVector3 srcVec; ///< 0x130
+    _VmathVector3 dstVec; ///< 0x140
+    f32 offset; ///< 0x150
+    u8 unk154[4]; ///< 0x154
+} fldPartyBehindWork;
+SIZE_ASSERT(fldPartyBehindWork, 344);
+OFFSET_ASSERT(fldPartyBehindWork, unk0, 0);
+OFFSET_ASSERT(fldPartyBehindWork, srcVec, 304);
+OFFSET_ASSERT(fldPartyBehindWork, dstVec, 320);
+OFFSET_ASSERT(fldPartyBehindWork, offset, 336);
+OFFSET_ASSERT(fldPartyBehindWork, unk154, 340);
+
 /// Size 0x158.
 typedef struct fldPartyCPosState_tag
 {
@@ -2054,7 +2084,9 @@ OFFSET_ASSERT(fldPartySlotUnit, unk678, 1656);
 /// Size 0x141C8.
 typedef struct fldPartyMgr_tag
 {
-    u8 unk0[9840]; ///< 0x0
+    u8 unk0[256]; ///< 0x0
+    gfdTask *pCameraTask; ///< 0x100
+    u8 unk108[9576]; ///< 0x108
     fldUnit_t pcUnit; ///< 0x2670
     u8 unk2d70[2096]; ///< 0x2D70
     fldPartySlotUnit slotUnits[4]; ///< 0x35A0
@@ -2063,6 +2095,8 @@ typedef struct fldPartyMgr_tag
 } fldPartyMgr;
 SIZE_ASSERT(fldPartyMgr, 82376);
 OFFSET_ASSERT(fldPartyMgr, unk0, 0);
+OFFSET_ASSERT(fldPartyMgr, pCameraTask, 256);
+OFFSET_ASSERT(fldPartyMgr, unk108, 264);
 OFFSET_ASSERT(fldPartyMgr, pcUnit, 9840);
 OFFSET_ASSERT(fldPartyMgr, unk2d70, 11632);
 OFFSET_ASSERT(fldPartyMgr, slotUnits, 13728);
@@ -4802,9 +4836,9 @@ s32 coverRun(fldPartyCoverState *a0, f32 deltaTime);
 s32 coverExit(fldPartySlotUnit *pUnit);
 s32 coverTrans(fldPartyTransState *a0);
 s32 behindEntry(fldPartyCoverState *a0);
-s32 behindRun(fldPartyCoverState *a0, f32 deltaTime);
+s32 behindRun(fldPartyBehindState *pState, f32 deltaTime);
 s32 behindExit(fldPartySlotUnit *pUnit);
-s32 behindTrans(fldPartyCoverState *a0);
+s32 behindTrans(fldPartyBehindState *pState);
 s64 fldPartyStartRunEffect(fldPartyRunEffectUnit *a0);
 s32 fldPartyNoopInit(void);
 s64 fldPartyReleaseTask(fldPartyTaskWork *a0);
@@ -4825,7 +4859,7 @@ s32 searchCPos(fldPartyMainWorkView *a0, fldPartyAllyUnitView *a1);
 s32 checkAvoid(s64 a1, fldUnit_t *a2);
 char checkCPosAssign(fldMainWork_t *pWork, fldCPos_t *pCPos);
 s32 fldPartyCheckLockOnEnemyClear(fldMainWork_t *work, fldPartyLockOnParam *a1, _VmathVector3 *a2, _VmathVector3 *a3);
-bool fldPartyCheckRayHit(appResrcUnit *a0, _VmathVector3 *a1, _VmathVector3 *a2);
+bool fldPartyCheckRayHit(appResrcUnit *pRes, _VmathVector3 *pPos, _VmathVector3 *pVec);
 __n128 fldPartyCalcTurnVec(fldMainWork_t *work, _VmathVector3 *a1, f32 a2);
 void fldPartySelectMoveSpd(fldPartyMoveWork *pWork);
 s32 fldPartyFindRepopPos(fldPartyFindEntry *a0, fldPartyAllyUnitView *a1);

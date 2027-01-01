@@ -396,7 +396,7 @@ s32 shdPersonaLvUpChkEnd(void)
     if (pTask != NULL)
     {
         shdPersonaLvUpTaskWork *pWork = (shdPersonaLvUpTaskWork *)pTask->workData;
-        return pWork->unk0[0] & 1;
+        return pWork->endFlags & 1;
     }
     return 1;
 }
