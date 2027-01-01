@@ -32,7 +32,7 @@ bool btl::boss::LOKI::IsReady()
     if (m_pEffectTail && !gfwEffectIsReady((gfw::Effect *)m_pEffectTail)) {
         return false;
     }
-    return btlBossIsActive();
+    return btlBossIsActive(this);
 }
 
 #else

@@ -18,7 +18,7 @@ bool btl::boss::COUNCIL0::IsReady()
     if (pEffect && !gfwEffectIsReady(pEffect)) {
         return false;
     }
-    return btlBossIsActive();
+    return btlBossIsActive(this);
 }
 
 #else

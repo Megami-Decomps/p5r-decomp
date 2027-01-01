@@ -17,7 +17,7 @@ void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
 
     if ((edges & 0xF) != 0)
     {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->unk1d74 + updateNum);
         pRec->tileX = pCell->tileX;
         updateNum++;
         pRec->mode = 0;
@@ -25,7 +25,7 @@ void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
     }
     if ((edges & 0xF0) != 0)
     {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->unk1d74 + updateNum);
         pRec->tileX = pCell->tileX;
         pRec->flags = pCell->tileY;
         updateNum++;
@@ -33,7 +33,7 @@ void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
     }
     if ((edges & 0xF00) != 0)
     {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->unk1d74 + updateNum);
         pRec->tileX = pCell->tileX;
         pRec->flags = pCell->tileY;
         updateNum++;
@@ -41,7 +41,7 @@ void fldDngCellUpdate(fldDngCellGrid *pGrid, fldDngCellRec *pCell)
     }
     if ((edges & 0xF000) != 0)
     {
-        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->pad_1d74 + updateNum);
+        fldDngPosRec *pRec = (fldDngPosRec *)((s32 *)pGrid->unk1d74 + updateNum);
         pRec->tileX = pCell->tileX;
         pRec->flags = pCell->tileY;
         updateNum++;
