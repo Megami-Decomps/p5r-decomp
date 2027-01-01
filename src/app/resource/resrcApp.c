@@ -1974,7 +1974,7 @@ INCLUDE_ASM(appResrcFieldSetNodeTransform);
 INCLUDE_ASM(appResrcScriptExec);
 bool appResrcScriptCheckExec(resrcTaskWork *pWork)
 {
-    return (u32)((u64)pWork->resId >> 58) - 25 <= 1 && *(s64 *)&pWork->objectData[744] != 0;
+    return (u32)((u64)pWork->resId >> 58) - 25 <= 1 && pWork->pScript != 0;
 }
 
 bool appResrcFieldCheckScriptExec(resrcTaskWork *pWork)

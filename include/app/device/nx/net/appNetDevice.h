@@ -7,7 +7,9 @@
 class appNetDevice
 {
 public:
-    u8 m_unk8[3136]; ///< 0x8
+    u8 unk0[4]; ///< 0x8
+    s32 m_bReset; ///< 0xC
+    u8 m_unk10[3128]; ///< 0x10
     s64 m_pBackEnd; ///< 0xC48
     s64 m_pSession; ///< 0xC50
     s64 m_pCallback; ///< 0xC58
@@ -79,7 +81,9 @@ public:
     appNetDevice();
 };
 SIZE_ASSERT(appNetDevice, 3240);
-OFFSET_ASSERT(appNetDevice, m_unk8, 8);
+OFFSET_ASSERT(appNetDevice, unk0, 8);
+OFFSET_ASSERT(appNetDevice, m_bReset, 12);
+OFFSET_ASSERT(appNetDevice, m_unk10, 16);
 OFFSET_ASSERT(appNetDevice, m_pBackEnd, 3144);
 OFFSET_ASSERT(appNetDevice, m_pSession, 3152);
 OFFSET_ASSERT(appNetDevice, m_pCallback, 3160);

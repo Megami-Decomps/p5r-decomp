@@ -1,6 +1,5 @@
 # function, access, cast type of each placeholder member cast the placeholder-cast rule only warns on
 _ZN12appNetDevice8HasErrorEv	appNetDevice::m_ErrorVariant[3]	nn::err::ErrorResultVariant *
-_ZN12appNetDevice8SetResetEv	appNetDevice::m_unk8[4]	s32 *
 _ZN2hh6needle10ResetStateEP25needleDevice11Context_tag	needleDevice11Context::unk24[4]	needleDevice11StateBlock *
 _ZN2hh6needle11StartThreadEP22needleThreadHandle_tag	needleThreadHandle::unk0[8]	nn::os::ThreadType *
 _ZN2hh6needle13InitAllocatorEP23needleAllocatorInit_tag	needleAllocatorInit::unk2638[88]	u64 *
@@ -40,7 +39,6 @@ _ZNK3btl5event19CutsceneCmd_BCDPlay7IsReadyEv	btl::event::CutsceneCmdPackage::m_
 appKeyHelpWorkInit	appKeyHelpWork_t::unk0	u32 *
 appResrcFieldUpdateObb	appResrcObbNode::bounds	gfdBoundingBox *
 appResrcFieldUpdateObb	appResrcObbNode::bounds[32]	collisOBB_t *
-appResrcScriptCheckExec	resrcTaskWork::objectData[744]	s64 *
 appResrcSetArg	?[1].unk158	appResrcSetArgSrc *
 btlCameraShakeStart	btlCameraShake::pState	u64 *
 btlFormationInit	btl::Formation::field_8	u32 *
@@ -147,12 +145,10 @@ gfdEPLCameraCreate	?[i].unk10[16]	s32 *
 gfdEPLParticleUpdateBehaviorA	gfdEPLBehaviorResource::unk1a8	gfdCurve4 *
 gfdEPLPolygonBoardCreate	?[i].unk10[16]	s32 *
 icnManagerCreateTask	gfdTask_tag_48_t::unk1ac	s32 *
-itfChatDrawCallEvent	itfChatDrawState::unk1e4[548]	s32 *
 itfChatEffectSetParam	itfChatItemParam::unk3c	u64 *
 itfChatProc	list_getParentList_ret_t::unk15[3]	itfMesLineSet *
 itfChatUpdateEffect	itfChatItemPlayback::unk38[4]	f32 *
 itfMsgSelectTimeBarDraw	?[40].unkb0[56]	itfGreetingSprite *
-normalSyncUpdate	fldEnemyEncountStartWork::unkd0[128]	_VmathVector3 *
 shdPersonaSkillSelectSeqEnd	gfdTask_tag_48_t_18_t_48_t::unk0[292]	shdPersonaCheckFlagHolder *
 shdPersonaStatusChkSklEffect	shdPersonaStatusTaskWork::unk68[188]	shdSkillSelectWork *
 shdPersonaStatusSetAddParams	shdPersonaStatusTaskWork::unk3d[3]	u16 *

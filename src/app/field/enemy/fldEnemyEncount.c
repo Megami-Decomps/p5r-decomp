@@ -163,7 +163,7 @@ void normalSyncUpdate(fldEnemyEncountStartWork *pWork, f32 deltaTime)
 {
     fldLocalPCWork *pPC = (fldLocalPCWork *)pWork->hParent->workData;
     fldUnit_t *pPCUnit = (fldUnit_t *)&pPC->unit;
-    fldUnitSetForcePosition(pWork->pUnit, (_VmathVector3 *)&pWork->unkd0[128]);
+    fldUnitSetForcePosition(pWork->pUnit, &pWork->pos);
     fldUnitSetStateFlushImd(pPCUnit, 29);
     pWork->state = 15;
 }

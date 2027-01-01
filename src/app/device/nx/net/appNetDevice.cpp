@@ -34,7 +34,7 @@ INCLUDE_ASM(_ZN12appNetDevice9IsStoppedEv);
 INCLUDE_ASM(_ZN12appNetDevice11IsSuspendedEv);
 s32 appNetDevice::SetReset()
 {
-    *reinterpret_cast<s32 *>(&m_unk8[4]) = 1;
+    m_bReset = 1;
     return 0;
 }
 
@@ -126,12 +126,12 @@ INCLUDE_ASM(nxNetHeapFree);
 INCLUDE_ASM(nxNetLoginNgs);
 s64 appNetDevice::GetSaveData()
 {
-    return (s64)&m_unk8[48];
+    return (s64)&m_unk10[40];
 }
 
 s64 appNetDevice::GetSaveBuffer()
 {
-    return (s64)&m_unk8[56];
+    return (s64)&m_unk10[48];
 }
 
 void nxNetButtonGuideUpdate(void)

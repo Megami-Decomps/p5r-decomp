@@ -152,7 +152,7 @@ s32 itfChatDrawCallEvent(u32 event)
     if (pTask)
     {
         itfChatDrawState *pState = (itfChatDrawState *)pTask->workData;
-        s32 *pCount = (s32 *)&pState->unk1e4[0x224];
+        s32 *pCount = &pState->itemCount;
         s32 *pStep = (s32 *)&pState->rotDeg + 1;
 
         switch (event)

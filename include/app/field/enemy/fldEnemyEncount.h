@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 #include "app/field/fldFSM.h"
 
 /// Size 0x50.
@@ -876,7 +877,9 @@ typedef struct fldEnemyEncountStartWork_tag
     u8 unkb0[16]; ///< 0xB0
     gfdTask *pEPLRefer; ///< 0xC0
     gfdTask *pEPLTask; ///< 0xC8
-    u8 unkd0[304]; ///< 0xD0
+    u8 unkd0[128]; ///< 0xD0
+    _VmathVector3 pos; ///< 0x150
+    u8 unk160[160]; ///< 0x160
     fldUnit_t *pUnit; ///< 0x200
     s16 flags; ///< 0x208
     s16 state; ///< 0x20A
@@ -906,6 +909,8 @@ OFFSET_ASSERT(fldEnemyEncountStartWork, unkb0, 176);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pEPLRefer, 192);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pEPLTask, 200);
 OFFSET_ASSERT(fldEnemyEncountStartWork, unkd0, 208);
+OFFSET_ASSERT(fldEnemyEncountStartWork, pos, 336);
+OFFSET_ASSERT(fldEnemyEncountStartWork, unk160, 352);
 OFFSET_ASSERT(fldEnemyEncountStartWork, pUnit, 512);
 OFFSET_ASSERT(fldEnemyEncountStartWork, flags, 520);
 OFFSET_ASSERT(fldEnemyEncountStartWork, state, 522);

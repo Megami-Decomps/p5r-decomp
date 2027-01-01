@@ -2995,14 +2995,19 @@ OFFSET_ASSERT(resrcFieldWork, pSndMan, 5864);
 typedef struct resrcTaskWork_tag
 {
     s64 resId; ///< 0x0
-    u8 objectData[760]; ///< 0x8
+    u8 unk8[744]; ///< 0x8
+    s64 pScript; ///< 0x2F0
+    u8 unk2f8[8]; ///< 0x2F8
     u8 execBusy; ///< 0x300
-    u8 pad_301[7]; ///< 0x301
+    u8 unk301[7]; ///< 0x301
 } resrcTaskWork;
 SIZE_ASSERT(resrcTaskWork, 776);
 OFFSET_ASSERT(resrcTaskWork, resId, 0);
-OFFSET_ASSERT(resrcTaskWork, objectData, 8);
+OFFSET_ASSERT(resrcTaskWork, unk8, 8);
+OFFSET_ASSERT(resrcTaskWork, pScript, 752);
+OFFSET_ASSERT(resrcTaskWork, unk2f8, 760);
 OFFSET_ASSERT(resrcTaskWork, execBusy, 768);
+OFFSET_ASSERT(resrcTaskWork, unk301, 769);
 
 #ifdef __cplusplus
 extern "C" {

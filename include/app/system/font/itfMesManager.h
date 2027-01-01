@@ -143,7 +143,9 @@ typedef struct itfChatDrawState_tag
     s32 mode; ///< 0x1D8
     u8 unk1dc[4]; ///< 0x1DC
     f32 delay; ///< 0x1E0
-    u8 unk1e4[556]; ///< 0x1E4
+    u8 unk1e4[548]; ///< 0x1E4
+    s32 itemCount; ///< 0x408
+    u8 unk40c[4]; ///< 0x40C
     f32 posX; ///< 0x410
     f32 posY; ///< 0x414
     f32 rotDeg; ///< 0x418
@@ -183,6 +185,8 @@ OFFSET_ASSERT(itfChatDrawState, mode, 472);
 OFFSET_ASSERT(itfChatDrawState, unk1dc, 476);
 OFFSET_ASSERT(itfChatDrawState, delay, 480);
 OFFSET_ASSERT(itfChatDrawState, unk1e4, 484);
+OFFSET_ASSERT(itfChatDrawState, itemCount, 1032);
+OFFSET_ASSERT(itfChatDrawState, unk40c, 1036);
 OFFSET_ASSERT(itfChatDrawState, posX, 1040);
 OFFSET_ASSERT(itfChatDrawState, posY, 1044);
 OFFSET_ASSERT(itfChatDrawState, rotDeg, 1048);
