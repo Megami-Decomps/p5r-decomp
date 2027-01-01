@@ -18,7 +18,25 @@
 #include "app/field/fldCamera.h"
 #include "app/field/fldHit.h"
 
-INCLUDE_ASM(fldPartyInfoInit);
+void fldPartyInfoInit(fldPtyInfo_t *pPtyInfo, appResrcUnit *pRes, u32 uid, void *pData)
+{
+    fldPartyCoverTarget *pCoverTarget;
+
+    gfdDevMemSetZero(pPtyInfo, 0x680);
+    fldUnitInit((fldUnit_t *)pPtyInfo, pRes, 1, pRes->resId >> 20, uid, 4, pData);
+    fldUnitAttachScene((fldUnit_t *)pPtyInfo);
+    fldUnitSetFlag((fldUnit_t *)pPtyInfo, 0x1020);
+    fldUnitSetBlink((fldUnit_t *)pPtyInfo, 1);
+    fldUnitSetRollEnable((fldUnitData *)pPtyInfo, 1);
+    fldUnitSetPersonalWait((fldUnitData *)pPtyInfo, 1);
+    fldCullingReset(pRes);
+    pPtyInfo->slot = -1;
+    pCoverTarget = (fldPartyCoverTarget *)gfdMemCalloc(1, 400);
+    pPtyInfo->pCoverTarget = pCoverTarget;
+    pCoverTarget->randVal = fldMiscGetRandom(10) + 10;
+    fldFSMInit(&pPtyInfo->fsm, &fldPartyFsmTable, 18, pPtyInfo);
+    fldFSMSetState(&pPtyInfo->fsm, 3);
+}
 void fldPartyInfoRelease(fldPtyInfo_t *pPtyInfo)
 {
     if (fldLocalCheckTaskRun(pPtyInfo->pTask, pPtyInfo->taskId) & 1)

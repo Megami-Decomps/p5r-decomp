@@ -871,6 +871,18 @@ OFFSET_ASSERT(fldPartyCoverState, pMainWork, 1496);
 OFFSET_ASSERT(fldPartyCoverState, unk5e0, 1504);
 OFFSET_ASSERT(fldPartyCoverState, pCurWork, 1648);
 
+/// Size 0x190.
+typedef struct fldPartyCoverTarget_tag
+{
+    u8 unk0[200]; ///< 0x0
+    s32 randVal; ///< 0xC8
+    u8 unkcc[196]; ///< 0xCC
+} fldPartyCoverTarget;
+SIZE_ASSERT(fldPartyCoverTarget, 400);
+OFFSET_ASSERT(fldPartyCoverTarget, unk0, 0);
+OFFSET_ASSERT(fldPartyCoverTarget, randVal, 200);
+OFFSET_ASSERT(fldPartyCoverTarget, unkcc, 204);
+
 /// Size 0x170.
 typedef struct fldPartyCoverTransData_tag
 {
@@ -2890,7 +2902,7 @@ typedef struct fldPtyInfo_tag
     s64 taskId; ///< 0x630
     gfdTask *pTask; ///< 0x638
     fldFSM_t fsm; ///< 0x640
-    void *pCoverTarget; ///< 0x670
+    fldPartyCoverTarget *pCoverTarget; ///< 0x670
 } fldPtyInfo_t;
 SIZE_ASSERT(fldPtyInfo_t, 1656);
 OFFSET_ASSERT(fldPtyInfo_t, pRes, 0);
