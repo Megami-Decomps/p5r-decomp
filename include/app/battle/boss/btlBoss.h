@@ -7,7 +7,7 @@
 
 extern "C" {
 void btlBossPlayEventSe(s64 a0, btlResidentDataBossParam *a1);
-bool btlBossIsActive(void);
+bool btlBossIsActive(btl::Boss *pBoss);
 bool btlIsUnitEnemyFlagClear(s64 a0, s64 a1, btlBossActionData *a2);
 bool btlIsFlagUnset(s64 a1, btlActor *a2);
 s64 btlBossProsecutorIsEnemyEncounter(s64 a0, btlBossProsecutorEncountTable *a1, btlBossProsecutorUpdateWork *a2);

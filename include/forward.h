@@ -10462,6 +10462,7 @@ typedef struct fldMainResTasks_tag fldMainResTasks;
 typedef struct fldMainSetVectorsTask_tag fldMainSetVectorsTask;
 typedef struct fldMainSummonExitTask_tag fldMainSummonExitTask;
 typedef struct fldMainSummonExitWork_tag fldMainSummonExitWork;
+typedef struct fldMainSummonSlot_tag fldMainSummonSlot;
 typedef struct fldMainUnitArea_tag fldMainUnitArea;
 typedef struct fldMainUpdateCountInfo_tag fldMainUpdateCountInfo;
 typedef struct fldMainWorkDngItem_tag fldMainWorkDngItem;

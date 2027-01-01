@@ -328,7 +328,7 @@ extern "C" {
 #endif
 s64 fldCrowdUnitEffectUpdate(fldCrossFadeTask *a0) HIDDEN;
 s64 fldCrowdCtrlTaskFree(gfdTask *a0) HIDDEN;
-void fldCrowdUnitSetEnable(fldResrcRecord_t *a0, char a1);
+void fldCrowdUnitSetEnable(fldResrcRecord_t *pRecord, bool bEnable);
 bool fldCrowdUnitIsActive(fldResrcRecord_t *a0);
 s64 fldHitGetFrame(fldHitFrame *a0);
 void fldCrowdUnitSetAttached(fldResrcRecord_t *pRecord, bool bAttach);

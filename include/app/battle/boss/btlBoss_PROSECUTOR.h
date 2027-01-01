@@ -68,7 +68,7 @@ public:
     virtual void Order(btl::Package *pkg, btl::Action *pAction);
     virtual void CalcEfficacy(btl::CalcEfficacyResult *pResult, btl::Package *pkg, btl::Action *pAction);
     virtual s64 vf135();
-    virtual s32 Load(btl::Package *a0);
+    virtual s32 Load(btl::Package *pPackage);
     bool IsReady();
     virtual void OnReset();
     void PhaseBeginning(btlBossProsecutorPhaseBegin *a0);

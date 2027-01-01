@@ -493,7 +493,7 @@ typedef struct fldEnemySlot_tag
     s16 flags; ///< 0x5FC
     u8 unk5fe[58]; ///< 0x5FE
     fldFSM_t fsm; ///< 0x638
-    s64 pCtrl; ///< 0x668
+    fldEmyBaseSummon *pCtrl; ///< 0x668
 } fldEnemySlot;
 SIZE_ASSERT(fldEnemySlot, 1648);
 OFFSET_ASSERT(fldEnemySlot, unk0, 0);

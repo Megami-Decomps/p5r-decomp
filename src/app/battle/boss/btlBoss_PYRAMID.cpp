@@ -22,19 +22,13 @@ s32 btl::boss::PYRAMID::Load(btl::Package *pPackage)
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID4LoadEPNS_7PackageE);
 #endif
 
-#ifdef NON_MATCHING
-// 13/15 words differ
-s64 btl::boss::PYRAMID::IsReady() const
+bool btl::boss::PYRAMID::IsReady() const
 {
     if (!m_spFloatingPath.m_p->IsReady()) {
         return false;
     }
-    return btlBossIsActive();
+    return btlBossIsActive(const_cast<btl::boss::PYRAMID *>(this));
 }
-
-#else
-INCLUDE_ASM(_ZNK3btl4boss7PYRAMID7IsReadyEv);
-#endif
 
 INCLUDE_ASM(_ZN3btl4boss7PYRAMID10InitializeEPNS_7PackageE);
 #ifdef NON_MATCHING

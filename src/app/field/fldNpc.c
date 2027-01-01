@@ -315,7 +315,40 @@ INCLUDE_ASM(fldNpcSetupMesh);
 INCLUDE_ASM(fldNpcSetEnable);
 INCLUDE_ASM(fldNpcCheckResrcReady);
 INCLUDE_ASM(fldNpcGetExistValue);
-INCLUDE_ASM(fldNpcCheckGroupBit);
+bool fldNpcCheckGroupBit(gfdTask *pTask, u32 npcId)
+{
+    if (pTask == NULL)
+    {
+        return false;
+    }
+    fldNpcGroupWork *pGroup = (fldNpcGroupWork *)pTask->workData;
+    s32 i;
+    for (i = 0; i < pGroup->num; i++)
+    {
+        if ((u16)pGroup->pEntry[i].npcId == npcId)
+        {
+            break;
+        }
+    }
+    if (i >= pGroup->num)
+    {
+        return datGlobalGetNpcBit(npcId);
+    }
+    s32 id = pGroup->pEntry[i].id;
+    if (id < 1)
+    {
+        return datGlobalGetNpcBit(npcId);
+    }
+    for (s32 j = 0; j < pGroup->num; j++)
+    {
+        fldNpcGroupEntry *pEntry = &pGroup->pEntry[j];
+        if (pEntry->id == id && datGlobalGetNpcBit((u16)pEntry->npcId))
+        {
+            return true;
+        }
+    }
+    return false;
+}
 INCLUDE_ASM(fldNpcCtrlGetResrcFromFbnID);
 INCLUDE_ASM(fldNpcFbnIdToNpcId);
 INCLUDE_ASM(fldNpcSearchByModelId);

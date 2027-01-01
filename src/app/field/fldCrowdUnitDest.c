@@ -9,7 +9,47 @@
 
 INCLUDE_ASM(fldCrowdUnitEffectUpdate);
 INCLUDE_ASM(fldCrowdCtrlTaskFree);
-INCLUDE_ASM(fldCrowdUnitSetEnable);
+void fldCrowdUnitSetEnable(fldResrcRecord_t *pRecord, bool bEnable)
+{
+    if (pRecord != NULL)
+    {
+        fldCrowdCtrlState *pState = pRecord->pEntry;
+        u32 step = pState->playStep;
+        if (bEnable)
+        {
+            if (step <= 4)
+            {
+                pState->enableOn = 1;
+                pState->enableDone = 1;
+                return;
+            }
+            if ((pState->flags & 8) != 0)
+            {
+                pState->flags |= 0x10;
+                return;
+            }
+            if (step != 6)
+            {
+                pState->mode = step;
+                pState->playStep = 6;
+            }
+        }
+        else
+        {
+            if (step <= 4)
+            {
+                pState->enableOn = 0;
+                pState->enableDone = 1;
+                return;
+            }
+            pState->flags &= ~0x10;
+            if (step == 6)
+            {
+                pState->playStep = pState->mode;
+            }
+        }
+    }
+}
 bool fldCrowdUnitIsActive(fldResrcRecord_t *pRecord)
 {
     return pRecord->pEntry->playStep > 4;

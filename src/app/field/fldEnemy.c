@@ -548,7 +548,28 @@ void fldEnemyDispatchData(fldEnemyCtrl *pCtrl, f32 dt)
 }
 
 
-INCLUDE_ASM(fldEnemySetSummon);
+void fldEnemySetSummon(gfdTask *pTask, fldEnemySlot *pSlot)
+{
+    fldMainWork_t *pWork = (fldMainWork_t *)pTask->workData;
+    s32 index = fldEmyMiscGetInfoIndex(pWork, (fldEmyInfo_t *)pSlot);
+    fldEmyLayout_t *pLayout = &pWork->summon[index].layout;
+    s32 packNo = fldLocalGetEncountPackNo((fldMainWork_t *)pWork->resource.tasks.pFieldTask->workData);
+    s32 encountId = fldLocalGetEncountID(packNo, (u16)pLayout->moveType);
+    fldEnemyEncountSet(encountId, pLayout, encountId);
+    pLayout->flag = 0;
+    pLayout->type &= 0xFFE3;
+    pLayout->ctrlData.h[0] = fldLocalGetSummonRandom((u16)pLayout->mdlNo);
+    pLayout->type &= ~2;
+    fldLocalEnemyInfoSetup(pWork, index);
+    fldUnitAttachScene((fldUnit_t *)pSlot);
+    fldEmyMiscSetModelAlpha((fldUnit_t *)pSlot, 0);
+    if (fadeUpdateStep() == 4)
+    {
+        fldEmyBaseSetSummonFlag(pSlot->pCtrl);
+    }
+    fldFSMSetState(&pSlot->fsm, 11);
+    pSlot->flags |= 2;
+}
 INCLUDE_ASM(fldEnemyResetEncount);
 void fldEnemySetSummonLife(fldEnemyObject *pEnemy, f32 life)
 {

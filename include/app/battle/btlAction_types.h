@@ -6362,8 +6362,8 @@ public:
     s32 m_StartRound; ///< 0x2C
 
     virtual ~Boss();
-    virtual void vf2();
-    virtual s64 vf3();
+    virtual s32 vf2();
+    virtual bool vf3();
     virtual s64 vf4();
     virtual void Initialize(btl::Package *pkg);
     virtual s32 SortOrder(btl::Package *a0);
@@ -6377,8 +6377,8 @@ public:
     virtual void PhaseBeginning(btl::Package *a0);
     virtual s64 vf15();
     virtual void UpdateTranslate(btlBoss_BANKNodePackage *a0);
-    virtual s32 Load(btl::Package *a0);
-    virtual s64 IsReady() const;
+    virtual s32 Load(btl::Package *pPackage);
+    virtual bool IsReady() const;
     virtual void Update(btl::Package *a0, f32 a1);
     virtual s64 OnDamageCalc(btlBossSaeDamageArg *a0, btlBossSaeDamageArg2 *a1, btl::action::Participate *a2);
     virtual s64 vf21();
@@ -8255,8 +8255,8 @@ public:
     virtual s32 Clear();
     virtual bool IsCutinAllowed();
     virtual bool IsFlagUnset(btlActor *a0);
-    virtual s32 Load(btl::Package *a0);
-    virtual s64 IsReady() const;
+    virtual s32 Load(btl::Package *pPackage);
+    virtual bool IsReady() const;
     void PhaseBeginning(btlBossPYRAMIDPackagePhase *a0);
     s64 SortOrder(s64 a0, s64 a1);
     s64 ActionAIStart(btl::Package *a0, btlBossPYRAMIDPhaseUpdateWork *a1);

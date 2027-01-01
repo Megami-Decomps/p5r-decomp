@@ -44,7 +44,7 @@ s64 fldLocalGetEncountEnemyIdFiltered(u32 a0, void *a1, char a2, s32 *a3);
 s64 fldLocalGetSymbolModelNoFromArg(fldLocalMapKey *a0, s32 a1);
 s64 fldLocalGetSymbolModelNo(s64 a1, s64 a2, s64 a3);
 s32 fldEnemyGetKindIndex(s64 a1);
-s64 fldLocalGetSummonRandom(void);
+s64 fldLocalGetSummonRandom(u16 mdlNo);
 u32 fldLocalGetDataValue(u16 id);
 s64 fldLocalSetEnemyLayout(fldMainWork_t *a0);
 s32 fldLocalApplyEnemyBlock(fldMainWork_t *a1);

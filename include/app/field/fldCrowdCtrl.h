@@ -43,7 +43,9 @@ typedef struct PACKED fldCrowdCtrlState_tag
     s32 subPhase; ///< 0x28
     u8 unk2c[12]; ///< 0x2C
     s64 lastId; ///< 0x38
-    u8 unk40[8]; ///< 0x40
+    u8 enableOn; ///< 0x40
+    u8 unk41[3]; ///< 0x41
+    s32 enableDone; ///< 0x44
     fldCrowdManagerWork *pOwner; ///< 0x48
     s64 pLayoutSource; ///< 0x50
     s32 layoutState; ///< 0x58
@@ -143,7 +145,9 @@ OFFSET_ASSERT(fldCrowdCtrlState, phase, 36);
 OFFSET_ASSERT(fldCrowdCtrlState, subPhase, 40);
 OFFSET_ASSERT(fldCrowdCtrlState, unk2c, 44);
 OFFSET_ASSERT(fldCrowdCtrlState, lastId, 56);
-OFFSET_ASSERT(fldCrowdCtrlState, unk40, 64);
+OFFSET_ASSERT(fldCrowdCtrlState, enableOn, 64);
+OFFSET_ASSERT(fldCrowdCtrlState, unk41, 65);
+OFFSET_ASSERT(fldCrowdCtrlState, enableDone, 68);
 OFFSET_ASSERT(fldCrowdCtrlState, pOwner, 72);
 OFFSET_ASSERT(fldCrowdCtrlState, pLayoutSource, 80);
 OFFSET_ASSERT(fldCrowdCtrlState, layoutState, 88);

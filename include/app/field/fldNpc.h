@@ -479,7 +479,7 @@ typedef struct fldNpcGroupWork_tag
     u8 unk0[136]; ///< 0x0
     s32 num; ///< 0x88
     u8 unk8c[36]; ///< 0x8C
-    s64 pEntry; ///< 0xB0
+    fldNpcGroupEntry *pEntry; ///< 0xB0
 } fldNpcGroupWork;
 SIZE_ASSERT(fldNpcGroupWork, 184);
 OFFSET_ASSERT(fldNpcGroupWork, unk0, 0);

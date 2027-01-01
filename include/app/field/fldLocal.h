@@ -1380,6 +1380,16 @@ SIZE_ASSERT(fldMainResTasks, 16);
 OFFSET_ASSERT(fldMainResTasks, pFieldTask, 0);
 OFFSET_ASSERT(fldMainResTasks, pCameraTask, 8);
 
+/// Size 0x40.
+typedef struct fldMainSummonSlot_tag
+{
+    fldEmyLayout_t layout; ///< 0x0
+    u8 unk3c[4]; ///< 0x3C
+} fldMainSummonSlot;
+SIZE_ASSERT(fldMainSummonSlot, 64);
+OFFSET_ASSERT(fldMainSummonSlot, layout, 0);
+OFFSET_ASSERT(fldMainSummonSlot, unk3c, 60);
+
 /// Size 0x4B00.
 typedef struct fldMainUnitArea_tag
 {
@@ -1543,7 +1553,9 @@ typedef struct fldMainWork_tag
     u8 unk10254[9588]; ///< 0x10254
     u16 emyEncFlags; ///< 0x127C8
     u16 clear127ca; ///< 0x127CA
-    u8 unk127cc[6644]; ///< 0x127CC
+    u8 unk127cc[20]; ///< 0x127CC
+    fldMainSummonSlot summon[103]; ///< 0x127E0
+    u8 unk141a0[32]; ///< 0x141A0
     s32 unitNum; ///< 0x141C0
     u8 unk141c4[12]; ///< 0x141C4
     fldUnit_t *units[266]; ///< 0x141D0
@@ -1641,6 +1653,8 @@ OFFSET_ASSERT(fldMainWork_t, unk10254, 66132);
 OFFSET_ASSERT(fldMainWork_t, emyEncFlags, 75720);
 OFFSET_ASSERT(fldMainWork_t, clear127ca, 75722);
 OFFSET_ASSERT(fldMainWork_t, unk127cc, 75724);
+OFFSET_ASSERT(fldMainWork_t, summon, 75744);
+OFFSET_ASSERT(fldMainWork_t, unk141a0, 82336);
 OFFSET_ASSERT(fldMainWork_t, unitNum, 82368);
 OFFSET_ASSERT(fldMainWork_t, unk141c4, 82372);
 OFFSET_ASSERT(fldMainWork_t, units, 82384);

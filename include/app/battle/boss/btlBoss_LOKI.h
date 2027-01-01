@@ -42,7 +42,7 @@ public:
     virtual void CreateFormationFilename(btl::Package *pkg);
     virtual gfw::SmartPointer<gfw::Effect> GetLoopEffectList(btlBossActionData *a0, u64 *a1);
     virtual gfw::SmartPointer<gfw::Effect> GetLoopEffectListB(btlBossActionData *a0, u64 *a1);
-    virtual s32 Load(btl::Package *a0);
+    virtual s32 Load(btl::Package *pPackage);
     bool IsReady();
     s64 SortOrder(btl::Package *a0, btlBossUnitList *a1);
     void PhaseBeginning();
