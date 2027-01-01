@@ -4615,7 +4615,28 @@ INCLUDE_ASM(fldScript_FLD_REQ_SCN_CHANGE);
 
 INCLUDE_ASM(fldScript_FLD_SYNC_SCN_CHANGE);
 INCLUDE_ASM(fldScript_FLD_REQ_NEXT_SCN_FADE);
-INCLUDE_ASM(fldScript_FLD_HIT_SET_TYPE);
+s32 fldScript_FLD_HIT_SET_TYPE(void)
+{
+    s32 index = scrGetIntPara(0);
+    u8 type = scrGetIntPara(1);
+    u16 nameid = scrGetIntPara(2);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptHitWork *pHit = (fldScriptHitWork *)pWork->resource.hit.pHitWork;
+
+        if (pHit != NULL)
+        {
+            if (((u64)pHit->kindTag >> 58) == 11)
+            {
+                fldHitTableOverrideType(pHit->pHitTable, index, type, nameid);
+            }
+        }
+    }
+    return 1;
+}
+
 s32 fldScript_FLD_HIT_RESET_TYPE(void)
 {
     s32 type = scrGetIntPara(0);
@@ -4635,9 +4656,75 @@ s32 fldScript_FLD_HIT_RESET_TYPE(void)
     }
     return 1;
 }
-INCLUDE_ASM(fldScript_FLD_HIT_GET_TYPE);
-INCLUDE_ASM(fldScript_FLD_HIT_GET_NAMEID);
-INCLUDE_ASM(fldScript_FLD_SOBJHIT_SET_TYPE);
+
+s32 fldScript_FLD_HIT_GET_TYPE(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptHitWork *pHit = (fldScriptHitWork *)pWork->resource.hit.pHitWork;
+        s32 value;
+
+        if (pHit != NULL && ((u64)pHit->kindTag >> 58) == 11)
+        {
+            value = fldHitTableGetType(pHit->pHitTable, index);
+        }
+        else
+        {
+            value = -1;
+        }
+        scrSetIntReturnValue(value);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_HIT_GET_NAMEID(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptHitWork *pHit = (fldScriptHitWork *)pWork->resource.hit.pHitWork;
+        s32 value;
+
+        if (pHit != NULL && ((u64)pHit->kindTag >> 58) == 11)
+        {
+            value = fldHitTableGetNameID(pHit->pHitTable, index);
+        }
+        else
+        {
+            value = -1;
+        }
+        scrSetIntReturnValue(value);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_SOBJHIT_SET_TYPE(void)
+{
+    s32 index = scrGetIntPara(0);
+    u8 type = scrGetIntPara(1);
+    u16 nameid = scrGetIntPara(2);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptSobjHitWork *pHit = (fldScriptSobjHitWork *)pWork->resource.hit.pHitWork;
+
+        if (pHit != NULL)
+        {
+            if (((u64)pHit->hitHead >> 58) == 11)
+            {
+                fldHitTableOverrideType(pHit->pHitTable, index, type, nameid);
+            }
+        }
+    }
+    return 1;
+}
+
 s32 fldScript_FLD_SOBJHIT_RESET_TYPE(void)
 {
     s32 type = scrGetIntPara(0);
@@ -4657,8 +4744,53 @@ s32 fldScript_FLD_SOBJHIT_RESET_TYPE(void)
     }
     return 1;
 }
-INCLUDE_ASM(fldScript_FLD_SOBJHIT_GET_TYPE);
-INCLUDE_ASM(fldScript_FLD_SOBJHIT_GET_NAMEID);
+
+s32 fldScript_FLD_SOBJHIT_GET_TYPE(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptSobjHitWork *pHit = (fldScriptSobjHitWork *)pWork->resource.hit.pHitWork;
+        s32 value;
+
+        if (pHit != NULL && ((u64)pHit->hitHead >> 58) == 11)
+        {
+            value = fldHitTableGetType(pHit->pHitTable, index);
+        }
+        else
+        {
+            value = -1;
+        }
+        scrSetIntReturnValue(value);
+    }
+    return 1;
+}
+
+s32 fldScript_FLD_SOBJHIT_GET_NAMEID(void)
+{
+    s32 index = scrGetIntPara(0);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldScriptSobjHitWork *pHit = (fldScriptSobjHitWork *)pWork->resource.hit.pHitWork;
+        s32 value;
+
+        if (pHit != NULL && ((u64)pHit->hitHead >> 58) == 11)
+        {
+            value = fldHitTableGetNameID(pHit->pHitTable, index);
+        }
+        else
+        {
+            value = -1;
+        }
+        scrSetIntReturnValue(value);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_HIT_ADD_ICON);
 INCLUDE_ASM(fldScript_FLD_ACTHIT_SET_ICON_NG);
 INCLUDE_ASM(fldScript_FLD_SET_LOOK_AT_POS);

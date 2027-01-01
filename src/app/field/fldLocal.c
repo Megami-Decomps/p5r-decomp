@@ -732,6 +732,7 @@ void fldLocalSetDungeonBlurPower(fldMainWork_t *pWork, f32 power)
         fldDngFilterSetDefaultAlpha(pFilter, (s32)(level * power + 0.0f));
     }
 }
+
 void fldLocalSetVisible(fldMainWork_t *pWork, char bVisible)
 {
     fldLocalPanelHolder *pHolder = (fldLocalPanelHolder *)pWork;
@@ -882,6 +883,7 @@ void fldLocalSetCenterPos(fldMainWork_t *pWork, fldLocalPos *pPos, fldLocalRot *
     pWork->center.rot.r.w = pRot->w;
     fldLocalSetPartyPos(pWork);
 }
+
 void fldLocalSetCenterView(fldMainWork_t *pWork, fldLocalPathWork *pPath, fldLocalRot *pRot)
 {
     _VmathVector3 pos;
@@ -898,6 +900,7 @@ void fldLocalSetCenterView(fldMainWork_t *pWork, fldLocalPathWork *pPath, fldLoc
     pWork->center.rot.r.z = pRot->z;
     pWork->center.rot.r.w = pRot->w;
 }
+
 void fldLocalSetPartyPos(fldMainWork_t *pWork)
 {
     u8 order[4];
@@ -918,6 +921,7 @@ void fldLocalSetPartyPos(fldMainWork_t *pWork)
         pWork->partyPos[i].rot.r.w = pWork->center.rot.r.w;
     }
 }
+
 INCLUDE_ASM(fldLocalSetPcPoseByDir);
 INCLUDE_ASM(fldLocalSetPcPoseByIndex);
 INCLUDE_ASM(fldLocalStorePoseBuf);

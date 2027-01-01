@@ -31,7 +31,7 @@ void cmpMenuSlideOffsetUpdate(cmpMenuSlideWork *pWork)
         default:
             goto advance;
         }
-        target = cmpDrawCalcBlend(offset, 0.0f, rate);
+        target = cmpDrawCalcBlend(offset, target, rate);
     }
     pWork->slideOffset = target;
     if (!pWork->enabled)

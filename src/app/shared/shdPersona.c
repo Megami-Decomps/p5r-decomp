@@ -218,7 +218,56 @@ INCLUDE_ASM(shdPersonaSetSkillSelectIndex);
 INCLUDE_ASM(shdPersonaSkillSelectEnter);
 INCLUDE_ASM(shdPersonaStatusAddSkillList);
 INCLUDE_ASM(shdPersonaStatusSetSkill);
+#ifdef NON_MATCHING
+// 41/68 words differ
+s32 shdPersonaStatusSetBonusSkillData(gfdTask *pTask, s16 slot, s16 skillId, char bFlag)
+{
+    shdPersonaBonusSkillWork *pWork = (shdPersonaBonusSkillWork *)pTask->workData;
+    u16 *pList;
+    u16 *pNext;
+    u16 *pSrc;
+    s32 i;
+    s32 k;
+
+    if (datPersonaWorkReplaceSkill(pWork->pPersona, slot, skillId) == -1)
+    {
+        return 0;
+    }
+    shdPersonaPanelWorkReplaceSkill(&pWork->panel, slot, skillId, bFlag & 1);
+    pWork = (shdPersonaBonusSkillWork *)pTask->workData;
+    gfdDevMemCopy(&pWork->skills, &pWork->skillsBackup, sizeof(pWork->skills));
+    pList = pWork->skills.list;
+    pNext = &pWork->skills.list[1];
+    i = 0;
+    while (i < 32 && pList[i] != 0)
+    {
+        k = i;
+        if (datPersonaWorkSearchSkill(pWork->pPersona, pList[i]) == -1)
+        {
+            i++;
+            continue;
+        }
+        if (k < 31)
+        {
+            pSrc = &pNext[k];
+            for (; k < 31; k++, pSrc++)
+            {
+                if (*pSrc == 0)
+                {
+                    break;
+                }
+                pSrc[-1] = *pSrc;
+            }
+        }
+        pList[k] = 0;
+        i = 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(shdPersonaStatusSetBonusSkillData);
+#endif
+
 INCLUDE_ASM(shdPersonaReplaceSkills);
 INCLUDE_ASM(shdPersonaSkillSwapSlots);
 INCLUDE_ASM(shdPersonaStatusPlayCancelSe);
@@ -690,7 +739,24 @@ s32 shdTweenPairUpdate(shdTweenPair *pPair)
 
 INCLUDE_ASM(shdSlideOffsetUpdate);
 INCLUDE_ASM(shdPersonaStatusDraw);
+#ifdef NON_MATCHING
+// 8/72 words differ
+void shdPanelDrawTextureOverlay(shdPanelParam0 *pPanel, u16 r, u8 g, f32 z)
+{
+    if (pPanel->pTexture != NULL)
+    {
+        gfdRenderSetBlendOp(shdPrimCurrentRenderPrio(), 0, 0);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 0, 1, 1, 0);
+        cmpDrawFillRect(255, 255, 255, 255, false, 0.0f, 0.0f, z, 1280.0f, 720.0f, 0.0f, 0.0f, 0.0f);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 8, 9, 0, 1);
+        cmpDrawTextureScaled((g << 8 & 0xFFFF) | (r << 16) | 0xFF000000, pPanel->pTexture, 0.0f, 0.0f, z, pPanel->scaleX, pPanel->scaleY, 0.0f);
+        gfdRenderSetBlendFunc(shdPrimCurrentRenderPrio(), 4, 5, 4, 5);
+    }
+}
+#else
 INCLUDE_ASM(shdPanelDrawTextureOverlay);
+#endif
+
 INCLUDE_ASM(shdPanelDrawStarBurst);
 INCLUDE_ASM(shdSlotDraw);
 INCLUDE_ASM(shdPersonaDrawMaskedParamPanels);

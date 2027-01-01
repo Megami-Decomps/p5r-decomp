@@ -148,7 +148,13 @@ INCLUDE_ASM(nxNetSessionManagerInit);
 INCLUDE_ASM(nxNetSessionManagerCreate);
 INCLUDE_ASM(nxNetSessionInit);
 INCLUDE_ASM(_ZN14appNetPeerListD1Ev);
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN14appNetPeerListD0Ev);
+#endif
+
 bool appNetPeerList::IsOpen()
 {
     return false;

@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/battle/gui/btlGuiTargetSelect.h"
 #include "app/battle/btlStub.h"
+#include "target/core/src/math/gfdMath.h"
+#include "target/ps3/src/device/gfdDeviceRenderScreen.h"
 
 INCLUDE_ASM(_ZN3btl12TargetSelectC1EN3gfw12SmartPointerINS_6ActionEEE);
 INCLUDE_ASM(_ZN3btl12TargetSelectD1Ev);
