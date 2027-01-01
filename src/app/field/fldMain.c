@@ -247,7 +247,7 @@ gfdTask *fldEnemyEncountStartWarning(fldEnemyEncountPanel *pPanel)
     pWork->procUID = (s64)pPanel->pParentTask;
     pTask = gfdTaskStartCore(pPanel->pParentTask, "fld_cmb_warning", 8, 0, 0, 0, (s32(*)(gfdTask *, f32))fldLocalPollEvent, NULL, (void(*)(gfdTask *))fldMainBufferFree, pWork, NULL);
     pCmn = fldRiskMeterGetCmnBlock();
-    pScript = fldScriptStart(8, *(void **)pCmn->unk0, pCmn->scriptId, 6);
+    pScript = fldScriptStart(8, pCmn->pData, pCmn->scriptId, 6);
     pPanel->pUnit = pScript;
     if (pScript != NULL)
     {

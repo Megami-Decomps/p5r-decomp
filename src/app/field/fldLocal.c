@@ -938,10 +938,10 @@ s32 fldLocalCheckATDungeon(fldLocalMainWorkView *pWork)
     }
     packId = pWork->packId;
     floor = pWork->floor;
-    if ((&fldLocalGetATDngFloorTable(packId)->floors)[floor].flags & 8) {
+    if (fldLocalGetATDngFloorTable(packId)->floors[floor].flags & 8) {
         return 0;
     }
-    if ((&fldLocalGetATDngFloorTable(packId)->floors)[floor].flags & 0x40) {
+    if (fldLocalGetATDngFloorTable(packId)->floors[floor].flags & 0x40) {
         return 0;
     }
     if (fldLocalClampATDngFloorId(packId) == 0) {
