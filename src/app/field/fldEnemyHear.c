@@ -139,9 +139,9 @@ s32 fldEnemyUpdateHearDng(fldEnemyActor *actor, f32 dt)
     if (ready) {
         pLocal->ctrlFlags |= 1;
         if ((fldLocalCheckDngSubRoute((fldMainWork_t *)pSight) & 1) == 0) {
-            fldEnemyStartAlertEffect((gfdTask *)pSight->pTask, (fldEnemyUnit *)actor, 1);
+            fldEnemyStartAlertEffect(pSight->pTask, (fldEnemyUnit *)actor, 1);
         }
-        fldLocalUpdateAlert((gfdTask *)pSight->pTask);
+        fldLocalUpdateAlert(pSight->pTask);
         pLocal[1].noticeFlags |= 1;
     }
     return 0;
@@ -171,7 +171,7 @@ s32 fldEnemyUpdateHear(fldEnemyActor *pActor, f32 dt)
     pLocal[1].timer = timer;
     if (ready) {
         pLocal->ctrlFlags |= 1;
-        fldLocalUpdateAlert((gfdTask *)pSight->pTask);
+        fldLocalUpdateAlert(pSight->pTask);
         pLocal[1].noticeFlags |= 1;
     }
     return 0;
