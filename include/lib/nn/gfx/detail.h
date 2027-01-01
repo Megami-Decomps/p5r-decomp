@@ -272,6 +272,18 @@ public:
 #endif
 
 #ifdef __cplusplus
+namespace nn { namespace os { 
+/// Size 0x20.
+struct MutexType
+{
+    u8 unk0[32]; ///< 0x0
+};
+} }
+SIZE_ASSERT(nn::os::MutexType, 32);
+OFFSET_ASSERT(nn::os::MutexType, unk0, 0);
+#endif
+
+#ifdef __cplusplus
 namespace nn { namespace settings { 
 class LanguageCode
 {

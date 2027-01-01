@@ -8,7 +8,9 @@
 class TlsfHeap : public hh::needle::HeapBase
 {
 public:
-    u8 m_unk70[40]; ///< 0x70
+    u8 m_unk70[24]; ///< 0x70
+    s64 m_heapStart; ///< 0x88
+    s64 m_heapEnd; ///< 0x90
     s32 m_BlockNum; ///< 0x98
     u8 m_unk9c[4]; ///< 0x9C
     s64 m_FreeSize; ///< 0xA0
@@ -40,6 +42,8 @@ public:
 };
 SIZE_ASSERT(TlsfHeap, 192);
 OFFSET_ASSERT(TlsfHeap, m_unk70, 112);
+OFFSET_ASSERT(TlsfHeap, m_heapStart, 136);
+OFFSET_ASSERT(TlsfHeap, m_heapEnd, 144);
 OFFSET_ASSERT(TlsfHeap, m_BlockNum, 152);
 OFFSET_ASSERT(TlsfHeap, m_unk9c, 156);
 OFFSET_ASSERT(TlsfHeap, m_FreeSize, 160);

@@ -159,8 +159,8 @@ public:
     s32 m_ItemIndex; ///< 0x28C
     s32 m_CardId; ///< 0x290
     s32 m_Count; ///< 0x294
-    s32 m_unk298; ///< 0x298
-    s32 m_unk29c; ///< 0x29C
+    s32 m_EnMoney; ///< 0x298
+    s32 m_EnItem; ///< 0x29C
     u8 m_IsEnabled; ///< 0x2A0
     u8 unk2a1[7]; ///< 0x2A1
     s64 m_pTable; ///< 0x2A8
@@ -368,8 +368,8 @@ OFFSET_ASSERT(btl::Talk, m_ItemId, 648);
 OFFSET_ASSERT(btl::Talk, m_ItemIndex, 652);
 OFFSET_ASSERT(btl::Talk, m_CardId, 656);
 OFFSET_ASSERT(btl::Talk, m_Count, 660);
-OFFSET_ASSERT(btl::Talk, m_unk298, 664);
-OFFSET_ASSERT(btl::Talk, m_unk29c, 668);
+OFFSET_ASSERT(btl::Talk, m_EnMoney, 664);
+OFFSET_ASSERT(btl::Talk, m_EnItem, 668);
 OFFSET_ASSERT(btl::Talk, m_IsEnabled, 672);
 OFFSET_ASSERT(btl::Talk, unk2a1, 673);
 OFFSET_ASSERT(btl::Talk, m_pTable, 680);

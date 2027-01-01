@@ -24,6 +24,34 @@ OFFSET_ASSERT(appDevicePartyVerify, m_pBuffer, 8);
 OFFSET_ASSERT(appDevicePartyVerify, m_PartyId, 16);
 OFFSET_ASSERT(appDevicePartyVerify, m_unk14, 20);
 
+/// Size 0x18.
+typedef struct appPartyHeader_tag
+{
+    u16 magic; ///< 0x0
+    s16 version; ///< 0x2
+    s16 headerSize; ///< 0x4
+    s16 partyId; ///< 0x6
+    s16 leaderId; ///< 0x8
+    s16 memberNum; ///< 0xA
+    s16 level; ///< 0xC
+    s16 flags; ///< 0xE
+    s16 areaId; ///< 0x10
+    s16 seed; ///< 0x12
+    u8 unk14[4]; ///< 0x14
+} appPartyHeader;
+SIZE_ASSERT(appPartyHeader, 24);
+OFFSET_ASSERT(appPartyHeader, magic, 0);
+OFFSET_ASSERT(appPartyHeader, version, 2);
+OFFSET_ASSERT(appPartyHeader, headerSize, 4);
+OFFSET_ASSERT(appPartyHeader, partyId, 6);
+OFFSET_ASSERT(appPartyHeader, leaderId, 8);
+OFFSET_ASSERT(appPartyHeader, memberNum, 10);
+OFFSET_ASSERT(appPartyHeader, level, 12);
+OFFSET_ASSERT(appPartyHeader, flags, 14);
+OFFSET_ASSERT(appPartyHeader, areaId, 16);
+OFFSET_ASSERT(appPartyHeader, seed, 18);
+OFFSET_ASSERT(appPartyHeader, unk14, 20);
+
 /// Size 0x468.
 class appSaveBlockMain
 {
@@ -812,7 +840,7 @@ class appSaveBlockTableMain
 public:
     s32 m_unk8; ///< 0x8
     u8 m_unkc[4]; ///< 0xC
-    s64 field_10[192]; ///< 0x10
+    appSaveBlockEntry *m_pEntries[192]; ///< 0x10
     void *m_pNext; ///< 0x610
     u8 m_unk618[16]; ///< 0x618
     s64 m_TaskInit; ///< 0x628
@@ -1022,7 +1050,7 @@ public:
 SIZE_ASSERT(appSaveBlockTableMain, 3856);
 OFFSET_ASSERT(appSaveBlockTableMain, m_unk8, 8);
 OFFSET_ASSERT(appSaveBlockTableMain, m_unkc, 12);
-OFFSET_ASSERT(appSaveBlockTableMain, field_10, 16);
+OFFSET_ASSERT(appSaveBlockTableMain, m_pEntries, 16);
 OFFSET_ASSERT(appSaveBlockTableMain, m_pNext, 1552);
 OFFSET_ASSERT(appSaveBlockTableMain, m_unk618, 1560);
 OFFSET_ASSERT(appSaveBlockTableMain, m_TaskInit, 1576);
@@ -1220,11 +1248,17 @@ OFFSET_ASSERT(appSaveBlockTableMain, m_pOutBuf, 3840);
 OFFSET_ASSERT(appSaveBlockTableMain, m_unkf08, 3848);
 OFFSET_ASSERT(appSaveBlockTableMain, m_unkf0c, 3852);
 
+/// Size 0x10.
 class appSaveParty
 {
 public:
-    // layout unknown: no IDB struct
+    u8 unk0[8]; ///< 0x0
+    appPartyHeader *m_pBuffer; ///< 0x8
+
     bool Load();
     bool ByteSwap();
     s64 SwapEndian();
 };
+SIZE_ASSERT(appSaveParty, 16);
+OFFSET_ASSERT(appSaveParty, unk0, 0);
+OFFSET_ASSERT(appSaveParty, m_pBuffer, 8);

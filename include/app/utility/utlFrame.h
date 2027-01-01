@@ -2,36 +2,16 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/utility/MutexTlsfHeap.h"
 
 /// Size 0x10.
-class HeapNotifierDefault
+class HeapNotifierDefault : public HeapNotifier
 {
 public:
-    HeapNotifierOwner *m_pOwner; ///< 0x8
-
     virtual void Reset();
     virtual void Notify();
 };
 SIZE_ASSERT(HeapNotifierDefault, 16);
-OFFSET_ASSERT(HeapNotifierDefault, m_pOwner, 8);
-
-/// Size 0x20.
-typedef struct HeapNotifierOwnerLink_tag
-{
-    u8 unk0[24]; ///< 0x0
-    void(*pNotify)(HeapNotifierOwner *, HeapNotifierDefault *); ///< 0x18
-} HeapNotifierOwnerLink;
-SIZE_ASSERT(HeapNotifierOwnerLink, 32);
-OFFSET_ASSERT(HeapNotifierOwnerLink, unk0, 0);
-OFFSET_ASSERT(HeapNotifierOwnerLink, pNotify, 24);
-
-/// Size 0x8.
-typedef struct HeapNotifierOwner_tag
-{
-    HeapNotifierOwnerLink *pLink; ///< 0x0
-} HeapNotifierOwner;
-SIZE_ASSERT(HeapNotifierOwner, 8);
-OFFSET_ASSERT(HeapNotifierOwner, pLink, 0);
 
 /// Size 0x8.
 class utlFrameTimerOwnedObject_tag

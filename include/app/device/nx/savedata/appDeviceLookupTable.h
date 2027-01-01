@@ -9,26 +9,8 @@ class appDeviceLookupTable
 public:
     s32 m_Mode; ///< 0x8
     u8 m_unkc[4]; ///< 0xC
-    s64 m_pSlotA; ///< 0x10
-    s64 m_pSlotB; ///< 0x18
-    s64 m_pSlotC; ///< 0x20
-    s64 m_pSlotD; ///< 0x28
-    s64 m_pSlotE; ///< 0x30
-    s64 m_pSlotF; ///< 0x38
-    s64 m_pSlotG; ///< 0x40
-    s64 m_pSlotH; ///< 0x48
-    s64 m_pSlotI; ///< 0x50
-    s64 m_pSlotJ; ///< 0x58
-    s64 m_pCurA; ///< 0x60
-    s64 m_pCurB; ///< 0x68
-    s64 m_pCurC; ///< 0x70
-    s64 m_pCurD; ///< 0x78
-    s64 m_pCurE; ///< 0x80
-    s64 m_pCurF; ///< 0x88
-    s64 m_pCurG; ///< 0x90
-    s64 m_pCurH; ///< 0x98
-    s64 m_pCurI; ///< 0xA0
-    s64 m_pCurJ; ///< 0xA8
+    appSaveBlockEntry *m_pEntries[10]; ///< 0x10
+    appSaveBlockEntry *m_pSortedEntries[10]; ///< 0x60
     s64 m_NodeJ; ///< 0xB0
     s64 m_Flag; ///< 0xB8
     s32 m_KeyA; ///< 0xC0
@@ -82,26 +64,8 @@ public:
 SIZE_ASSERT(appDeviceLookupTable, 416);
 OFFSET_ASSERT(appDeviceLookupTable, m_Mode, 8);
 OFFSET_ASSERT(appDeviceLookupTable, m_unkc, 12);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotA, 16);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotB, 24);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotC, 32);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotD, 40);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotE, 48);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotF, 56);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotG, 64);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotH, 72);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotI, 80);
-OFFSET_ASSERT(appDeviceLookupTable, m_pSlotJ, 88);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurA, 96);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurB, 104);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurC, 112);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurD, 120);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurE, 128);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurF, 136);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurG, 144);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurH, 152);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurI, 160);
-OFFSET_ASSERT(appDeviceLookupTable, m_pCurJ, 168);
+OFFSET_ASSERT(appDeviceLookupTable, m_pEntries, 16);
+OFFSET_ASSERT(appDeviceLookupTable, m_pSortedEntries, 96);
 OFFSET_ASSERT(appDeviceLookupTable, m_NodeJ, 176);
 OFFSET_ASSERT(appDeviceLookupTable, m_Flag, 184);
 OFFSET_ASSERT(appDeviceLookupTable, m_KeyA, 192);

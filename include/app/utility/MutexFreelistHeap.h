@@ -2,11 +2,19 @@
 
 #include "types.h"
 #include "forward.h"
+#include "lib/FreelistHeap.h"
+#include "lib/nn/gfx/detail.h"
 
+/// Size 0x70.
 class HeapBase
 {
 public:
-    // layout unknown: no IDB struct
+    u8 unk0[106]; ///< 0x0
+    u8 m_bCheckOnFree; ///< 0x6A
+    u8 m_bFillOnAlloc; ///< 0x6B
+    u8 m_bFillOnFree; ///< 0x6C
+    u8 unk6d[3]; ///< 0x6D
+
     static s64 IsReady();
     void SetCheckOnFree(char bEnable);
     void SetFillOnAlloc(char bEnable);
@@ -14,42 +22,34 @@ public:
     static s64 GetFailValue();
     void OnReset();
 };
+SIZE_ASSERT(HeapBase, 112);
+OFFSET_ASSERT(HeapBase, unk0, 0);
+OFFSET_ASSERT(HeapBase, m_bCheckOnFree, 106);
+OFFSET_ASSERT(HeapBase, m_bFillOnAlloc, 107);
+OFFSET_ASSERT(HeapBase, m_bFillOnFree, 108);
+OFFSET_ASSERT(HeapBase, unk6d, 109);
 
-/// Size 0x8.
-class MutexFreelistHeap
+/// Size 0xF8.
+class MutexFreelistHeap : public FreelistHeap
 {
 public:
+    u8 unkc8[8]; ///< 0xD0
+    nn::os::MutexType m_mutex; ///< 0xD8
+
     virtual const char *GetName();
     virtual ~MutexFreelistHeap();
     virtual s64 alloc(u64 a0, s32 a1);
     virtual s64 allocTail(u64 a0, s32 a1);
     virtual void free(void *pBlock);
-    virtual s64 getTypeName();
-    virtual bool contains(u64 a0);
-    virtual s64 getBlockSize(s64 a0);
-    virtual s64 getInfo(void *a0);
-    virtual s64 getStats(s64 a0);
-    virtual s64 getBufferStart();
-    virtual s64 getBufferEnd();
-    virtual s64 getAllocCount();
-    virtual s64 getAllocCallCount();
-    virtual s64 IsReady();
-    virtual void OnInit();
-    virtual bool verifyBlock(void *pBlock);
-    virtual s64 SetCheckOnFree(char a0);
-    virtual s64 SetFillOnAlloc(char a0);
-    virtual s64 SetFillOnFree(char a0);
-    virtual void OnStop();
-    virtual s64 forEachFreeBlock();
-    virtual s64 GetFreeSize();
-    virtual s64 GetFailValue();
-    virtual s64 isThreadSafe();
-    virtual s64 lock();
-    virtual s64 unlock();
-    virtual s64 IsVerifying();
-    virtual s64 OnReset();
+    virtual bool verifyBlock(void *a0);
+    s64 getInfo(void *a0);
+    static s64 isThreadSafe();
+    s64 lock();
+    s64 unlock();
 };
-SIZE_ASSERT(MutexFreelistHeap, 8);
+SIZE_ASSERT(MutexFreelistHeap, 248);
+OFFSET_ASSERT(MutexFreelistHeap, unkc8, 208);
+OFFSET_ASSERT(MutexFreelistHeap, m_mutex, 216);
 
 /// Size 0x30.
 typedef struct nxOsHeapConfig_tag

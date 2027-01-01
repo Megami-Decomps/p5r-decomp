@@ -48,7 +48,7 @@ OFFSET_ASSERT(fldEmyMiscChase, unk15a, 346);
 typedef struct fldEmyMiscUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pTask; ///< 0x5D8
+    fldMainWork_t *pTask; ///< 0x5D8
     u8 unk5e0[136]; ///< 0x5E0
     fldEmyMiscChase *pWork; ///< 0x668
     u8 unk670[52]; ///< 0x670

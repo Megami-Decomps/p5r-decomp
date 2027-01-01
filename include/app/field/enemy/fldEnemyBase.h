@@ -475,25 +475,29 @@ OFFSET_ASSERT(fldEmyBaseTargetTasks, unk20, 32);
 OFFSET_ASSERT(fldEmyBaseTargetTasks, pTask, 48);
 OFFSET_ASSERT(fldEmyBaseTargetTasks, pTargetTask, 56);
 
-/// Size 0xFC.
-typedef struct PACKED fldEmyBaseTask_tag
+/// Size 0x108.
+typedef struct fldEmyBaseTask_tag
 {
     u8 unk0[8]; ///< 0x0
     s64 taskId; ///< 0x8
     u8 unk10[24]; ///< 0x10
     gfdTask *pTask; ///< 0x28
-    u8 unk30[196]; ///< 0x30
+    u8 unk30[192]; ///< 0x30
+    s32 flags; ///< 0xF0
     s32 icnId; ///< 0xF4
-    u8 unkf8[4]; ///< 0xF8
+    u8 unkf8[8]; ///< 0xF8
+    u8 clearArea[8]; ///< 0x100
 } fldEmyBaseTask;
-SIZE_ASSERT(fldEmyBaseTask, 252);
+SIZE_ASSERT(fldEmyBaseTask, 264);
 OFFSET_ASSERT(fldEmyBaseTask, unk0, 0);
 OFFSET_ASSERT(fldEmyBaseTask, taskId, 8);
 OFFSET_ASSERT(fldEmyBaseTask, unk10, 16);
 OFFSET_ASSERT(fldEmyBaseTask, pTask, 40);
 OFFSET_ASSERT(fldEmyBaseTask, unk30, 48);
+OFFSET_ASSERT(fldEmyBaseTask, flags, 240);
 OFFSET_ASSERT(fldEmyBaseTask, icnId, 244);
 OFFSET_ASSERT(fldEmyBaseTask, unkf8, 248);
+OFFSET_ASSERT(fldEmyBaseTask, clearArea, 256);
 
 /// Size 0x58.
 typedef struct fldEmyBaseTimeTimer_tag

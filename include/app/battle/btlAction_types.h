@@ -12858,10 +12858,7 @@ public:
     btlEventLink *m_pAuxLink; ///< 0x958
     btlSlotRef *m_pAuxSlot; ///< 0x960
     btlPackageSceneNode *m_pAuxNode; ///< 0x968
-    s64 m_spBase; ///< 0x970
-    btlEventLink *m_pBaseLink; ///< 0x978
-    btl::Package_980_t *m_pPending; ///< 0x980
-    btl::Package_988_t *m_pTarget; ///< 0x988
+    gfw::SmartPointer<btl::Boss> m_spBossBase; ///< 0x970
     u8 m_unk988[16]; ///< 0x990
     btl::Package_9A0_t *m_pRef; ///< 0x9A0
     btl::Package_9A8_t *m_pTasks; ///< 0x9A8
@@ -13243,10 +13240,7 @@ OFFSET_ASSERT(btl::Package, m_spAux, 2384);
 OFFSET_ASSERT(btl::Package, m_pAuxLink, 2392);
 OFFSET_ASSERT(btl::Package, m_pAuxSlot, 2400);
 OFFSET_ASSERT(btl::Package, m_pAuxNode, 2408);
-OFFSET_ASSERT(btl::Package, m_spBase, 2416);
-OFFSET_ASSERT(btl::Package, m_pBaseLink, 2424);
-OFFSET_ASSERT(btl::Package, m_pPending, 2432);
-OFFSET_ASSERT(btl::Package, m_pTarget, 2440);
+OFFSET_ASSERT(btl::Package, m_spBossBase, 2416);
 OFFSET_ASSERT(btl::Package, m_unk988, 2448);
 OFFSET_ASSERT(btl::Package, m_pRef, 2464);
 OFFSET_ASSERT(btl::Package, m_pTasks, 2472);
@@ -13424,121 +13418,6 @@ SIZE_ASSERT(btl::Package_250_t, 48);
 OFFSET_ASSERT(btl::Package_250_t, m_pNext, 0);
 OFFSET_ASSERT(btl::Package_250_t, unk8, 8);
 OFFSET_ASSERT(btl::Package_250_t, m_spAction, 16);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x10.
-struct Package_980_t
-{
-    u8 unk0[8]; ///< 0x0
-    s64 m_pState; ///< 0x8
-};
-}
-SIZE_ASSERT(btl::Package_980_t, 16);
-OFFSET_ASSERT(btl::Package_980_t, unk0, 0);
-OFFSET_ASSERT(btl::Package_980_t, m_pState, 8);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x8.
-struct Package_988_t
-{
-    btl::Package_988_t_0_t *m_pVtbl; ///< 0x0
-};
-}
-SIZE_ASSERT(btl::Package_988_t, 8);
-OFFSET_ASSERT(btl::Package_988_t, m_pVtbl, 0);
-#endif
-
-#ifdef __cplusplus
-namespace btl { 
-/// Size 0x420.
-class Package_988_t_0_t
-{
-public:
-    s64 m_pfnRelease; ///< 0x8
-    u8 unk10[32]; ///< 0x10
-    s64 unk30; ///< 0x30
-    u8 unk38[192]; ///< 0x38
-    s64 unkf8; ///< 0xF8
-    u8 unk100[72]; ///< 0x100
-    s64 m_pfnGetStatus; ///< 0x148
-    void *m_pfnGetName; ///< 0x150
-    u8 unk158[128]; ///< 0x158
-    s64 m_pfnSetCameraView; ///< 0x1D8
-    s64 m_pfnUpdate; ///< 0x1E0
-    u8 unk1e8[8]; ///< 0x1E8
-    s64 m_pfnSetName; ///< 0x1F0
-    s64 unk1f8; ///< 0x1F8
-    void *m_pfnPrepare; ///< 0x200
-    s64 m_pfnStart; ///< 0x208
-    void *m_pfnSetSide; ///< 0x210
-    u8 unk218[96]; ///< 0x218
-    s64 unk278; ///< 0x278
-    u8 unk280[120]; ///< 0x280
-    s64 m_pfnLoad; ///< 0x2F8
-    u8 unk300[16]; ///< 0x300
-    s64 unk310; ///< 0x310
-    s64 unk318; ///< 0x318
-    s64 unk320; ///< 0x320
-    s64 unk328; ///< 0x328
-    void *m_pfnBind; ///< 0x330
-    u8 unk338[48]; ///< 0x338
-    s64 m_pfnBegin; ///< 0x368
-    u8 unk370[16]; ///< 0x370
-    s64 unk380; ///< 0x380
-    u8 unk388[32]; ///< 0x388
-    s64 m_pfnGetValue; ///< 0x3A8
-    s64 m_pfnEvaluate; ///< 0x3B0
-    u8 unk3b8[80]; ///< 0x3B8
-    s64 unk408; ///< 0x408
-    s64 m_pfnFinish; ///< 0x410
-    s64 m_pfnReset; ///< 0x418
-
-    virtual ~Package_988_t_0_t();
-};
-}
-SIZE_ASSERT(btl::Package_988_t_0_t, 1056);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnRelease, 8);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk10, 16);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk30, 48);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk38, 56);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unkf8, 248);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk100, 256);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnGetStatus, 328);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnGetName, 336);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk158, 344);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnSetCameraView, 472);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnUpdate, 480);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk1e8, 488);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnSetName, 496);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk1f8, 504);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnPrepare, 512);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnStart, 520);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnSetSide, 528);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk218, 536);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk278, 632);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk280, 640);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnLoad, 760);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk300, 768);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk310, 784);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk318, 792);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk320, 800);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk328, 808);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnBind, 816);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk338, 824);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnBegin, 872);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk370, 880);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk380, 896);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk388, 904);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnGetValue, 936);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnEvaluate, 944);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk3b8, 952);
-OFFSET_ASSERT(btl::Package_988_t_0_t, unk408, 1032);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnFinish, 1040);
-OFFSET_ASSERT(btl::Package_988_t_0_t, m_pfnReset, 1048);
 #endif
 
 #ifdef __cplusplus

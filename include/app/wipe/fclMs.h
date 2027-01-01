@@ -3,15 +3,17 @@
 #include "types.h"
 #include "forward.h"
 
-/// Size 0xE.
+/// Size 0x14.
 struct sub_985830_ret_t
 {
     u8 unk0[12]; ///< 0x0
     s16 shopItemId; ///< 0xC
+    u8 unke[6]; ///< 0xE
 };
-SIZE_ASSERT(sub_985830_ret_t, 14);
+SIZE_ASSERT(sub_985830_ret_t, 20);
 OFFSET_ASSERT(sub_985830_ret_t, unk0, 0);
 OFFSET_ASSERT(sub_985830_ret_t, shopItemId, 12);
+OFFSET_ASSERT(sub_985830_ret_t, unke, 14);
 
 #ifdef __cplusplus
 extern "C" {

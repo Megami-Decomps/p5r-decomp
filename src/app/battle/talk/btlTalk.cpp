@@ -162,11 +162,11 @@ void btl::Talk::SetMessageParam(s32 a0, s32 a1)
 {
     if (a0)
     {
-        m_unk298 = a0;
+        m_EnMoney = a0;
     }
     if (a1)
     {
-        m_unk29c = a1;
+        m_EnItem = a1;
     }
 }
 
@@ -322,7 +322,7 @@ bool btl::Talk::IsDungeonMatchTimeout()
 void btl::Talk::SetWeatherItem(s32 a0)
 {
     m_Count = a0;
-    m_unk29c = a0;
+    m_EnItem = a0;
 }
 
 void btlTalkNoYouNop()

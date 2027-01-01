@@ -628,6 +628,7 @@ typedef struct appPakFileList_tag appPakFileList;
 typedef struct appPakLoadRequestNode_tag appPakLoadRequestNode;
 typedef struct appPakSlotRank_tag appPakSlotRank;
 typedef struct appPartQuery_tag appPartQuery;
+typedef struct appPartyHeader_tag appPartyHeader;
 typedef struct appPlayerSaveHead_tag appPlayerSaveHead;
 typedef struct appPreviewQueueAllocatorShort_tag appPreviewQueueAllocatorShort;
 typedef struct appPreviewQueueAllocator_tag appPreviewQueueAllocator;
@@ -1048,6 +1049,7 @@ typedef struct appVec2_tag appVec2;
 typedef struct appWaitState_tag appWaitState;
 typedef struct appZlibAllocState_tag appZlibAllocState;
 typedef struct auth auth;
+typedef struct awardMission_tag awardMission;
 typedef struct bank_t bank_t;
 typedef struct bltAlgorithmPoolHolder_tag bltAlgorithmPoolHolder;
 typedef struct bltBodyBase_tag bltBodyBase;
@@ -14158,6 +14160,7 @@ typedef struct khFontTestHandleBlock_tag khFontTestHandleBlock;
 typedef struct khFontTestInitCtx_tag khFontTestInitCtx;
 typedef struct khFontTestInputContext_tag khFontTestInputContext;
 typedef struct khFontTestInputSource_tag khFontTestInputSource;
+typedef struct khFontTestItem_tag khFontTestItem;
 typedef struct khFontTestListRange_tag khFontTestListRange;
 typedef struct khFontTestMakerTaskRef_tag khFontTestMakerTaskRef;
 typedef struct khFontTestMedalCtx_tag khFontTestMedalCtx;
@@ -14205,12 +14208,14 @@ typedef struct khMouseWorkEffectItem_tag khMouseWorkEffectItem;
 typedef struct khNameEntryCharClass_tag khNameEntryCharClass;
 typedef struct khNameEntryDrawWork_tag khNameEntryDrawWork;
 typedef struct khNameEntryFullName_tag khNameEntryFullName;
+typedef struct khNameEntry_tag khNameEntry;
 typedef struct khNetworkSocialDebugCursor_tag khNetworkSocialDebugCursor;
 typedef struct khPalaceMakerAllocatorA_tag khPalaceMakerAllocatorA;
 typedef struct khPalaceMakerAllocatorB_tag khPalaceMakerAllocatorB;
 typedef struct khPalaceMakerAllocatorC_tag khPalaceMakerAllocatorC;
 typedef struct khPanelCellWork_tag khPanelCellWork;
 typedef struct khPanelDrawWork_tag khPanelDrawWork;
+typedef struct khTableHeader_tag khTableHeader;
 typedef struct khTestMenuItem_tag khTestMenuItem;
 typedef struct kosakaTexDispDrawCtx_tag kosakaTexDispDrawCtx;
 typedef struct kosakaTexDispTexRef_tag kosakaTexDispTexRef;
@@ -14253,6 +14258,7 @@ typedef struct mesMsgStatus_s mesMsgStatus_s;
 typedef struct msnCompleteDrawWork_tag msnCompleteDrawWork;
 typedef struct msnCompleteStage_tag msnCompleteStage;
 typedef struct msnExecuteDrawWork_tag msnExecuteDrawWork;
+typedef struct msnOrnamentEntry_tag msnOrnamentEntry;
 typedef struct msnProcOptionEntry_tag msnProcOptionEntry;
 typedef struct msnRecordTableHeader_tag msnRecordTableHeader;
 typedef struct msnRoyalMypalaceTableHeader_tag msnRoyalMypalaceTableHeader;
@@ -16555,8 +16561,6 @@ namespace btl { union Package_450_u; }
 namespace btl { union Package_5F8_u; }
 namespace btl { struct Package_80_t_10_t; }
 namespace btl { struct Package_80_t_10_t_20_t; }
-namespace btl { struct Package_980_t; }
-namespace btl { struct Package_988_t; }
 namespace btl { class Package_988_t_0_t; }
 namespace btl { struct Package_9A0_t; }
 namespace btl { struct Package_9A8_t; }

@@ -295,32 +295,8 @@ class appDeviceEnumKind6
 public:
     s32 m_Kind; ///< 0x8
     u8 m_unkc[4]; ///< 0xC
-    s64 m_unk10; ///< 0x10
-    s64 m_unk18; ///< 0x18
-    s64 m_unk20; ///< 0x20
-    s64 m_unk28; ///< 0x28
-    s64 m_unk30; ///< 0x30
-    s64 m_unk38; ///< 0x38
-    s64 m_unk40; ///< 0x40
-    s64 m_unk48; ///< 0x48
-    s64 m_unk50; ///< 0x50
-    s64 m_unk58; ///< 0x58
-    s64 m_unk60; ///< 0x60
-    s64 m_unk68; ///< 0x68
-    s64 m_unk70; ///< 0x70
-    s64 m_pHead; ///< 0x78
-    s64 m_unk80; ///< 0x80
-    s64 m_unk88; ///< 0x88
-    s64 m_unk90; ///< 0x90
-    s64 m_unk98; ///< 0x98
-    s64 m_unka0; ///< 0xA0
-    s64 m_unka8; ///< 0xA8
-    s64 m_unkb0; ///< 0xB0
-    s64 m_unkb8; ///< 0xB8
-    s64 m_unkc0; ///< 0xC0
-    s64 m_unkc8; ///< 0xC8
-    s64 m_unkd0; ///< 0xD0
-    s64 m_unkd8; ///< 0xD8
+    appSaveBlockEntry *m_pEntries[13]; ///< 0x10
+    appSaveBlockEntry *m_pSortedEntries[13]; ///< 0x78
     s64 m_pTail; ///< 0xE0
     s64 m_pSlotA; ///< 0xE8
     s32 m_unkf0; ///< 0xF0
@@ -386,32 +362,8 @@ public:
 SIZE_ASSERT(appDeviceEnumKind6, 536);
 OFFSET_ASSERT(appDeviceEnumKind6, m_Kind, 8);
 OFFSET_ASSERT(appDeviceEnumKind6, m_unkc, 12);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk10, 16);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk18, 24);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk20, 32);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk28, 40);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk30, 48);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk38, 56);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk40, 64);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk48, 72);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk50, 80);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk58, 88);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk60, 96);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk68, 104);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk70, 112);
-OFFSET_ASSERT(appDeviceEnumKind6, m_pHead, 120);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk80, 128);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk88, 136);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk90, 144);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unk98, 152);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unka0, 160);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unka8, 168);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unkb0, 176);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unkb8, 184);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unkc0, 192);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unkc8, 200);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unkd0, 208);
-OFFSET_ASSERT(appDeviceEnumKind6, m_unkd8, 216);
+OFFSET_ASSERT(appDeviceEnumKind6, m_pEntries, 16);
+OFFSET_ASSERT(appDeviceEnumKind6, m_pSortedEntries, 120);
 OFFSET_ASSERT(appDeviceEnumKind6, m_pTail, 224);
 OFFSET_ASSERT(appDeviceEnumKind6, m_pSlotA, 232);
 OFFSET_ASSERT(appDeviceEnumKind6, m_unkf0, 240);
