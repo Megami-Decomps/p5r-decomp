@@ -152,8 +152,6 @@ char datIsJoinInBattle(s16 id)
 INCLUDE_ASM(datGetItemBag);
 INCLUDE_ASM(datGetAnalyze);
 INCLUDE_ASM(datGetMoney);
-#ifdef NON_MATCHING
-// 3/8 words differ
 void datSetMoney(u32 money)
 {
     s32 value;
@@ -166,12 +164,7 @@ void datSetMoney(u32 money)
     datGlb.itemBagPad = value;
 }
 
-#else
-INCLUDE_ASM(datSetMoney);
-#endif
 
-#ifdef NON_MATCHING
-// 10/12 words differ
 u32 datAddMoney(s32 add)
 {
     s32 money = datGlb.itemBagPad + add;
@@ -185,9 +178,6 @@ u32 datAddMoney(s32 add)
     return result;
 }
 
-#else
-INCLUDE_ASM(datAddMoney);
-#endif
 
 #ifdef NON_MATCHING
 // 1/12 words differ
