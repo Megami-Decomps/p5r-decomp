@@ -1,5 +1,10 @@
 #include "include_asm.h"
 #include "app/battle/btlSoundBoss.h"
+#include "app/data/datUnit.h"
+#include "app/system/shared/shdBitExt.h"
+#include "lib/nn/gfx/detail.h"
+#include "target/core/src/math/gfdMath.h"
+#include "app/battle/ai/btlAICommand.h"
 
 INCLUDE_ASM(btlSoundBattleBankCreate);
 INCLUDE_ASM(btlRequestVoice);

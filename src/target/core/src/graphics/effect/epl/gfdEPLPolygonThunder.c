@@ -6,9 +6,90 @@
 #include "target/core/src/graphics/gfdResources.h"
 #include "target/ps3/src/device/gfdDeviceRender.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLPolygonGlitter.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLRandom.h"
+#include "target/core/src/math/gfdMath.h"
+#include "target/ps3/src/device/gfdDeviceCommand.h"
 
 INCLUDE_ASM(gfdEPLPolygonThunderCreate);
+#ifdef NON_MATCHING
+// 183/564 words differ
+gfdEPLPolygonThunder *gfdEPLPolygonThunderAlloc(u32 type, gfdEPLPolygonThunderSetup *pSetup)
+{
+    u32 number = pSetup->vertexCount;
+    gfdEPLPolygonTypeEntry *pEntry = &((gfdEPLPolygonTypeEntry *)gfdEPLPolygonThunderTypeTable)[type];
+    s32 typeId = pEntry->typeId;
+    gfdEPLPolygonThunder *pThunder = (gfdEPLPolygonThunder *)gfdMemAllocCore((s32)(typeId * number + 176));
+    u8 *parts;
+    u32 *pSeed;
+    u32 i;
+
+    pThunder->parts = pThunder + 1;
+    pThunder->transform.col0.x = 1.0f;
+    pThunder->transform.col1.y = 1.0f;
+    pThunder->transform.col2.z = 1.0f;
+    pThunder->transform.col3.w = 1.0f;
+    pThunder->scale.x = 1.0f;
+    pThunder->scale.y = 1.0f;
+    pThunder->scale.z = 1.0f;
+    pThunder->time = 0.0f;
+    pThunder->refresh = 0.0f;
+    pThunder->transform.col0.y = 0.0f;
+    pThunder->transform.col0.z = 0.0f;
+    pThunder->transform.col0.w = 0.0f;
+    pThunder->transform.col1.x = 0.0f;
+    pThunder->transform.col1.z = 0.0f;
+    pThunder->transform.col1.w = 0.0f;
+    pThunder->transform.col2.x = 0.0f;
+    pThunder->transform.col2.y = 0.0f;
+    pThunder->transform.col2.w = 0.0f;
+    pThunder->transform.col3.x = 0.0f;
+    pThunder->transform.col3.y = 0.0f;
+    pThunder->transform.col3.z = 0.0f;
+    pThunder->number = number;
+    pThunder->rgba = -1;
+    pThunder->type = type;
+    pThunder->dirty = 0;
+    pThunder->material = NULL;
+    if (pSetup->flags & 8) {
+        pThunder->seed = gfdRand();
+        pSeed = (u32 *)&pThunder->seed;
+    } else {
+        pThunder->seed = pSetup->seed;
+        pSeed = (u32 *)&pThunder->seed;
+    }
+    pThunder->vertexBuffer = gfdDeviceRenderCreateVertexBuffer(gfdDeviceEPLPolygonThunderGetVertexSize(number, pSetup->vertexFlags, 66), 0x20000001, 66);
+    pThunder->command[0] = gfdDevCmdAllocEPLPolygonThunderRes(gfdGlb.gfdDeviceRenderResourceHeap, pThunder);
+    pThunder->command[1] = gfdDevCmdAllocEPLPolygonThunderRes(gfdGlb.gfdDeviceRenderResourceHeap, pThunder);
+    pThunder->jobData = gfdThJobEPLPolygonThunderCreateJobData();
+    parts = (u8 *)pThunder->parts;
+    if (pSetup->flags & 2) {
+        void (*pUpdate)(gfdEPLPolygonThunder *, gfdEPLPolygonThunderSetup *, u32, f32) = (void (*)(gfdEPLPolygonThunder *, gfdEPLPolygonThunderSetup *, u32, f32))pEntry->pUpdate;
+        f32 duration = pSetup->duration;
+        u32 count = (u32)((duration / 0.016667f) * (pSetup->lifeMin + pSetup->lifeMax));
+        if (number <= count) {
+            for (i = 0; i != number; i++) {
+                pUpdate(pThunder, pSetup, i, duration * gfdEPLRandFloat(pSeed));
+            }
+        } else {
+            for (i = 0; i != count; i++) {
+                pUpdate(pThunder, pSetup, i, duration * gfdEPLRandFloat(pSeed));
+            }
+            for (i = count; i != number; i++) {
+                *(f32 *)&parts[i * typeId] = -1.0f;
+            }
+        }
+    } else {
+        for (i = 0; i != number; i++) {
+            *(f32 *)&parts[i * typeId] = -1.0f;
+        }
+    }
+    return pThunder;
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonThunderAlloc);
+#endif
+
 #ifdef NON_MATCHING
 // 3/20 words differ
 void gfdEPLPolygonThunderRelease(gfdEPLPolygonThunder *pPolyThunder)
@@ -67,7 +148,53 @@ void gfdEPLPolygonThunderSetColor(gfdEPLPolygonThunder * pPolyFlash, u32 color)
     pPolyFlash->rgba = color;
 }
 
+#ifdef NON_MATCHING
+// 217/268 words differ
+void gfdEPLPolygonThunderReset(gfdEPLPolygonThunder *pPolyThunder)
+{
+    gfdEPLPolygonThunderSetup *pSetup = pPolyThunder->params->pParams;
+    u64 number;
+    gfdEPLPolygonTypeEntry *pEntry;
+    u32 typeId;
+    u8 *parts;
+    u32 i;
+    u64 j;
+
+    if (pSetup->flags & 8) {
+        pPolyThunder->seed = gfdRand();
+    } else {
+        pPolyThunder->seed = pSetup->seed;
+    }
+    number = (u32)pPolyThunder->number;
+    pEntry = &((gfdEPLPolygonTypeEntry *)gfdEPLPolygonThunderTypeTable)[(u32)pPolyThunder->type];
+    typeId = pEntry->typeId;
+    parts = (u8 *)pPolyThunder->parts;
+    if (pSetup->flags & 2) {
+        void (*pUpdate)(gfdEPLPolygonThunder *, gfdEPLPolygonThunderSetup *, u32, f32) = (void (*)(gfdEPLPolygonThunder *, gfdEPLPolygonThunderSetup *, u32, f32))pEntry->pUpdate;
+        f32 duration = pSetup->duration;
+        u32 count = (u32)((duration / 0.016667f) * (pSetup->lifeMin + pSetup->lifeMax));
+        if ((u32)number <= count) {
+            for (i = 0; i != (u32)number; i++) {
+                pUpdate(pPolyThunder, pSetup, i, duration * gfdEPLRandFloat((u32 *)&pPolyThunder->seed));
+            }
+        } else {
+            for (i = 0; i != count; i++) {
+                pUpdate(pPolyThunder, pSetup, i, duration * gfdEPLRandFloat((u32 *)&pPolyThunder->seed));
+            }
+            for (j = count; j != number; j++) {
+                *(f32 *)&parts[(u32)j * typeId] = -1.0f;
+            }
+        }
+    } else {
+        for (j = 0; j != number; j++) {
+            *(f32 *)&parts[(u32)j * typeId] = -1.0f;
+        }
+    }
+}
+#else
 INCLUDE_ASM(gfdEPLPolygonThunderReset);
+#endif
+
 u32 gfdEPLPolygonThunderGetTypeMax()
 {
     return 3;

@@ -7,6 +7,11 @@
 #include "app/facility/fclCombine.h"
 #include "app/community/cmmCommunity.h"
 #include "app/data/datItem.h"
+#include "app/facility/combine/fclCmbRootHelp.h"
+#include "app/graphics/fade/fade.h"
+#include "app/system/shared/shdList.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 datPersonaTable *fclCmbMisc_GetFormat(s16 id)
 {

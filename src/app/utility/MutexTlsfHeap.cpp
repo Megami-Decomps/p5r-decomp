@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "app/utility/MutexTlsfHeap.h"
 #include "lib/TlsfHeap.h"
+#include "lib/nn/gfx/detail.h"
+#include "app/utility/utlFrame.h"
 
 INCLUDE_ASM(_ZN13MutexTlsfHeap7GetNameEv);
 INCLUDE_ASM(_ZN13MutexTlsfHeapD1Ev);

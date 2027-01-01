@@ -4,6 +4,9 @@
 #include "app/field/fldProcOption_2.h"
 #include "app/mission/msnWindow.h"
 #include "app/test/khFontTest.h"
+#include "app/camp/cmpUi.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cmpDrawStampPanelGlobal);
 INCLUDE_ASM(cmpDrawStampPanel);
@@ -86,7 +89,19 @@ s32 msnImageGetCount(void)
 INCLUDE_ASM(subGalleryGetListData);
 INCLUDE_ASM(msnItemTableGetEntry);
 INCLUDE_ASM(msnRecordTableGetRecord);
+#ifdef NON_MATCHING
+// 5/20 words differ
+s32 msnRecordTableGetRecordValue(s64 index)
+{
+    u32 i = (u32)index;
+    u8 *data = msnRecordTableData.pData;
+    u8 *pEntry = data + ((u32 *)data)[4] + i * 20ull;
+    return ((u16 *)pEntry)[13];
+}
+#else
 INCLUDE_ASM(msnRecordTableGetRecordValue);
+#endif
+
 INCLUDE_ASM(msnMypGetEntryValue);
 INCLUDE_ASM(msnMypGetEntryData);
 s32 khDataGetEntryCount(void)
@@ -98,4 +113,15 @@ s32 khDataGetEntryCount(void)
 }
 
 INCLUDE_ASM(testMenuDraw);
+#ifdef NON_MATCHING
+// 6/16 words differ
+s32 khDataGetEntryKind(s64 index)
+{
+    u32 i = (u32)index;
+    u8 *data = khFontTestItemTable;
+    u8 *pEntry = data + ((u32 *)data)[4] + i * 20ull;
+    return ((u16 *)pEntry)[8];
+}
+#else
 INCLUDE_ASM(khDataGetEntryKind);
+#endif

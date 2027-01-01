@@ -14,6 +14,12 @@
 #include "app/system/font/itfMesManager.h"
 #include "app/battle/camera/btlCamera.h"
 #include "app/data/datGlobal.h"
+#include "app/battle/btlAction_3.h"
+#include "app/battle/btlPackage.h"
+#include "app/battle/cutin/btlCutIn.h"
+#include "app/data/datPlayer.h"
+#include "app/field/fldMain.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 s32 scrCommand_AI_RND(void)
 {
@@ -257,7 +263,14 @@ INCLUDE_ASM(btlAIScript_AI_CHK_SLIP);
 INCLUDE_ASM(btlAIScript_AI_CHK_COMPARE_ENEMY_LEVEL);
 INCLUDE_ASM(btlAIScript_AI_CHK_WALL);
 INCLUDE_ASM(btlAIScript_AI_CHK_NONE);
-INCLUDE_ASM(btlAIScript_AI_ACT_DANGERUP);
+s64 btlAIScript_AI_ACT_DANGERUP(void)
+{
+    scrGetActiveUserData();
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    ai->m_Command = (btl::AI::Command)17;
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_TAR_RANDOM);
 INCLUDE_ASM(btlAIScript_AI_TAR_HPMIN);
 INCLUDE_ASM(btlAIScript_AI_TAR_LVMIN);
@@ -814,7 +827,14 @@ INCLUDE_ASM(btlAIScript_AI_CHK_ENALLDOWN);
 INCLUDE_ASM(btlAIScript_AI_GET_BOSSDAMAGE);
 INCLUDE_ASM(btlAIScript_AI_CLEAR_BOSSDAMAGE);
 INCLUDE_ASM(btlAIScript_AI_GET_ACTUID);
-INCLUDE_ASM(btlAIScript_AI_SET_VOICE);
+s64 btlAIScript_AI_SET_VOICE(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    s32 voice = scrGetIntPara(0);
+    talk->PlayVoice(voice);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_GET_UNI_DARK);
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_TALK_FLAG);
 INCLUDE_ASM(btlAIScript_AI_CHK_ID_STRONG_FLAG);
@@ -822,9 +842,21 @@ INCLUDE_ASM(btlAIScript_AI_SET_TALK_ITEM);
 INCLUDE_ASM(btlAIScript_AI_SET_TALK_ITEM_RARE);
 INCLUDE_ASM(btlAIScript_AI_ACT_DEBUFF);
 INCLUDE_ASM(btlAIScript_AI_ACT_UNKNOWN_ATTR);
-INCLUDE_ASM(btlAIScript_AI_GET_TALK_MAJOR);
+s64 btlAIScript_AI_GET_TALK_MAJOR(void)
+{
+    scrGetActiveUserData();
+    scrSetIntReturnValue(fldMainGetMajorID());
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_CHK_EXCEPTION);
-INCLUDE_ASM(btlAIScript_AI_CHK_ROUNDUP);
+s64 btlAIScript_AI_CHK_ROUNDUP(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    scrSetIntReturnValue(btlActionIsAllStatusOk(ai->m_pPackage));
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_SET_MSGVAR);
 INCLUDE_ASM(btlAIScript_AI_CHK_GUN);
 INCLUDE_ASM(btlAIScript_BTL_CHK_ENCOUNTFLAG);
@@ -868,10 +900,23 @@ s32 sortFunc_Name(void *a_pDataA, void *a_pDataB)
     return 1;
 }
 
-INCLUDE_ASM(btlAIScript_BTL_TALK_GET_SELECTNO);
+s64 btlAIScript_BTL_TALK_GET_SELECTNO(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    gfw::SmartPointer<btl::Gui> spGui(ai->m_pPackage->m_spGui);
+    scrSetIntReturnValue(spGui.m_p->GetSelectedNo());
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_BTL_TALK_SET_RESETCAMERA);
 INCLUDE_ASM(btlAIScript_BTL_TALK_SET_ASSIST);
-INCLUDE_ASM(btlAIScript_BTL_TALK_GET_YOSHIDACOOP);
+s64 btlAIScript_BTL_TALK_GET_YOSHIDACOOP(void)
+{
+    btl::Talk *talk = (btl::Talk *)scrGetActiveUserDataEx(0);
+    scrSetIntReturnValue(talk->m_Variant);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_BTL_TALK_CHK_USONAKI);
 INCLUDE_ASM(btlAIScript_BTL_CHK_NOTPHYSICAL);
 INCLUDE_ASM(btlAIScript_AI_ACT_BADSKILL);
@@ -884,15 +929,57 @@ INCLUDE_ASM(btlAIScript_AI_GET_UID_IDSUPPORT);
 INCLUDE_ASM(btlAIScript_AI_GET_UID_IDNOTBAD);
 INCLUDE_ASM(btlAIScript_AI_GET_UID_IDNOTSUPPORT);
 INCLUDE_ASM(btlAIScript_BTL_CUTIN_CREATE);
-INCLUDE_ASM(btlAIScript_BTL_CUTIN_SYNC);
-INCLUDE_ASM(btlAIScript_BTL_CUTIN_START);
-INCLUDE_ASM(btlAIScript_BTL_CUTIN_START_SYNC);
+s64 btlAIScript_BTL_CUTIN_SYNC(void)
+{
+    gfdTask *task = gfdTaskFindByName("btl_persona_cutin");
+    s32 isStart = btlPersonaCutInIsStart(task);
+    scrSetIntReturnValue(0);
+    return isStart & 1;
+}
+
+s64 btlAIScript_BTL_CUTIN_START(void)
+{
+    gfdTask *task = gfdTaskFindByName("btl_persona_cutin");
+    btlPersonaCutInSync(task);
+    scrSetIntReturnValue(0);
+    return 1;
+}
+
+s64 btlAIScript_BTL_CUTIN_START_SYNC(void)
+{
+    gfdTask *task = gfdTaskFindByName("btl_persona_cutin");
+    s32 isStarted = btlPersonaCutInFadeoutStarted(task);
+    scrSetIntReturnValue(0);
+    return isStarted & 1;
+}
+
 INCLUDE_ASM(btlAIScript_BTL_CUTIN_END_SYNC);
-INCLUDE_ASM(btlAIScript_BTL_CUTIN_DELETE);
-INCLUDE_ASM(btlAIScript_BTL_TALK_EXIST_BLANK);
+s64 btlAIScript_BTL_CUTIN_DELETE(void)
+{
+    gfdTask *task = gfdTaskFindByName("btl_persona_cutin");
+    btlCutinTaskSetDelete(task);
+    scrSetIntReturnValue(0);
+    return 1;
+}
+
+s64 btlAIScript_BTL_TALK_EXIST_BLANK(void)
+{
+    btl::AI *ai = (btl::AI *)scrGetActiveUserData();
+    scrSetIntReturnValue(btlPackageHasReinforcementUnit(ai->m_pPackage) & 1);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_AI_GET_ENTALK_ITEM);
 INCLUDE_ASM(btlAIScript_AI_GET_ENTALK_MONEY);
-INCLUDE_ASM(btlAIScript_BTL_TALK_ALLY_SPEAKER);
+s64 btlAIScript_BTL_TALK_ALLY_SPEAKER(void)
+{
+    u16 playerId = scrGetIntPara(0);
+    u32 messageId = scrGetMessageID();
+    char *name = datPlayerGetLastName(playerId);
+    itfMesMngSetSpeakerName(messageId, (s64)name, 1);
+    return 1;
+}
+
 INCLUDE_ASM(btlAIScript_BTL_TALK_REQ_SKILLNAME);
 INCLUDE_ASM(btlAIScript_BTL_TALK_REQ_JYOKYO);
 INCLUDE_ASM(btlAIScript_AI_ADD_REINFORCEMENT);

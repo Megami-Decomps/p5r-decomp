@@ -4,6 +4,16 @@
 #include "app/field/fldUnit.h"
 #include "app/field/fldLocal_3.h"
 #include "app/field/fldEnemyEmy.h"
+#include "app/field/enemy/fldEnemyMisc.h"
+#include "app/field/fldEnemy.h"
+#include "app/field/fldEnemyLocal.h"
+#include "app/field/fldMisc.h"
+#include "app/field/fldPC.h"
+#include "app/graphics/icon/icnMain.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/field/fldEnemyHear.h"
+#include "app/field/fldMainEnemy.h"
+#include "app/field/fldLocal.h"
 
 INCLUDE_ASM(findTrans_1);
 INCLUDE_ASM(fldEmyBaseExitCheck);

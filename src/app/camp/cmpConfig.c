@@ -362,7 +362,53 @@ INCLUDE_ASM(cmpCallRelativeC);
 INCLUDE_ASM(cmpConfigCategoryTaskUpdate);
 INCLUDE_ASM(cmpCopyRefPairs);
 INCLUDE_ASM(cmpTaskMenuFinalize);
-INCLUDE_ASM(cmpReleaseAllRefs);
+u32 *cmpReleaseAllRefs(u32 ** pRefs)
+{
+    if (pRefs[13] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[13]);
+    }
+    if (pRefs[12] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[12]);
+    }
+    if (pRefs[11] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[11]);
+    }
+    if (pRefs[10] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[10]);
+    }
+    if (pRefs[9] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[9]);
+    }
+    if (pRefs[8] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[8]);
+    }
+    if (pRefs[7] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[7]);
+    }
+    if (pRefs[6] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[6]);
+    }
+    if (pRefs[5] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[5]);
+    }
+    if (pRefs[4] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[4]);
+    }
+    if (pRefs[3] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[3]);
+    }
+    if (pRefs[2] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[2]);
+    }
+    if (pRefs[1] != NULL) {
+        utlRefCountedRelease((utlRefCounted2 *)pRefs[1]);
+    }
+    if (pRefs[0] != NULL) {
+        return utlRefCountedRelease((utlRefCounted2 *)pRefs[0]);
+    }
+    return NULL;
+}
+
 INCLUDE_ASM(cmpTaskMenuDelete);
 INCLUDE_ASM(cmpConfigGraphicsMenuInit);
 INCLUDE_ASM(cmpConfigGraphicsBindingsCreate);

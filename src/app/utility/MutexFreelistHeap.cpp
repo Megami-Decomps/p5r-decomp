@@ -1,5 +1,8 @@
 #include "include_asm.h"
 #include "app/utility/MutexFreelistHeap.h"
+#include "lib/FreelistHeap.h"
+#include "lib/nn/gfx/detail.h"
+#include <new>
 
 INCLUDE_ASM(_ZN17MutexFreelistHeapD1Ev);
 INCLUDE_ASM(nxOsHeapCreateMain);
@@ -27,8 +30,16 @@ INCLUDE_ASM(_ZN17MutexFreelistHeap9allocTailEmi);
 INCLUDE_ASM(_ZN17MutexFreelistHeap4freeEPv);
 INCLUDE_ASM(_ZN12FreelistHeap11getTypeNameEv);
 INCLUDE_ASM(_ZN17MutexFreelistHeap7getInfoEPv);
-INCLUDE_ASM(_ZN12FreelistHeap14getBufferStartEv);
-INCLUDE_ASM(_ZN12FreelistHeap12getBufferEndEv);
+s64 FreelistHeap::getBufferStart()
+{
+    return m_pBegin;
+}
+
+s64 FreelistHeap::getBufferEnd()
+{
+    return m_pEnd;
+}
+
 INCLUDE_ASM(_ZN12FreelistHeap13getAllocCountEv);
 INCLUDE_ASM(_ZN12FreelistHeap17getAllocCallCountEv);
 s64 HeapBase::IsReady()

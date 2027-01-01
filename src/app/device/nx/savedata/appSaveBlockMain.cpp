@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appSaveBlockMain.h"
+#include "app/device/nx/savedata/appRecordTable.h"
+#include "app/device/nx/savedata/appSave.h"
 
 INCLUDE_ASM(_ZN16appSaveBlockMainC1Ev);
 INCLUDE_ASM(_ZN21appSaveBlockTableMainD0Ev);

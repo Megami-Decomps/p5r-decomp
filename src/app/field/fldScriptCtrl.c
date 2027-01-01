@@ -5,6 +5,7 @@
 #include "target/core/src/kernel/gfdTask.h"
 #include "app/shared/shdPersona.h"
 #include "app/system/font/itfMesManager.h"
+#include "app/data/datGlobal.h"
 
 gfdTask *fldScriptSetEplFlag(void)
 {

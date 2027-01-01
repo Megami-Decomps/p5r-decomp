@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/device/nx/savedata/appDeviceLookupTable.h"
+#include "app/device/nx/savedata/appRecordTable.h"
 
 INCLUDE_ASM(_ZN20appDeviceLookupTableD0Ev);
 INCLUDE_ASM(_ZN20appDeviceLookupTable5ResetEv);
