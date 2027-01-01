@@ -21,8 +21,6 @@
 #include "app/battle/btlFormation.h"
 #include "new"
 
-#ifdef NON_MATCHING
-// 21/108 words differ
 gfdTask *btlStart(gfdTask *pParent, datEncount *pEncount)
 {
     btl::Package *pPackage = btl::Package::Create(pEncount, *(gfw::SmartPointer<btl::Formation> *)&btlEffectHolder);
@@ -35,9 +33,6 @@ gfdTask *btlStart(gfdTask *pParent, datEncount *pEncount)
     return gfdTaskStartCore(pParent, "battle", 6, 6, 0, 0, (s32(*)(gfdTask *, f32))battleUpdate,
                             (s32(*)(gfdTask *))battleRender, battleShutdown, pPackage, pBattle);
 }
-#else
-INCLUDE_ASM(btlStart);
-#endif
 
 INCLUDE_ASM(_Z12battleUpdateP11gfdTask_tagf);
 void *battleRender(gfdTask *id)
@@ -92,8 +87,6 @@ INCLUDE_ASM(btlSequenceShutdown);
 #endif
 
 INCLUDE_ASM(btlFindTask);
-#ifdef NON_MATCHING
-// 12/28 words differ
 gfdTask *btlInitRead(gfdTask *parent)
 {
     u32 *pWork = (u32 *)gfdMemAllocCore(4);
@@ -101,9 +94,6 @@ gfdTask *btlInitRead(gfdTask *parent)
     return gfdTaskStartCore(parent, "battle_init_read", 0, 0, 0, 0, (s32 (*)(gfdTask *, f32))btlInitReadUpdate, nullptr, btlInitReadShutdown, pWork, nullptr);
 }
 
-#else
-INCLUDE_ASM(btlInitRead);
-#endif
 
 INCLUDE_ASM(_Z17btlInitReadUpdateP11gfdTask_tagf);
 void btlInitReadShutdown(gfdTask_tag* id)

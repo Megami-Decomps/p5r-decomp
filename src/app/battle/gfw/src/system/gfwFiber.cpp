@@ -13,8 +13,6 @@ gfw::Fiber::~Fiber()
 }
 
 // D0 is emitted with the D1 definition
-#ifdef NON_MATCHING
-// 8/27 words differ
 gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 stackSize)
 {
     gfw::Fiber *pFiber = new gfw::Fiber;
@@ -25,9 +23,6 @@ gfw::Fiber *gfw::Fiber::Create(gfw::FiberProcedure *pProcedure, void *pArg, s32 
     pFiber->m_pEntity = gfdFiberCreate(reinterpret_cast<s32 (*)(u64)>(_FiberEntry), pFiber, stackSize);
     return pFiber;
 }
-#else
-INCLUDE_ASM(_ZN3gfw5Fiber6CreateEPNS_14FiberProcedureEPvi);
-#endif
 
 INCLUDE_ASM(_Z11_FiberEntryy);
 void gfw::Fiber::Switch()
