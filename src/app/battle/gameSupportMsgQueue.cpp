@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/battle/gameSupportMsgQueue.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN19gameSupportMsgQueue12ApplyPackageElPN3btl7PackageE);
 INCLUDE_ASM(_ZN19gameSupportMsgQueue15CreateMarkedAltEv);

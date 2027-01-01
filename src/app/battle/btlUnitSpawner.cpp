@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/btlUnitSpawner.h"
+#include "app/field/fldSoundPlay.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(_ZN14btlUnitSpawner9UnitClearEP19btlUnitClearArg_tag);
 INCLUDE_ASM(_ZN14btlUnitSpawner11UnitRebuildEP21btlUnitRebuildArg_tag);

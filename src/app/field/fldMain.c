@@ -40,6 +40,9 @@
 #include "app/field/fldATDng.h"
 #include "app/camp/campNet.h"
 #include "app/event/evtSoundFast.h"
+#include "app/resource/appResrc_4.h"
+#include "app/calendar/date/cldDate.h"
+#include "app/field/fldHit.h"
 
 INCLUDE_ASM(fldMainFadeOutRequest);
 char *fldMainFadeSyncTaskStart(fldFadeSync *a0)
@@ -183,9 +186,10 @@ INCLUDE_ASM(fldMainReleaseResources);
 // 1/36 words differ
 s32 fldLocalGetEncountRate(void)
 {
-    fldCmnParam *pParam = fldCmnGetParam();
+    fldCmnParam *pParam;
     u32 percent;
 
+    pParam = fldCmnGetParam();
     if (!fldLocalCheckLocalSaveFlag(2) && (u16)fldLocalGetSaveCount() >= pParam->saveNum)
     {
         return 100;
@@ -193,15 +197,15 @@ s32 fldLocalGetEncountRate(void)
     percent = (u8)fldLocalGetSavePercent();
     if (fldLocalCheckSafeRoomFlag())
     {
-        percent += pParam->percentAdd;
+        percent = pParam->percentAdd + percent;
     }
     if (fldLocalCheckEncountRateUpFlag())
     {
-        percent = pParam->saveMode + percent;
+        percent += pParam->saveMode;
     }
     else if (fldLocalCheckEncountRateBaseFlag())
     {
-        percent = pParam->loadMode + percent;
+        percent += pParam->loadMode;
     }
     if (percent >= 100)
     {
@@ -1304,19 +1308,20 @@ INCLUDE_ASM(setLoadStart);
 
 INCLUDE_ASM(fldMainGetDngBGResrc);
 #ifdef NON_MATCHING
-// 25/68 words differ
+// 24/68 words differ
 char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit)
 {
+    _VmathQuat *pRot;
+    fldUnitPose_t *pPose;
     _VmathVector3 pos;
     _VmathVector3 orient;
     f32 delta[4];
-    fldUnitPose_t *pPose;
-    _VmathQuat *pRot;
-    bool bCrowd;
-    bool bZero;
-    bool bNpc;
+    char bCrowd;
+    char bZero;
+    char bNpc;
 
-    if (!fldUnitCheckValidAndFlagged((fldPartySlot *)pUnit)) {
+    if (!fldUnitCheckValidAndFlagged(pUnit))
+    {
         return 0;
     }
     pRot = fldUnitGetRotation(pUnit);
@@ -1329,15 +1334,15 @@ char npcCheckUnitCollision(ResrcFieldMng_t *pResFldMng, fldUnit_t *pUnit)
     delta[1] = pos.y - pPose->pos.y;
     delta[2] = pos.z - pPose->pos.z;
     bCrowd = fldCrowdUnitCheckCollision(pResFldMng->pCrowdCtrl, &pos.x, delta, &orient);
-    bZero = fldReturnZero();
+    bZero = fldReturnZero(pResFldMng->pCollisExtra, &pos.x, delta, &orient);
     bNpc = fldNpcTestCollision(pResFldMng->pNpcCollis, &pos.x, delta, &orient);
-    if (bCrowd || bZero || bNpc) {
+    if (bCrowd || bZero || bNpc)
+    {
         fldUnitSetPosition(pUnit, &pos);
         return 1;
     }
     return 0;
 }
-
 #else
 INCLUDE_ASM(npcCheckUnitCollision);
 #endif

@@ -36,6 +36,8 @@
 #include "app/field/fldHit.h"
 #include "app/field/fldResource.h"
 #include "app/field/panel/fldDngFilter.h"
+#include "app/field/fldCulling.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);

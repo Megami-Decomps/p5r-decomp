@@ -2,22 +2,67 @@
 #include "target/core/src/graphics/gfdRenderDevice.h"
 #include "lib/needle/needle/ResourceArray.h"
 
-INCLUDE_ASM(_ZN15gfdRenderDevice5FlushEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice7PresentEv);
+s64 gfdRenderDevice::Flush()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Flush();
+}
+
+s64 gfdRenderDevice::Present()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Present();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice8SetLayerEl);
-INCLUDE_ASM(_ZN15gfdRenderDevice5BeginEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice3EndEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice5ResetEv);
+s64 gfdRenderDevice::Begin()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Begin();
+}
+
+s64 gfdRenderDevice::End()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->End();
+}
+
+s64 gfdRenderDevice::Reset()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Reset();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice7SetModeEl);
 INCLUDE_ASM(_ZN15gfdRenderDevice9SetFilterEl);
-INCLUDE_ASM(_ZN15gfdRenderDevice4LockEv);
+s64 gfdRenderDevice::Lock()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Lock();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice10DrawSpriteElllljlj);
 INCLUDE_ASM(_ZN15gfdRenderDevice8DrawRectEjjl);
-INCLUDE_ASM(_ZN15gfdRenderDevice6UnlockEv);
+s64 gfdRenderDevice::Unlock()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Unlock();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice8DrawTextEjjjll);
-INCLUDE_ASM(_ZN15gfdRenderDevice4WaitEv);
+s64 gfdRenderDevice::Wait()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Wait();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice8DrawLineEljjl);
-INCLUDE_ASM(_ZN15gfdRenderDevice4SyncEv);
+s64 gfdRenderDevice::Sync()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Sync();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice8SetColorEljj);
 INCLUDE_ASM(_ZN15gfdRenderDevice9DrawImageEljljj);
 INCLUDE_ASM(_ZN15gfdRenderDevice8SetBlendEjjj);
@@ -33,7 +78,11 @@ s64 gfdRenderDevice::SetDepth(long a0, u32 a1)
 
 INCLUDE_ASM(_ZN15gfdRenderDevice8DrawMeshElljlj);
 INCLUDE_ASM(_ZN15gfdRenderDevice7SetFlagEj);
-INCLUDE_ASM(_ZN15gfdRenderDevice5PauseEv);
+s64 gfdRenderDevice::Pause()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Pause();
+}
 
 s64 gfdRenderDevice::Attach(long a0)
 {
@@ -47,11 +96,36 @@ s64 gfdRenderDevice::Detach(long a0)
     return pRef->Detach(a0);
 }
 
-INCLUDE_ASM(_ZN15gfdRenderDevice6ResumeEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice5ClearEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice6CommitEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice4PollEv);
-INCLUDE_ASM(_ZN15gfdRenderDevice5CloseEv);
+s64 gfdRenderDevice::Resume()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Resume();
+}
+
+s64 gfdRenderDevice::Clear()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Clear();
+}
+
+s64 gfdRenderDevice::Commit()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Commit();
+}
+
+s64 gfdRenderDevice::Poll()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Poll();
+}
+
+s64 gfdRenderDevice::Close()
+{
+    gfdRenderDevice *pRef = GetPreviewRef();
+    return pRef->Close();
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice9SetBufferEjlj);
 s64 gfdRenderDevice::Bind(long a0, u32 a1)
 {
@@ -137,7 +211,12 @@ s64 gfdRenderDevice::PreviewSetBuffer(long a0, u32 a1)
     return pRef->PreviewSetBuffer(a0, a1);
 }
 
-INCLUDE_ASM(_ZN15gfdRenderDevice21PreviewSetIndexBufferElj);
+s64 gfdRenderDevice::PreviewSetIndexBuffer(long hBuffer, u32 flags)
+{
+    gfdRenderDevice *pRef = GetPreviewContext();
+    return pRef->PreviewSetIndexBuffer(hBuffer, flags);
+}
+
 INCLUDE_ASM(_ZN15gfdRenderDevice16PreviewSetTargetEcl);
 
 s64 gfdRenderDevice::PreviewBeginPass(long a0)
