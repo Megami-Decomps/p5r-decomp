@@ -305,40 +305,18 @@ OFFSET_ASSERT(_cmp_item_draw_type, unk487b4, 296884);
 /// Size 0x270.
 typedef struct cmpForceCampItemWork_tag
 {
-    u8 unk0[76]; ///< 0x0
-    f32 zoomStart; ///< 0x4C
-    f32 zoomEnd; ///< 0x50
-    u8 unk54[24]; ///< 0x54
-    f32 panStart; ///< 0x6C
-    f32 panEnd; ///< 0x70
-    u8 unk74[24]; ///< 0x74
-    f32 tiltStart; ///< 0x8C
-    f32 tiltEnd; ///< 0x90
-    u8 unk94[24]; ///< 0x94
-    f32 rollStart; ///< 0xAC
-    f32 rollEnd; ///< 0xB0
-    u8 unkb4[24]; ///< 0xB4
-    f32 slideStart; ///< 0xCC
-    f32 slideEnd; ///< 0xD0
-    u8 unkd4[24]; ///< 0xD4
-    f32 spinStart; ///< 0xEC
-    f32 spinEnd; ///< 0xF0
-    u8 unkf4[24]; ///< 0xF4
-    f32 driftStart; ///< 0x10C
-    f32 driftEnd; ///< 0x110
-    u8 unk114[24]; ///< 0x114
-    f32 liftStart; ///< 0x12C
-    f32 liftEnd; ///< 0x130
-    u8 unk134[24]; ///< 0x134
-    f32 swayStart; ///< 0x14C
-    f32 swayEnd; ///< 0x150
-    u8 unk154[24]; ///< 0x154
-    f32 fadeStart; ///< 0x16C
-    f32 fadeEnd; ///< 0x170
-    u8 unk174[24]; ///< 0x174
-    f32 shakeStart; ///< 0x18C
-    f32 shakeEnd; ///< 0x190
-    u8 unk194[20]; ///< 0x194
+    u8 unk0[72]; ///< 0x0
+    _cmpSeqBase_t zoomSeq; ///< 0x48
+    _cmpSeqBase_t panSeq; ///< 0x68
+    _cmpSeqBase_t tiltSeq; ///< 0x88
+    _cmpSeqBase_t rollSeq; ///< 0xA8
+    _cmpSeqBase_t slideSeq; ///< 0xC8
+    _cmpSeqBase_t spinSeq; ///< 0xE8
+    _cmpSeqBase_t driftSeq; ///< 0x108
+    _cmpSeqBase_t liftSeq; ///< 0x128
+    _cmpSeqBase_t swaySeq; ///< 0x148
+    _cmpSeqBase_t fadeSeq; ///< 0x168
+    _cmpSeqBase_t shakeSeq; ///< 0x188
     f32 brightCur; ///< 0x1A8
     s32 brightGoal; ///< 0x1AC
     u8 unk1b0[16]; ///< 0x1B0
@@ -368,39 +346,17 @@ typedef struct cmpForceCampItemWork_tag
 } cmpForceCampItemWork;
 SIZE_ASSERT(cmpForceCampItemWork, 624);
 OFFSET_ASSERT(cmpForceCampItemWork, unk0, 0);
-OFFSET_ASSERT(cmpForceCampItemWork, zoomStart, 76);
-OFFSET_ASSERT(cmpForceCampItemWork, zoomEnd, 80);
-OFFSET_ASSERT(cmpForceCampItemWork, unk54, 84);
-OFFSET_ASSERT(cmpForceCampItemWork, panStart, 108);
-OFFSET_ASSERT(cmpForceCampItemWork, panEnd, 112);
-OFFSET_ASSERT(cmpForceCampItemWork, unk74, 116);
-OFFSET_ASSERT(cmpForceCampItemWork, tiltStart, 140);
-OFFSET_ASSERT(cmpForceCampItemWork, tiltEnd, 144);
-OFFSET_ASSERT(cmpForceCampItemWork, unk94, 148);
-OFFSET_ASSERT(cmpForceCampItemWork, rollStart, 172);
-OFFSET_ASSERT(cmpForceCampItemWork, rollEnd, 176);
-OFFSET_ASSERT(cmpForceCampItemWork, unkb4, 180);
-OFFSET_ASSERT(cmpForceCampItemWork, slideStart, 204);
-OFFSET_ASSERT(cmpForceCampItemWork, slideEnd, 208);
-OFFSET_ASSERT(cmpForceCampItemWork, unkd4, 212);
-OFFSET_ASSERT(cmpForceCampItemWork, spinStart, 236);
-OFFSET_ASSERT(cmpForceCampItemWork, spinEnd, 240);
-OFFSET_ASSERT(cmpForceCampItemWork, unkf4, 244);
-OFFSET_ASSERT(cmpForceCampItemWork, driftStart, 268);
-OFFSET_ASSERT(cmpForceCampItemWork, driftEnd, 272);
-OFFSET_ASSERT(cmpForceCampItemWork, unk114, 276);
-OFFSET_ASSERT(cmpForceCampItemWork, liftStart, 300);
-OFFSET_ASSERT(cmpForceCampItemWork, liftEnd, 304);
-OFFSET_ASSERT(cmpForceCampItemWork, unk134, 308);
-OFFSET_ASSERT(cmpForceCampItemWork, swayStart, 332);
-OFFSET_ASSERT(cmpForceCampItemWork, swayEnd, 336);
-OFFSET_ASSERT(cmpForceCampItemWork, unk154, 340);
-OFFSET_ASSERT(cmpForceCampItemWork, fadeStart, 364);
-OFFSET_ASSERT(cmpForceCampItemWork, fadeEnd, 368);
-OFFSET_ASSERT(cmpForceCampItemWork, unk174, 372);
-OFFSET_ASSERT(cmpForceCampItemWork, shakeStart, 396);
-OFFSET_ASSERT(cmpForceCampItemWork, shakeEnd, 400);
-OFFSET_ASSERT(cmpForceCampItemWork, unk194, 404);
+OFFSET_ASSERT(cmpForceCampItemWork, zoomSeq, 72);
+OFFSET_ASSERT(cmpForceCampItemWork, panSeq, 104);
+OFFSET_ASSERT(cmpForceCampItemWork, tiltSeq, 136);
+OFFSET_ASSERT(cmpForceCampItemWork, rollSeq, 168);
+OFFSET_ASSERT(cmpForceCampItemWork, slideSeq, 200);
+OFFSET_ASSERT(cmpForceCampItemWork, spinSeq, 232);
+OFFSET_ASSERT(cmpForceCampItemWork, driftSeq, 264);
+OFFSET_ASSERT(cmpForceCampItemWork, liftSeq, 296);
+OFFSET_ASSERT(cmpForceCampItemWork, swaySeq, 328);
+OFFSET_ASSERT(cmpForceCampItemWork, fadeSeq, 360);
+OFFSET_ASSERT(cmpForceCampItemWork, shakeSeq, 392);
 OFFSET_ASSERT(cmpForceCampItemWork, brightCur, 424);
 OFFSET_ASSERT(cmpForceCampItemWork, brightGoal, 428);
 OFFSET_ASSERT(cmpForceCampItemWork, unk1b0, 432);

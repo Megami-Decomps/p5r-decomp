@@ -86,15 +86,15 @@ INCLUDE_ASM(cmpSkillEffectDone);
 
 void cmpUpdateForceCampSkill(cmpForceCampSkillWork *pWork)
 {
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk0[56], pWork->zoomEnd - pWork->zoomStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk44[20], pWork->panEnd - pWork->panStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk64[20], pWork->tiltEnd - pWork->tiltStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk84[20], pWork->rollEnd - pWork->rollStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unka4[20], pWork->slideEnd - pWork->slideStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkc4[20], pWork->spinEnd - pWork->spinStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unke4[20], pWork->driftEnd - pWork->driftStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk104[20], pWork->liftEnd - pWork->liftStart);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk124[20], pWork->swayEnd - pWork->swayStart);
+    cmpSeqBaseUpdateRate(&pWork->zoomSeq, pWork->zoomSeq.sTime - pWork->zoomSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->panSeq, pWork->panSeq.sTime - pWork->panSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->tiltSeq, pWork->tiltSeq.sTime - pWork->tiltSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->rollSeq, pWork->rollSeq.sTime - pWork->rollSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->slideSeq, pWork->slideSeq.sTime - pWork->slideSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->spinSeq, pWork->spinSeq.sTime - pWork->spinSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->driftSeq, pWork->driftSeq.sTime - pWork->driftSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->liftSeq, pWork->liftSeq.sTime - pWork->liftSeq.timer);
+    cmpSeqBaseUpdateRate(&pWork->swaySeq, pWork->swaySeq.sTime - pWork->swaySeq.timer);
     cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->brightCur, (f32)pWork->brightGoal - pWork->brightCur);
     cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->contrastCur, (f32)pWork->contrastGoal - pWork->contrastCur);
     cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->saturateCur, (f32)pWork->saturateGoal - pWork->saturateCur);

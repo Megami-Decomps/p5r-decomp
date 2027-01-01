@@ -563,31 +563,15 @@ OFFSET_ASSERT(cmpCommuWork, pRes, 456);
 /// Size 0x198.
 typedef struct cmpForceCampCommuWork_tag
 {
-    u8 unk0[52]; ///< 0x0
-    f32 rateA; ///< 0x34
-    f32 targetA; ///< 0x38
-    u8 unk3c[24]; ///< 0x3C
-    f32 rateB; ///< 0x54
-    f32 targetB; ///< 0x58
-    u8 unk5c[24]; ///< 0x5C
-    f32 rateC; ///< 0x74
-    f32 targetC; ///< 0x78
-    u8 unk7c[24]; ///< 0x7C
-    f32 rateD; ///< 0x94
-    f32 targetD; ///< 0x98
-    u8 unk9c[24]; ///< 0x9C
-    f32 rateE; ///< 0xB4
-    f32 targetE; ///< 0xB8
-    u8 unkbc[24]; ///< 0xBC
-    f32 rateF; ///< 0xD4
-    f32 targetF; ///< 0xD8
-    u8 unkdc[24]; ///< 0xDC
-    f32 rateG; ///< 0xF4
-    f32 targetG; ///< 0xF8
-    u8 unkfc[24]; ///< 0xFC
-    f32 rateH; ///< 0x114
-    f32 targetH; ///< 0x118
-    u8 unk11c[20]; ///< 0x11C
+    u8 unk0[48]; ///< 0x0
+    _cmpSeqBase_t seqA; ///< 0x30
+    _cmpSeqBase_t seqB; ///< 0x50
+    _cmpSeqBase_t seqC; ///< 0x70
+    _cmpSeqBase_t seqD; ///< 0x90
+    _cmpSeqBase_t seqE; ///< 0xB0
+    _cmpSeqBase_t seqF; ///< 0xD0
+    _cmpSeqBase_t seqG; ///< 0xF0
+    _cmpSeqBase_t seqH; ///< 0x110
     f32 rateI; ///< 0x130
     f32 targetI; ///< 0x134
     u8 unk138[16]; ///< 0x138
@@ -605,30 +589,14 @@ typedef struct cmpForceCampCommuWork_tag
 } cmpForceCampCommuWork;
 SIZE_ASSERT(cmpForceCampCommuWork, 408);
 OFFSET_ASSERT(cmpForceCampCommuWork, unk0, 0);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateA, 52);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetA, 56);
-OFFSET_ASSERT(cmpForceCampCommuWork, unk3c, 60);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateB, 84);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetB, 88);
-OFFSET_ASSERT(cmpForceCampCommuWork, unk5c, 92);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateC, 116);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetC, 120);
-OFFSET_ASSERT(cmpForceCampCommuWork, unk7c, 124);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateD, 148);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetD, 152);
-OFFSET_ASSERT(cmpForceCampCommuWork, unk9c, 156);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateE, 180);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetE, 184);
-OFFSET_ASSERT(cmpForceCampCommuWork, unkbc, 188);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateF, 212);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetF, 216);
-OFFSET_ASSERT(cmpForceCampCommuWork, unkdc, 220);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateG, 244);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetG, 248);
-OFFSET_ASSERT(cmpForceCampCommuWork, unkfc, 252);
-OFFSET_ASSERT(cmpForceCampCommuWork, rateH, 276);
-OFFSET_ASSERT(cmpForceCampCommuWork, targetH, 280);
-OFFSET_ASSERT(cmpForceCampCommuWork, unk11c, 284);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqA, 48);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqB, 80);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqC, 112);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqD, 144);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqE, 176);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqF, 208);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqG, 240);
+OFFSET_ASSERT(cmpForceCampCommuWork, seqH, 272);
 OFFSET_ASSERT(cmpForceCampCommuWork, rateI, 304);
 OFFSET_ASSERT(cmpForceCampCommuWork, targetI, 308);
 OFFSET_ASSERT(cmpForceCampCommuWork, unk138, 312);

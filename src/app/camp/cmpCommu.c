@@ -38,14 +38,14 @@ INCLUDE_ASM(cmpCommuTryLatch);
 
 void cmpUpdateForceCampCommu(cmpForceCampCommuWork *pWork)
 {
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk0[48], pWork->targetA - pWork->rateA);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk3c[20], pWork->targetB - pWork->rateB);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk5c[20], pWork->targetC - pWork->rateC);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk7c[20], pWork->targetD - pWork->rateD);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unk9c[20], pWork->targetE - pWork->rateE);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkbc[20], pWork->targetF - pWork->rateF);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkdc[20], pWork->targetG - pWork->rateG);
-    cmpSeqBaseUpdateRate((_cmpSeqBase_t *)&pWork->unkfc[20], pWork->targetH - pWork->rateH);
+    cmpSeqBaseUpdateRate(&pWork->seqA, pWork->seqA.sTime - pWork->seqA.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqB, pWork->seqB.sTime - pWork->seqB.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqC, pWork->seqC.sTime - pWork->seqC.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqD, pWork->seqD.sTime - pWork->seqD.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqE, pWork->seqE.sTime - pWork->seqE.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqF, pWork->seqF.sTime - pWork->seqF.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqG, pWork->seqG.sTime - pWork->seqG.timer);
+    cmpSeqBaseUpdateRate(&pWork->seqH, pWork->seqH.sTime - pWork->seqH.timer);
     cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateI, (f32)*(s32 *)&pWork->targetI - pWork->rateI);
     cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateJ, (f32)*(s32 *)&pWork->targetJ - pWork->rateJ);
     cmpStateBaseUpdateRate((cmpStateBaseWork *)&pWork->rateK, (f32)*(s32 *)&pWork->targetK - pWork->rateK);
