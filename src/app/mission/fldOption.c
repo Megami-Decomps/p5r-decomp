@@ -68,10 +68,61 @@ void fldProcOptionClearDirty(void)
     fldProcOptionDirty = 0;
 }
 
-INCLUDE_ASM(fldOptionGetFeatureFlag);
+s32 fldOptionGetFeatureFlag(s64 id)
+{
+    s32 bitId = (u16)id + 10;
+    return (fldProcOptionFlags[(u32)bitId >> 5] >> bitId) & 1;
+}
+
+#ifdef NON_MATCHING
+// 17/20 words differ
+void fldOptionSetFeatureFlag(s64 id, bool bEnable)
+{
+    u32 index = (u16)id + 10;
+    u32 bit = 1 << index;
+    u32 value;
+    if (bEnable)
+    {
+        value = fldProcOptionFlags[index >> 5] | bit;
+    }
+    else
+    {
+        value = fldProcOptionFlags[index >> 5] & ~bit;
+    }
+    fldProcOptionFlags[index >> 5] = value;
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(fldOptionSetFeatureFlag);
-INCLUDE_ASM(fldOptionGetCalendarFlag);
+#endif
+
+s32 fldOptionGetCalendarFlag(s64 id)
+{
+    s32 bitId = (s16)id + 75;
+    return (fldProcOptionFlags[(u32)bitId >> 5] >> bitId) & 1;
+}
+
+#ifdef NON_MATCHING
+// 18/20 words differ
+void fldOptionSetCalendarFlag(s64 id, bool bEnable)
+{
+    s32 bitId = (s16)id + 75;
+    u32 *pFlags = &fldProcOptionFlags[(u32)bitId >> 5];
+    u32 bit = 1 << bitId;
+    if (bEnable)
+    {
+        *pFlags |= bit;
+    }
+    else
+    {
+        *pFlags &= ~bit;
+    }
+    fldProcOptionDirty = 1;
+}
+#else
 INCLUDE_ASM(fldOptionSetCalendarFlag);
+#endif
+
 INCLUDE_ASM(fldOptionGetOrnamentUnlockFlag);
 INCLUDE_ASM(fldProcOptionSetTitleKeysFlag);
 INCLUDE_ASM(fldOptionGetOrnamentSeenFlag);

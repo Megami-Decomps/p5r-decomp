@@ -13,14 +13,38 @@ INCLUDE_ASM(fldOptionGetAwardSeenFlag);
 INCLUDE_ASM(fldOptionSetAwardSeenFlag);
 INCLUDE_ASM(fldAwardFlagCheck);
 INCLUDE_ASM(fldAwardFlagSet);
-INCLUDE_ASM(itfFldProcOptionSetFlag);
+void itfFldProcOptionSetFlag(s64 index, s32 value)
+{
+    fldProcOptionFlags[(u16)index + 2682] = value;
+    fldProcOptionDirty = 1;
+}
+
 s32 fldProcOptionGetFlagValue(u16 index)
 {
     return fldProcOptionFlags[index + 2682];
 }
 
 INCLUDE_ASM(itfResultFlagUpdate);
+#ifdef NON_MATCHING
+// 16/20 words differ
+s64 itfResultValueUpdate(s64 bitIndex, s64 bSet)
+{
+    u32 *pWord = &fldProcOptionFlags[((u16)bitIndex >> 5) + 2746];
+    u32 mask = 1 << bitIndex;
+    u32 v;
+    if (bSet & 1) {
+        v = *pWord | mask;
+    } else {
+        v = *pWord & ~mask;
+    }
+    *pWord = v;
+    fldProcOptionDirty = 1;
+    return bitIndex;
+}
+#else
 INCLUDE_ASM(itfResultValueUpdate);
+#endif
+
 INCLUDE_ASM(fldProcOptionIsFlagSet);
 INCLUDE_ASM(fldProcOptionFlagGet);
 INCLUDE_ASM(fldProcOptionPointGet);
@@ -46,19 +70,32 @@ s32 appDataGetSaveSlotNum(void)
     return gameSaveAppData[0];
 }
 
-INCLUDE_ASM(fldProcOptionCursorSet);
+void fldProcOptionCursorSet(s64 cursor)
+{
+    gameSaveAppData[0] = cursor;
+}
+
 s32 appDataGetSaveId(void)
 {
     return gameSaveAppData[1];
 }
 
-INCLUDE_ASM(fldProcOptionPageSet);
+void fldProcOptionPageSet(s64 page)
+{
+    gameSaveAppData[1] = page;
+}
+
 s32 fldProcOptionKeyTypeGet(void)
 {
     return fldProcOptionKeyType;
 }
 
-INCLUDE_ASM(fldProcOptionKeyTypeSet);
+s64 fldProcOptionKeyTypeSet(s64 keyType)
+{
+    fldProcOptionKeyType = keyType;
+    return keyType;
+}
+
 s32 appOptionGetScaleIndexLow(void) {
     return fldOptionWordA[0];
 }
@@ -71,9 +108,30 @@ s32 fldProcOptionSoundBgmGet(void) {
     return cmpAutoSaveValues[0];
 }
 
-INCLUDE_ASM(cmpAutoSaveSetValue0);
+void cmpAutoSaveSetValue0(s64 value)
+{
+    s32 v = (s32)value;
+    if (v < 0) {
+        v = 0;
+    }
+    if (v >= 10) {
+        v = 10;
+    }
+    cmpAutoSaveValues[0] = v;
+}
+
 s32 fldProcOptionSoundSeGet(void) {
     return cmpAutoSaveValues[1];
 }
 
-INCLUDE_ASM(cmpAutoSaveSetValue1);
+void cmpAutoSaveSetValue1(s64 value)
+{
+    s32 v = (s32)value;
+    if (v < 0) {
+        v = 0;
+    }
+    if (v >= 10) {
+        v = 10;
+    }
+    cmpAutoSaveValues[1] = v;
+}

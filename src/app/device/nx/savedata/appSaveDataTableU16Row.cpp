@@ -4,7 +4,11 @@
 #include "app/field/fldProcSave.h"
 
 INCLUDE_ASM(_ZN22appSaveDataTableU16Row9SetBufferElm);
-INCLUDE_ASM(_ZN22appSaveDataTableU16Row7GetSizeEv);
+s64 appSaveDataTableU16Row::GetSize()
+{
+    return 9636;
+}
+
 bool appSaveDataTableU16Row::CheckRead()
 {
     datTableU16Row *pRow = m_pBuffer;

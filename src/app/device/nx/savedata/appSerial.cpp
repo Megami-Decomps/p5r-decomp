@@ -3,13 +3,24 @@
 #include "app/device/nx/savedata/appSave_2.h"
 #include "new"
 #include "lib/nn/gfx/detail.h"
+#include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/kernel/appInput.h"
 
 INCLUDE_ASM(appSerialListWriteWithCallback);
 INCLUDE_ASM(appSerialFieldCopyUnlessEnd);
 INCLUDE_ASM(appSerialGetInstanceAbort);
 INCLUDE_ASM(_ZN17appDeviceCallbackD0Ev);
 INCLUDE_ASM(_ZN17appDeviceCallback5CloneEv);
-INCLUDE_ASM(_ZN17appDeviceCallback8CopyIntoEP18appDeviceParam_tag);
+s64 appDeviceCallback::CopyInto(appDeviceParam *pParam)
+{
+    appDeviceCallback *pCopy = new (pParam) appDeviceCallback;
+    void *pFunc = m_pFunc;
+    s64 arg = m_Arg;
+    pCopy->m_pFunc = pFunc;
+    pCopy->m_Arg = arg;
+    return (s64)this;
+}
+
 void appDeviceCallback::OnReset()
 {
 }
@@ -30,7 +41,16 @@ INCLUDE_ASM(appSerialReadBindBeta);
 INCLUDE_ASM(appSerialFieldCopyByType);
 INCLUDE_ASM(_ZN21appDeviceCallbackSyncD0Ev);
 INCLUDE_ASM(_ZN21appDeviceCallbackSync5CloneEv);
-INCLUDE_ASM(_ZN21appDeviceCallbackSync8CopyIntoEP18appDeviceParam_tag);
+s64 appDeviceCallbackSync::CopyInto(appDeviceParam *pParam)
+{
+    appDeviceCallbackSync *pCopy = new (pParam) appDeviceCallbackSync;
+    void *pFunc = m_pFunc;
+    s64 arg = m_Arg;
+    pCopy->m_pFunc = pFunc;
+    pCopy->m_Arg = arg;
+    return (s64)this;
+}
+
 void appDeviceCallbackSync::OnReset()
 {
 }
@@ -48,13 +68,32 @@ void appSerialNoOp(s64)
 
 INCLUDE_ASM(_ZN15appDeviceRecordD0Ev);
 INCLUDE_ASM(_ZN15appDeviceRecord5CloneEv);
+#ifdef NON_MATCHING
+// 6/7 words differ
+s64 appDeviceRecord::GetState(appDeviceParam *pParam)
+{
+    void *pHandler = m_pHandler;
+    s64 context = m_Context;
+    appDeviceRecord *pCopy = new (pParam) appDeviceRecord;
+    pCopy->m_pHandler = pHandler;
+    pCopy->m_Context = context;
+    return (s64)this;
+}
+#else
 INCLUDE_ASM(_ZN15appDeviceRecord8GetStateEP18appDeviceParam_tag);
+#endif
+
 void appDeviceRecord::OnReset()
 {
 }
 
 INCLUDE_ASM(_ZN15appDeviceRecord7DestroyEv);
-INCLUDE_ASM(_ZN15appDeviceRecord6InvokeEPm);
+s64 appDeviceRecord::Invoke(u64 *pArg)
+{
+    u64 arg = *pArg;
+    return ((s64 (*)(s64, u64))m_pHandler)(m_Context, arg);
+}
+
 INCLUDE_ASM(_ZN14appDeviceSlotDC1El);
 INCLUDE_ASM(_ZN14appDeviceSlotDD1Ev);
 INCLUDE_ASM(_ZN14appDeviceSlotDD0Ev);
@@ -68,7 +107,16 @@ appDeviceRecordAlt::~appDeviceRecordAlt()
 
 // D0 is emitted with the D1 definition
 INCLUDE_ASM(_ZN18appDeviceRecordAlt5CloneEv);
-INCLUDE_ASM(_ZN18appDeviceRecordAlt8GetStateEP18appDeviceParam_tag);
+s64 appDeviceRecordAlt::GetState(appDeviceParam *pParam)
+{
+    appDeviceRecordAlt *pCopy = new (pParam) appDeviceRecordAlt;
+    void *pFunc = m_pFunc;
+    s64 arg = m_Arg;
+    pCopy->m_pFunc = pFunc;
+    pCopy->m_Arg = arg;
+    return (s64)this;
+}
+
 void appDeviceRecordAlt::OnReset()
 {
 }

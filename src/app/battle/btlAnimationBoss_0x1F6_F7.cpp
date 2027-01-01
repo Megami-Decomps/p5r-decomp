@@ -3,14 +3,65 @@
 
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F7D0Ev);
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710IsFinishedEv);
+#ifdef NON_MATCHING
+// 7/16 words differ
+s64 btl::animation::Boss_0x1F6_F7::IsKindInMask()
+{
+    u32 no = AnimationGetNo();
+    s64 result = 0;
+
+    if (no <= 21)
+    {
+        result = (0x200007u >> no) & 1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712IsKindInMaskEv);
+#endif
+
+#ifdef NON_MATCHING
+// 8/24 words differ
+s64 btl::animation::Boss_0x1F6_F7::PlayIdle(char bOverride, char bLoop)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(0, blend, speed, 1, 1, 0, scale, bOverride & 1, 1, startTime, bLoop & 1, 1);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayIdleEcc);
+#endif
+
 s64 btl::animation::Boss_0x1F6_F7::IsIdle()
 {
     return AnimationGetFirstValue() == 0;
 }
 
+#ifdef NON_MATCHING
+// 11/24 words differ
+s64 btl::animation::Boss_0x1F6_F7::PlayIdleBlend(bool bOverride, bool bLoop)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    bool loop = bLoop;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(0, blend, speed, 1, 1, 0, scale, bOverride, 1, startTime, loop, 1);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F713PlayIdleBlendEbb);
+#endif
+
 bool btl::animation::Boss_0x1F6_F7::IsWaiting()
 {
     return (u32)AnimationGetFirstValue() == 0;
@@ -21,7 +72,24 @@ bool btl::animation::Boss_0x1F6_F7::IsSpecialState()
     return false;
 }
 
+#ifdef NON_MATCHING
+// 9/23 words differ
+s64 btl::animation::Boss_0x1F6_F7::PlayHit(bool bOverride, bool bLoop)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(2, blend, speed, 1, 1, 0, scale, bOverride, 1, startTime, bLoop, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77PlayHitEbb);
+#endif
+
 bool btl::animation::Boss_0x1F6_F7::IsHit()
 {
     return (u32)((btl::animation::Enemy *)this)->AnimationGetFirstValue() == 2;
@@ -37,7 +105,25 @@ bool btl::animation::Boss_0x1F6_F7::IsEscape()
     return (u32)AnimationGetFirstValue() == 21;
 }
 
+#ifdef NON_MATCHING
+// 12/24 words differ
+s64 btl::animation::Boss_0x1F6_F7::PlayIdleLoop(char bOverride, char bLoop)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    char loop = bLoop & 1;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(0, blend, speed, 1, 1, 0, scale, bOverride & 1, 1, startTime, loop, 1);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F712PlayIdleLoopEcc);
+#endif
+
 bool btl::animation::Boss_0x1F6_F7::IsEscaping()
 {
     return (u32)AnimationGetFirstValue() == 21;
@@ -53,7 +139,19 @@ bool btl::animation::Boss_0x1F6_F7::IsActionBusy()
     return IsDizzy();
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78PlayDownEc);
+s64 btl::animation::Boss_0x1F6_F7::PlayDown(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(4, blend, speed, 1, 1, 1, scale, bOverride & 1, 1, startTime, 0, 0);
+}
+
 bool btl::animation::Boss_0x1F6_F7::IsDown()
 {
     return (u32)AnimationGetFirstValue() == 4;
@@ -159,7 +257,19 @@ bool btl::animation::EnemySwitch::IsDown()
     return (u32)((btl::animation::Boss_0x1F6_F7 *)this)->AnimationGetFirstValue() == 19;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710SkillBeginEc);
+s64 btl::animation::Boss_0x1F6_F7::SkillBegin(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(6, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 bool btl::animation::Boss_0x1F6_F7::IsSkillBegin()
 {
     return (u32)AnimationGetFirstValue() == 6;
@@ -175,7 +285,19 @@ void btl::animation::Boss_0x1F6_F7::SkillChantReturn(float, float, char, float)
 {
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F79SkillShotEc);
+s64 btl::animation::Boss_0x1F6_F7::SkillShot(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(8, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 bool btl::animation::Boss_0x1F6_F7::IsSkillShot()
 {
     return (u32)AnimationGetFirstValue() == 8;
@@ -187,7 +309,19 @@ bool btl::animation::Boss_0x1F6_F7::IsSkillWait()
     return (u32)AnimationGetFirstValue() == 9;
 }
 
-INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F78SkillEndEc);
+s64 btl::animation::Boss_0x1F6_F7::SkillEnd(char bOverride)
+{
+    gfw::Vec3 scale;
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(10, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F77ProvokeEcceede);
 bool btl::animation::Boss_0x1F6_F7::IsProvoke()
 {
@@ -221,7 +355,22 @@ bool btl::animation::Boss_0x1F6_F7::IsMoveDown()
     return (u32)AnimationGetFirstValue() == 20;
 }
 
+#ifdef NON_MATCHING
+// 7/19 words differ
+s64 btl::animation::Boss_0x1F6_F7::PlayMotion(s64 no, char bLoop, char bBlend, gfw::Vec3 *pScale, char bOverride, char bFlag)
+{
+    f32 blend;
+    f32 speed;
+    f32 startTime;
+    char loop = bLoop & 1;
+    char blendFlag = bBlend & 1;
+    char flag = bFlag & 1;
+
+    return Set(no, blend, speed, loop, blendFlag, 0, *pScale, bOverride & 1, flag, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation13Boss_0x1F6_F710PlayMotionElccPN3gfw4Vec3Ecc);
+#endif
 
 void btl::animation::Boss_0x1F6_F7::OnMotionStart()
 {

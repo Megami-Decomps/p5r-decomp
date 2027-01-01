@@ -10,6 +10,10 @@
 #include "lib/nn/gfx/detail.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/core/src/kernel/gfdMemory.h"
+#include "app/field/panel/fldPanelStamp.h"
+#include "app/field/fldProcOption_2.h"
+#include "app/script/scrScriptProcessAxis.h"
+#include "target/core/src/kernel/gfdTask.h"
 
 INCLUDE_ASM(gameSaveTableSwap);
 u8 *gameSaveTableRead(u32 version, u32 unused, void *pBuf)
