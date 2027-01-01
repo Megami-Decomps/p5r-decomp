@@ -2997,13 +2997,19 @@ sealed partial class Emitter
     /// A C++ class: a vtable, a base, a vptr or methods; the C side sees it as a struct.
     bool IsClassType(Type t) => t.Vtable is not null || GetBase(t) is not null || Polymorphic(t) || methods.ContainsKey(t);
 
+    /// Packed structs that keep the IDB alignment: a global of the type is then reached with adrp+ldrh, not adrp+add.
+    static readonly HashSet<string> alignedPacked = ["datSaveData_tag"];
+
+    string PackedAlign(Type t) =>
+        alignedPacked.Contains(t.Name) && model.Raw.TryGetValue(t.Name, out var raw) && raw.Align > 1 ? $"ALIGNED({raw.Align}) " : "";
+
     /// "/// Size 0x3F0.\n" before a type with a known size.
     static string SizeComment(Type t) => GetSize(t) > 0 ? $"/// Size 0x{GetSize(t):X}.\n" : "";
 
     static long RoundUp(long value, long align) => (value + align - 1) / align * align;
 
     static string OffsetComment(NewMember m) => m.Bits > 0 ? $" ///< 0x{m.Offset:X} bit {m.Bit}" : $" ///< 0x{m.Offset:X}";
-    string Head(Type t, string name) => Keyword(t) + (Packed(t) ? " PACKED " : " ")
+    string Head(Type t, string name) => Keyword(t) + (Packed(t) ? " PACKED " + PackedAlign(t) : " ")
                                         + (GetAlign(t) > 0 && overAligned.TryGetValue(t, out long align) ? $"alignas({align}) " : "") + name;
 
     string MemberText(Type t, int i, NewMember m, bool cpp = true)
@@ -3033,7 +3039,7 @@ sealed partial class Emitter
         var text = new StringBuilder(SizeComment(t));
         if (t.Alias is not null)
             text.Append("typedef ");
-        text.Append(IsUnion(t) ? "union" : "struct").Append(Packed(t) ? " PACKED " : " ").Append(t.CName).Append("\n{\n");
+        text.Append(IsUnion(t) ? "union" : "struct").Append(Packed(t) ? " PACKED " + PackedAlign(t) : " ").Append(t.CName).Append("\n{\n");
         var members = Members(t);
         bool vector = IsFloatVector(t, members);
         string pad = vector ? "            " : "    ";

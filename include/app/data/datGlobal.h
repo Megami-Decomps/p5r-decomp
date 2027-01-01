@@ -873,7 +873,7 @@ OFFSET_ASSERT(fldStamp, total, 96);
 OFFSET_ASSERT(fldStamp, unk64, 100);
 
 /// Size 0x18118.
-typedef struct PACKED datSaveData_tag
+typedef struct PACKED ALIGNED(8) datSaveData_tag
 {
     datUnit player[11]; ///< 0x0
     u16 party[10]; ///< 0x1CE0

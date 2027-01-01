@@ -29,8 +29,6 @@ u16 datGetPartyID(s32 index)
     return datGlb.party[index];
 }
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 s32 datGetPartyIndex(u16 pcID)
 {
     if (datGlb.party[0] == pcID)
@@ -75,9 +73,6 @@ s32 datGetPartyIndex(u16 pcID)
     }
     return -1;
 }
-#else
-INCLUDE_ASM(datGetPartyIndex);
-#endif
 
 void datSetPartyID(s32 index, s16 id)
 {
@@ -104,8 +99,6 @@ char datIsPartyExists(s16 id)
 INCLUDE_ASM(datIsPartyExists);
 #endif
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 s32 datGetPartyBlank(void)
 {
     if (!datGlb.party[0])
@@ -150,9 +143,6 @@ s32 datGetPartyBlank(void)
     }
     return 9;
 }
-#else
-INCLUDE_ASM(datGetPartyBlank);
-#endif
 
 char datIsJoinInBattle(s16 id)
 {

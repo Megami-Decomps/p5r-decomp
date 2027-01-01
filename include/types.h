@@ -21,6 +21,9 @@ typedef _Bool bool;
 /// A struct whose IDB layout has members off their natural alignment.
 #define PACKED __attribute__((packed))
 
+/// A packed struct whose IDB layout is aligned to n bytes.
+#define ALIGNED(n) __attribute__((aligned(n)))
+
 /// A global the code reaches with adrp+add, not through a GOT slot.
 #define HIDDEN __attribute__((visibility("hidden")))
 
