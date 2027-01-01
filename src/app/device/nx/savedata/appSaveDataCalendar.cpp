@@ -16,7 +16,7 @@ bool appSaveDataCalendar::Store()
         s32 id = m_SlotId;
         if (id != 0)
         {
-            u8 *end = (u8 *)datGlobalStoreCalendar(46, id, (datGlobalCalendarBlob *)buf);
+            u8 *end = datGlobalStoreCalendar(46, id, (datGlobalCalendarBlob *)buf);
             if (end != nullptr)
             {
                 if ((u64)(end - (u8 *)buf) <= GetSize())

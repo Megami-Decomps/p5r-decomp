@@ -75,3 +75,4 @@ fldUnqActionWork_tag app/field/fldUnit
 evtCommandTextureAnim_tag app/event/evtCommand_2
 evtFadeSimpleMover_tag app/event/evtCommand_2
 appResrcEditObj_tag app/field/appResrc
+evtLookAwayState_tag app/event/command/evtCmd_MODEL_LOOKAWAY

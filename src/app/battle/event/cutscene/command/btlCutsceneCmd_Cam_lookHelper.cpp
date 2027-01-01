@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Cam_lookHelper.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
+#include "app/resource/resrcApp.h"
 #include "app/battle/gfw/src/core/gfwScene.h"
 #include "app/battle/gfw/src/core/gfwStage.h"
 #include "target/core/src/graphics/gfdNode.h"

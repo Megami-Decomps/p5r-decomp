@@ -849,7 +849,7 @@ INCLUDE_ASM(datStore_shop);
 
 #ifdef NON_MATCHING
 // 45/52 words differ
-u8 *datLoad_shop(u32 version, s16 flags, void *pStream)
+u8 *datLoad_shop(u32 version, u32 flags, void *pStream)
 {
     u8 *pEnd = (u8 *)pStream;
     fclPublicShopStock *pStock;

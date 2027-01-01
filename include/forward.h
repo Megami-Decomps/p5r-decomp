@@ -8152,6 +8152,7 @@ typedef struct evtLocalStoreMixedCmd_tag evtLocalStoreMixedCmd;
 typedef struct evtLookAwayCmdWork_tag evtLookAwayCmdWork;
 typedef struct evtLookAwayFileCmd_tag evtLookAwayFileCmd;
 typedef struct evtLookAwayParam_tag evtLookAwayParam;
+typedef struct evtLookAwayState_tag evtLookAwayState;
 typedef struct evtMathRelayPath_tag evtMathRelayPath;
 typedef struct evtMathVec3_tag evtMathVec3;
 typedef struct evtMathYawPitchSource_tag evtMathYawPitchSource;

@@ -371,7 +371,7 @@ void fldCameraNodeTick(fldCameraActivateNode *pNode, s16 step, f32 timeStep)
         duration = gfdAnimControllerGetDuration(pController, 0);
         if (gfdAnimControllerRefreshTrack(pController, 0) / duration >= 1.0f) {
             pScene = gfdRenderGetState(1);
-            if (pNode->flags[0] & 2) {
+            if (pNode->flags & 2) {
                 gfdSceneRemoveDelayed(pScene, (gfdObject *)pNode->pMesh);
                 gfdNodeDetachChild(pNode->pNode);
                 pNode->flags &= ~2;
