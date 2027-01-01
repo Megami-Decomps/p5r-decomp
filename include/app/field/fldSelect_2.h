@@ -11,7 +11,7 @@ public:
     fldPanelObjectHandle *m_pObjectHandle; ///< 0x8
     utlRefCounted2 **m_unk10; ///< 0x10
     s64 m_unk18; ///< 0x18
-    u8 m_unk20[8]; ///< 0x20
+    s64 m_ObjectState; ///< 0x20
     fldPanelObjectDataList *m_unk28; ///< 0x28
     u8 m_unk30[40]; ///< 0x30
     utlRefCounted2 *m_unk58; ///< 0x58
@@ -31,7 +31,7 @@ SIZE_ASSERT(fldPanelMsgSel, 144);
 OFFSET_ASSERT(fldPanelMsgSel, m_pObjectHandle, 8);
 OFFSET_ASSERT(fldPanelMsgSel, m_unk10, 16);
 OFFSET_ASSERT(fldPanelMsgSel, m_unk18, 24);
-OFFSET_ASSERT(fldPanelMsgSel, m_unk20, 32);
+OFFSET_ASSERT(fldPanelMsgSel, m_ObjectState, 32);
 OFFSET_ASSERT(fldPanelMsgSel, m_unk28, 40);
 OFFSET_ASSERT(fldPanelMsgSel, m_unk30, 48);
 OFFSET_ASSERT(fldPanelMsgSel, m_unk58, 88);

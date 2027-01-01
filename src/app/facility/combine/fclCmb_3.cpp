@@ -90,14 +90,14 @@ fclCardTypeList::~fclCardTypeList()
         } while (count != 0);
     }
     m_unk30 = 0;
-    if (*(s32 *)m_unk38 >= 0)
+    if ((s32)m_ListState >= 0)
     {
         if (m_unk40 != nullptr && m_unk28 != nullptr)
         {
             ((void (*)(fclCardTypeListOwner *, utlRefCounted2 **))m_unk40->pLink->pNext)(m_unk40, m_unk28);
         }
         m_unk28 = nullptr;
-        *(s64 *)m_unk38 = 0x80000000LL;
+        m_ListState = 0x80000000LL;
     }
     if (m_unk20 != nullptr)
     {

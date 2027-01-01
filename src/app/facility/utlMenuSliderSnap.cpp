@@ -23,14 +23,14 @@ utlMenuSliderSnap::~utlMenuSliderSnap()
     if (m_pPartRef) {
         utlRefCountedRelease((utlRefCounted2 *)m_pPartRef);
     }
-    s32 index = *(s32 *)m_unk28;
+    s32 index = (s32)m_ItemState;
     m_ItemNum = 0;
     if (index >= 0) {
         if (m_pDeleter && m_pSegment) {
             ((void (*)(appMenuSliderSnapDeleter *, s64))m_pDeleter->pSlot->pfnDelete)(m_pDeleter, m_pSegment);
         }
         m_pSegment = 0;
-        *(s64 *)m_unk28 = 0x80000000;
+        m_ItemState = 0x80000000;
     }
     ((gameOwnerBase *)this)->gameOwnerBase::OnRelease();
 }

@@ -13,7 +13,7 @@ public:
     utlRefCounted2 *m_unk20; ///< 0x20
     utlRefCounted2 **m_unk28; ///< 0x28
     s64 m_unk30; ///< 0x30
-    u8 m_unk38[8]; ///< 0x38
+    s64 m_ListState; ///< 0x38
     fclCardTypeListOwner *m_unk40; ///< 0x40
 
     virtual u32 *dtor();
@@ -28,7 +28,7 @@ OFFSET_ASSERT(fclCardTypeList, m_unk18, 24);
 OFFSET_ASSERT(fclCardTypeList, m_unk20, 32);
 OFFSET_ASSERT(fclCardTypeList, m_unk28, 40);
 OFFSET_ASSERT(fclCardTypeList, m_unk30, 48);
-OFFSET_ASSERT(fclCardTypeList, m_unk38, 56);
+OFFSET_ASSERT(fclCardTypeList, m_ListState, 56);
 OFFSET_ASSERT(fclCardTypeList, m_unk40, 64);
 
 /// Size 0x20.

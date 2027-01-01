@@ -189,7 +189,7 @@ fldTypedObject::~fldTypedObject()
             }
         } while (count);
     }
-    s32 state = *(s32 *)m_ArrayState;
+    s32 state = (s32)m_ArrayState;
     m_unk18 = 0;
     if (state >= 0)
     {
@@ -198,7 +198,7 @@ fldTypedObject::~fldTypedObject()
             ((void (*)(fldTypedObjectFields *, s64))m_pNode->unk0->unk18)(m_pNode, m_pArray);
         }
         m_pArray = 0;
-        *(s64 *)m_ArrayState = 0x80000000;
+        m_ArrayState = 0x80000000;
     }
 }
 

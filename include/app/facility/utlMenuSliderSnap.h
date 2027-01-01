@@ -169,7 +169,7 @@ public:
     u8 m_unk10[8]; ///< 0x10
     s64 m_pSegment; ///< 0x18
     s64 m_ItemNum; ///< 0x20
-    u8 m_unk28[8]; ///< 0x28
+    s64 m_ItemState; ///< 0x28
     appMenuSliderSnapDeleter *m_pDeleter; ///< 0x30
     appMenuSliderSnapPartRef *m_pPartRef; ///< 0x38
     utlScrollBarPoint *m_pPos; ///< 0x40
@@ -200,7 +200,7 @@ OFFSET_ASSERT(utlMenuSliderSnap, m_pCallback, 8);
 OFFSET_ASSERT(utlMenuSliderSnap, m_unk10, 16);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pSegment, 24);
 OFFSET_ASSERT(utlMenuSliderSnap, m_ItemNum, 32);
-OFFSET_ASSERT(utlMenuSliderSnap, m_unk28, 40);
+OFFSET_ASSERT(utlMenuSliderSnap, m_ItemState, 40);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pDeleter, 48);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pPartRef, 56);
 OFFSET_ASSERT(utlMenuSliderSnap, m_pPos, 64);

@@ -630,7 +630,7 @@ public:
     fldTypedObjectOwner *m_pOwner; ///< 0x8
     s64 m_pArray; ///< 0x10
     s64 m_unk18; ///< 0x18
-    u8 m_ArrayState[8]; ///< 0x20
+    s64 m_ArrayState; ///< 0x20
     fldTypedObjectFields *m_pNode; ///< 0x28
     s64 m_unk30; ///< 0x30
     s64 m_pRef38; ///< 0x38

@@ -156,7 +156,7 @@ fldPanelMsgSel::~fldPanelMsgSel()
             }
         } while (count);
     }
-    s32 index = *(s32 *)m_unk20;
+    s32 index = (s32)m_ObjectState;
     m_unk18 = 0;
     if (index >= 0)
     {
@@ -165,6 +165,6 @@ fldPanelMsgSel::~fldPanelMsgSel()
             m_unk28->unk0->unk18(m_unk28, m_unk10);
         }
         m_unk10 = nullptr;
-        *(s64 *)m_unk20 = 0x80000000;
+        m_ObjectState = 0x80000000;
     }
 }

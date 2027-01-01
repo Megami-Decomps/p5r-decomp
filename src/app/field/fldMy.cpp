@@ -197,7 +197,7 @@ fldScrPuzzleObject::~fldScrPuzzleObject()
             }
         } while (count);
     }
-    s32 index = *(s32 *)m_unk28;
+    s32 index = (s32)m_HandleState;
     m_unk20 = 0;
     if (index >= 0)
     {
@@ -206,7 +206,7 @@ fldScrPuzzleObject::~fldScrPuzzleObject()
             ((void (*)(fldScrPuzzleCallback *, s64))m_unk30->pItem->callFn)(m_unk30, m_unk18);
         }
         m_unk18 = 0;
-        *(s64 *)m_unk28 = 0x80000000;
+        m_HandleState = 0x80000000;
     }
     if (m_unk10)
     {
