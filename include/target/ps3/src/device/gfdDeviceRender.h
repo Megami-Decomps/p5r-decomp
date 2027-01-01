@@ -3,6 +3,7 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
+#include "target/core/src/graphics/effect/epl/gfdEPLCommon.h"
 
 /// Size 0x4.
 typedef union appResrcSysFlags_tag
@@ -2423,11 +2424,10 @@ typedef struct gfdGlobal_tag
     void *gfdShakeOrigin; ///< 0x2BE0
     u32 gfdShakeAmplitude; ///< 0x2BE8
     u8 pad2BEC[4]; ///< 0x2BEC
-    void *gfdShakeTarget; ///< 0x2BF0
-    u32 gfdShakeSpeed; ///< 0x2BF8
+    gfdCommonVec3 windDirection; ///< 0x2BF0
     u8 pad2BFC[4]; ///< 0x2BFC
-    void *gfdShakeDirection; ///< 0x2C00
-    void *gfdShakeOffset; ///< 0x2C08
+    gfdRange windPower; ///< 0x2C00
+    gfdRange windCycle; ///< 0x2C08
     u8 pad2C10[4]; ///< 0x2C10
     f32 gfdShakePeriod; ///< 0x2C14
     f32 gfdShakeScale; ///< 0x2C18
@@ -2929,11 +2929,10 @@ OFFSET_ASSERT(gfdGlobal, pad2BDC, 11228);
 OFFSET_ASSERT(gfdGlobal, gfdShakeOrigin, 11232);
 OFFSET_ASSERT(gfdGlobal, gfdShakeAmplitude, 11240);
 OFFSET_ASSERT(gfdGlobal, pad2BEC, 11244);
-OFFSET_ASSERT(gfdGlobal, gfdShakeTarget, 11248);
-OFFSET_ASSERT(gfdGlobal, gfdShakeSpeed, 11256);
+OFFSET_ASSERT(gfdGlobal, windDirection, 11248);
 OFFSET_ASSERT(gfdGlobal, pad2BFC, 11260);
-OFFSET_ASSERT(gfdGlobal, gfdShakeDirection, 11264);
-OFFSET_ASSERT(gfdGlobal, gfdShakeOffset, 11272);
+OFFSET_ASSERT(gfdGlobal, windPower, 11264);
+OFFSET_ASSERT(gfdGlobal, windCycle, 11272);
 OFFSET_ASSERT(gfdGlobal, pad2C10, 11280);
 OFFSET_ASSERT(gfdGlobal, gfdShakePeriod, 11284);
 OFFSET_ASSERT(gfdGlobal, gfdShakeScale, 11288);

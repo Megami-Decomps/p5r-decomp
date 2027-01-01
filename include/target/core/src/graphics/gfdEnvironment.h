@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/event/evtFileMisc.h"
 #include "app/field/fldMisc.h"
 
 #ifdef __cplusplus

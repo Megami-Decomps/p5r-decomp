@@ -3,7 +3,6 @@
 #include "types.h"
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
-#include "app/event/evtMath.h"
 
 /// Size 0x1B8.
 typedef struct fldPanelMapWork_tag

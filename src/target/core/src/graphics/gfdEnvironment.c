@@ -235,13 +235,11 @@ void gfdEnvironmentSetParam(u32 *pParam)
 }
 
 #ifdef NON_MATCHING
-// 11/40 words differ
+// 10/40 words differ
 void gfdEnvironmentPhysicsApplyScene(gfdEnvironmentPhysics *pEnvPhysics)
 {
     _VmathVector3 gravity;
     u32 flags;
-    f32 *pWindDirection;
-    f32 *pWindParams;
 
     flags = gfdGlb.flags.word;
     gfdGlb.flags.word = (flags & ~0x100) | ((u32)pEnvPhysics->active << 8);
@@ -251,16 +249,12 @@ void gfdEnvironmentPhysicsApplyScene(gfdEnvironmentPhysics *pEnvPhysics)
     gfdPhysicsWorldSetGravity(&gravity);
     flags = gfdGlb.flags.word;
     gfdGlb.flags.word = (flags & ~0x200) | ((u32)pEnvPhysics->wind.active << 9);
-    pWindDirection = (f32 *)&gfdGlb.gfdShakeTarget;
-    *(u64 *)pWindDirection = *(u64 *)&pEnvPhysics->wind.direction[0];
-    pWindDirection[2] = pEnvPhysics->wind.direction[2];
-    pWindParams = (f32 *)&gfdGlb.gfdShakeDirection;
-    pWindParams[0] = pEnvPhysics->wind.power.datums;
-    pWindParams[1] = pEnvPhysics->wind.power.range;
-    pWindParams[2] = pEnvPhysics->wind.cycle.datums;
-    pWindParams[3] = pEnvPhysics->wind.cycle.range;
+    gfdGlb.windDirection = pEnvPhysics->wind.direction;
+    gfdGlb.windPower.datums = pEnvPhysics->wind.power.datums;
+    gfdGlb.windPower.range = pEnvPhysics->wind.power.range;
+    gfdGlb.windCycle.datums = pEnvPhysics->wind.cycle.datums;
+    gfdGlb.windCycle.range = pEnvPhysics->wind.cycle.range;
 }
-
 #else
 INCLUDE_ASM(gfdEnvironmentPhysicsApplyScene);
 #endif
