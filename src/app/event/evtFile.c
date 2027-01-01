@@ -232,43 +232,49 @@ s32 evtFileCheckReadyScriptFile(evtFileWork_s *pFile)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 22/56 words differ
 s32 evtFileRequestCallInitScript(evtFileWork_s *pFile)
 {
     void *pScript = pFile->pScriptData;
-    s32 procIndex;
 
-    if (!pScript) {
+    if (!pScript)
+    {
         return 0;
     }
-    if ((u8)pFile->Header.Flags & 0x20) {
-        if (pFile->pAddr == pFile) {
+
+    if (pFile->Header.Flags & 0x20)
+    {
+        if (pFile->pAddr == pFile)
+        {
             s_hCurrentFile = pFile;
         }
-        procIndex = pFile->Header.InitScriptIndex;
-    } else {
-        s32 procNum = scrGetProcedureNums(pFile->pScriptData);
-        if (procNum < 1) {
+        pFile->pInitScriptTask = scrStartScriptFromData(0, pScript, pFile->Header.InitScriptIndex);
+        return 1;
+    }
+
+    s32 procNum = scrGetProcedureNums((scrScriptProcessHeader *)pFile->pScriptData);
+    s32 i = 0;
+
+    if (procNum < 1)
+    {
+        return 0;
+    }
+
+    while (!j_strstr_got(scrGetProcedureName((scrScriptProcessHeader *)pFile->pScriptData, i), "init"))
+    {
+        i++;
+        if (i == procNum)
+        {
             return 0;
         }
-        procIndex = 0;
-        while (!j_strstr_got(scrGetProcedureName(pFile->pScriptData, procIndex), "init")) {
-            if (procNum == ++procIndex) {
-                return 0;
-            }
-        }
-        if (pFile->pAddr == pFile) {
-            s_hCurrentFile = pFile;
-        }
-        pScript = pFile->pScriptData;
     }
-    pFile->pInitScriptTask = scrStartScriptFromData(0, pScript, procIndex);
+
+    if (pFile->pAddr == pFile)
+    {
+        s_hCurrentFile = pFile;
+    }
+    pFile->pInitScriptTask = scrStartScriptFromData(0, pFile->pScriptData, i);
     return 1;
 }
-#else
-INCLUDE_ASM(evtFileRequestCallInitScript);
-#endif
 
 s32 evtFileCheckEndInitScript(evtFileWork_s *hFile)
 {
@@ -1253,31 +1259,42 @@ void evtFileAdvanceLeadingIndex(void)
 INCLUDE_ASM(evtFileCheckEventDay);
 INCLUDE_ASM(evtFileAttachDefaultMeshes);
 #ifdef NON_MATCHING
-// 30/60 words differ
+// 28/60 words differ
 s32 evtFileDetachMeshes(evtFileWork_s *pFile, s32 count)
 {
-
-    if (count >= 1) {
-        for (s32 i = 0; i != count; i++) {
+    if (count >= 1)
+    {
+        for (s32 i = 0; i != count; i++)
+        {
             evtFileAssetListData_s *pAsset = (evtFileAssetListData_s *)utlListGetNodeDataFromIndex(pFile->nodeList, i);
-            if (!pAsset || (pAsset->Flags & 0x40000000)) {
+
+            if (!pAsset || (pAsset->Flags & 0x40000000))
+            {
                 continue;
             }
+
             Resrc_t *pResrc = pAsset->pResrc;
-            if (!pResrc || !(pResrc->stat & 1) || (u16)pAsset->ResrcTypeID != 5) {
+
+            if (!pResrc || !(pResrc->stat & 1) || (u16)pAsset->ResrcTypeID != 5)
+            {
                 continue;
             }
-            u32 id = (u16)(pResrc->resId >> 20);
-            if (id - 1001 >= 14 && id - 1 >= 10 && id != 2013) {
-                continue;
-            }
-            gfdMesh *pMesh = appResrcGetMesh((appResrcUnit *)pResrc);
-            if (pMesh) {
-                if (!gfdMeshCheckPrepared(pMesh)) {
-                    return 0;
+
+            s32 id = (u16)(pResrc->resId >> 20);
+
+            if ((u32)(id - 1001) < 14 || (u32)(id - 1) < 10 || id == 2013)
+            {
+                gfdMesh *pMesh = appResrcGetMesh((appResrcUnit *)pResrc);
+
+                if (pMesh)
+                {
+                    if (!gfdMeshCheckPrepared(pMesh))
+                    {
+                        return 0;
+                    }
+                    appResrcDetachMesh((appResrcUnit *)pAsset->pResrc);
+                    gfdMeshSetCulled(pMesh, 0);
                 }
-                appResrcDetachMesh((appResrcUnit *)pAsset->pResrc);
-                gfdMeshSetCulled(pMesh, 0);
             }
         }
     }

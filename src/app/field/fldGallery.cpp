@@ -12,52 +12,26 @@ INCLUDE_ASM(fldGallerySetViewerScale);
 void fldGalleryCursorInit(fldGalleryCursor *pCursor, s32 slot)
 {
     pCursor->origin = 0x44064000431A0000LL;
-    f32 angle = 7.26f;
-    if (slot < 4)
-    {
-        angle = 6.62f;
-    }
-    f32 z = 8.2f;
-    if (slot < 4)
-    {
-        z = 6.6f;
-    }
+    f32 angle = slot < 4 ? 6.62f : 7.26f;
+    f32 z = slot < 4 ? 6.6f : 8.2f;
     pCursor->cursorAngle = angle;
-    f32 x = 40.95f;
     pCursor->offset = 0x41C80000BF800000LL;
     pCursor->slot = slot;
     pCursor->state = 0;
     pCursor->scale = 0x3F800000;
     pCursor->cursorZ = z;
-    if (slot < 4)
-    {
-        x = 33.62f;
-    }
-    f32 y = 165.2f;
+    f32 x = slot < 4 ? 33.62f : 40.95f;
     pCursor->cursorX = x;
-    f32 alpha = 0.75f;
-    if (slot < 4)
-    {
-        y = 121.26f;
-    }
+    f32 y = slot < 4 ? 121.26f : 165.2f;
     pCursor->cursorY = y;
     pCursor->pTarget = *(s64 *)&pCursor->cursorAngle;
     pCursor->pSelected = 0;
-    s32 frame;
-    if (slot < 4)
-    {
-        alpha = 0.73f;
-        frame = 57;
-    }
-    else
-    {
-        frame = 58;
-    }
+    f32 alpha = slot < 4 ? 0.73f : 0.75f;
+    s32 frame = slot < 4 ? 57 : 58;
     pCursor->zoom = 0x3F800000;
     pCursor->frame = frame;
     pCursor->alpha = alpha;
 }
-
 #else
 INCLUDE_ASM(fldGalleryCursorInit);
 #endif

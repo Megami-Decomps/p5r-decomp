@@ -433,6 +433,7 @@ void fclShopBaseItemListReset(_fclShopBaseItemPage_t *pItemWork)
     gfdDevMemCopy(pKepCursor, savedCursor, 22);
     gfdDevMemCopy(pKepScroll, savedScroll, 22);
 }
+
 #endif
 
 INCLUDE_ASM(fclShopBaseSortBuyItemList);

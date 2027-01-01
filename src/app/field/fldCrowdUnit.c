@@ -9,6 +9,7 @@
 #include "app/resource/resrcApp.h"
 #include "app/field/fldCrowdUnitDest.h"
 #include "app/graphics/sprite/sprMain.h"
+#include "app/field/fldMisc.h"
 
 INCLUDE_ASM(fldCrowdUnitCheckIdOverlap);
 #ifdef NON_MATCHING
@@ -117,18 +118,13 @@ INCLUDE_ASM(fldCrowdUnitSetGraymobVisible);
 INCLUDE_ASM(fldCrowdUnitSetAnim);
 INCLUDE_ASM(fldCrowdUnitAlphaUpdate);
 #ifdef NON_MATCHING
-// 8/72 words differ
+// 5/72 words differ
 void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *pUnit, s32 index, f32 alpha)
 {
-    fldCrowdUnitSlot *pSlot;
-    u32 color;
-    u32 flags;
-    f32 value;
-    s32 a;
-
     if (pUnit && pUnit->objectCount > index) {
-        pSlot = &pUnit->pObjects[index];
-        value = pSlot->alphaScale * alpha * pSlot->alphaFade;
+        f32 value = pUnit->pObjects[index].alphaScale * alpha * pUnit->pObjects[index].alphaFade;
+        s32 a;
+
         if (value < 0.0f) {
             a = 0;
         } else if (value > 255.0f) {
@@ -137,12 +133,13 @@ void fldCrowdUnitSetMaterialAlpha(fldCrowdUnit_t *pUnit, s32 index, f32 alpha)
             a = (s32)value;
         }
         if (pUnit->flags & 4) {
-            pSlot = &pUnit->pObjects[index];
-            color = (pSlot->color & 0xFFFFFF00) | a;
+            fldCrowdUnitSlot *pSlot = &pUnit->pObjects[index];
+            u32 color = (pSlot->color & 0xFFFFFF00) | a;
+            bool bVisible;
+
             gfdMeshSetMaterialColor(appResrcGetMesh(pSlot->pResrcB), color);
-            pSlot = &pUnit->pObjects[index];
-            flags = pSlot->flags;
-            appResrcSetVisible(pSlot->pResrcB, (flags & 0x48) != 0 && a != 0);
+            bVisible = (pUnit->pObjects[index].flags & 0x48) != 0 && a != 0;
+            appResrcSetVisible(pUnit->pObjects[index].pResrcB, bVisible);
         }
         pUnit->pObjects[index].alphaOut = alpha;
     }

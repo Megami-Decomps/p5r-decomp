@@ -30,42 +30,51 @@ u16 datGetPartyID(s32 index)
 }
 
 #ifdef NON_MATCHING
-// 63/112 words differ
+// matches with header fixes in relay rows
 s32 datGetPartyIndex(u16 pcID)
 {
-    if (datGlb.party[0] == pcID) {
+    if (datGlb.party[0] == pcID)
+    {
         return 0;
     }
-    if (datGlb.party[1] == pcID) {
+    if (datGlb.party[1] == pcID)
+    {
         return 1;
     }
-    if (datGlb.party[2] == pcID) {
+    if (datGlb.party[2] == pcID)
+    {
         return 2;
     }
-    if (datGlb.party[3] == pcID) {
+    if (datGlb.party[3] == pcID)
+    {
         return 3;
     }
-    if (datGlb.party[4] == pcID) {
+    if (datGlb.party[4] == pcID)
+    {
         return 4;
     }
-    if (datGlb.party[5] == pcID) {
+    if (datGlb.party[5] == pcID)
+    {
         return 5;
     }
-    if (datGlb.party[6] == pcID) {
+    if (datGlb.party[6] == pcID)
+    {
         return 6;
     }
-    if (datGlb.party[7] == pcID) {
+    if (datGlb.party[7] == pcID)
+    {
         return 7;
     }
-    if (datGlb.party[8] == pcID) {
+    if (datGlb.party[8] == pcID)
+    {
         return 8;
     }
-    if (datGlb.party[9] == pcID) {
+    if (datGlb.party[9] == pcID)
+    {
         return 9;
     }
     return -1;
 }
-
 #else
 INCLUDE_ASM(datGetPartyIndex);
 #endif
@@ -96,7 +105,7 @@ INCLUDE_ASM(datIsPartyExists);
 #endif
 
 #ifdef NON_MATCHING
-// 49/64 words differ
+// matches with header fixes in relay rows
 s32 datGetPartyBlank(void)
 {
     if (!datGlb.party[0])
@@ -141,7 +150,6 @@ s32 datGetPartyBlank(void)
     }
     return 9;
 }
-
 #else
 INCLUDE_ASM(datGetPartyBlank);
 #endif
@@ -414,7 +422,45 @@ bool datGetFlag(s32 flagNo)
     return result;
 }
 
+#ifdef NON_MATCHING
+// 57/72 words differ
+void datSetFlag(s32 flagNo, char b)
+{
+    bool bEnable = b & 1;
+    bool bCurrent = false;
+    bool bFound;
+    u32 *pBits;
+    u32 word;
+    u32 mask;
+
+    bFound = datGlobalFlagGet(bEnable, &bCurrent);
+    if (!bFound)
+    {
+        bCurrent = (datGlb.flag[0] >> (b & 1)) & 1;
+    }
+    if (!bCurrent && (b & 1))
+    {
+        datCollectionFlagUpdate(*datGlobalGameDataPtr, flagNo);
+    }
+    if (!datGlobalFlagSet(flagNo, bEnable))
+    {
+        pBits = datGlobalFlagBitmapTable[(u32)flagNo >> 28].pBits;
+        word = ((u32)flagNo >> 5) & 0x7FFFFF;
+        mask = 1 << flagNo;
+        if (b & 1)
+        {
+            pBits[word] |= mask;
+        }
+        else
+        {
+            pBits[word] &= ~mask;
+        }
+    }
+}
+#else
 INCLUDE_ASM(datSetFlag);
+#endif
+
 #ifdef NON_MATCHING
 // 22/36 words differ
 s32 datGlobalGetValue(s32 cntNo)

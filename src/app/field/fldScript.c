@@ -1516,7 +1516,47 @@ INCLUDE_ASM(fldScript_FLD_ALLY_WEAPON_SETUP);
 INCLUDE_ASM(fldScript_FLD_PC_OFS_TRANSLATE);
 INCLUDE_ASM(fldScript_FLD_CAR_ADD_ENGINE_SE);
 INCLUDE_ASM(fldScript_FLD_CAR_ENGINE_SE_ENABLE);
+#ifdef NON_MATCHING
+// 37/56 words differ
+s32 fldScript_FLD_EMY_MODEL_SET_VISIBLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        s32 visible = scrGetIntPara(0);
+        f32 duration = (f32)scrGetIntPara(1) / 30.0f;
+        fldMainEnemySlot *pSlot = &pWork->emyInfo.enemy[0];
+        s32 i;
+
+        for (i = 0; i < 20; i++, pSlot++)
+        {
+            appResrcUnit *pRes;
+            fldMainWork_t *pMain;
+
+            if (!fldUnitCheckValidAndFlagged((fldPartySlot *)pSlot))
+            {
+                continue;
+            }
+            if (fldUnitIsHidden((fldUnitVisibleFlags *)pSlot) & 1)
+            {
+                continue;
+            }
+            if (!fldEnemyCheckVision((fldEnemyAi *)pSlot))
+            {
+                continue;
+            }
+            pRes = pSlot->unit.pRes;
+            pMain = fldScrGetMainWork();
+            fldLocalAddResTask(pMain, pRes, fldScrModelVisibleStart(pRes, visible != 0, duration), 3);
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_EMY_MODEL_SET_VISIBLE);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_EMY_MODEL_SYNC_VISIBLE);
 INCLUDE_ASM(fldScript_FLD_EMY_MODEL_GET_SCALE);
 s32 fldScript_FLD_NPC_MODEL_LOAD(void)

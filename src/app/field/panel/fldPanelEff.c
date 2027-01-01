@@ -13,18 +13,17 @@
 // 4/40 words differ
 gfdTask *fldPanelStampBCreate(gfdTask *pParent)
 {
-    gfdTask *pTask = gfdTaskFindByName("fldPanelStampB");
-    u16 *pWork;
+    gfdTask *pTask = gfdTaskFindByName("FLD_PANEL_STAMP_BONUS_DISP");
 
     if (pTask == NULL) {
-        pWork = (u16 *)gfdMemCalloc(1, 20);
+        u16 *pWork = (u16 *)gfdMemCalloc(1, 20);
+
         pWork[2] = 0;
-        pTask = gfdTaskStartCore(pParent, "fldPanelStampB", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPanelStampBUpdate, NULL, (void (*)(gfdTask *))fldPanelStampBDestroy, pWork, NULL);
+        pTask = gfdTaskStartCore(pParent, "FLD_PANEL_STAMP_BONUS_DISP", 16, 0, 0, 0, (s32 (*)(gfdTask *, f32))fldPanelStampBUpdate, NULL, (void (*)(gfdTask *))fldPanelStampBDestroy, pWork, NULL);
         fldPanelStampBTask = pTask;
     }
     return pTask;
 }
-
 #else
 INCLUDE_ASM(fldPanelStampBCreate);
 #endif

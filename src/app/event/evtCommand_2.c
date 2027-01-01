@@ -21,6 +21,9 @@
 #include "app/system/font/itfMesManager.h"
 #include "app/field/panel/fldDngFilter.h"
 #include "target/core/src/kernel/gfdTask.h"
+#include "app/event/evtMath.h"
+#include "target/core/src/graphics/gfdNode.h"
+#include "target/core/src/math/gfdMath.h"
 
 INCLUDE_ASM(evtCommandCommonSetCurrentWork);
 INCLUDE_ASM(evtCommandGetCommonWork);
@@ -391,23 +394,18 @@ s32 evtCommandTryRequestWork(evtCommandRequestWork *pWork)
 INCLUDE_ASM(evtCommandTryRequestWork);
 #endif
 
-#ifdef NON_MATCHING
-// 2/28 words differ
 u32 evtCommandUpdate(evtCommandWork_s *a_hCommand)
 {
-    evtCommandRequestWork *pWork = (evtCommandRequestWork *)a_hCommand;
-
-    if (pWork == NULL || (u64)pWork->pSelf != (u64)pWork) {
+    if (a_hCommand == NULL || (u64)a_hCommand->pSelf != (u64)a_hCommand)
+    {
         return 2;
     }
-    if (evtGetCommandData(pWork->commandIndex)->UpdateFunc == NULL) {
+    if (evtGetCommandData(a_hCommand->commandType)->UpdateFunc == NULL)
+    {
         return 1;
     }
-    return ((u32 (*)(evtCommandWork_s *))evtGetCommandData(pWork->commandIndex)->UpdateFunc)(a_hCommand);
+    return ((u32 (*)(evtCommandWork_s *))evtGetCommandData(a_hCommand->commandType)->UpdateFunc)(a_hCommand);
 }
-#else
-INCLUDE_ASM(evtCommandUpdate);
-#endif
 
 void evtCommandRender(evtCommandWork_s *pCommand)
 {

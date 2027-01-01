@@ -188,7 +188,7 @@ INCLUDE_ASM(cmpListTaskUpdateInput);
 INCLUDE_ASM(_ZN14gameObjectList4EmitEP17utlRefCounted_tag);
 INCLUDE_ASM(_ZN14gameObjectList5FlushEl);
 #ifdef NON_MATCHING
-// 43/60 words differ
+// 33/60 words differ
 s32 cmpListTaskPageUp(cmpListTaskState *pState)
 {
     s32 pos = pState->pos;
@@ -197,9 +197,6 @@ s32 cmpListTaskPageUp(cmpListTaskState *pState)
     s32 base = pState->base;
     s32 index = pState->index;
     s32 newIndex;
-    s32 offset;
-    s32 newBase;
-    s32 maxBase;
 
     if (total > pos)
     {
@@ -214,41 +211,46 @@ s32 cmpListTaskPageUp(cmpListTaskState *pState)
     {
         return 0;
     }
-    offset = base - index;
+    s32 offset = base - index;
     pState->index = newIndex;
     if (total > newIndex)
     {
         pState->next = newIndex;
     }
-    if (total > pos)
+    s32 lo = newIndex - 1;
+    if (lo > base)
     {
-        newBase = newIndex + offset;
-        newBase = newBase < 0 ? 0 : newBase;
-        maxBase = remain;
+        lo = base;
     }
-    else
+    s32 top = newIndex - pos + 2;
+    if (top >= lo)
     {
-        newBase = newIndex - 1 > base ? base : newIndex - 1;
-        newBase = newIndex - pos + 2 < newBase ? newBase : newIndex - pos + 2;
-        newBase = newBase < 0 ? 0 : newBase;
-        maxBase = remain < 0 ? 0 : remain;
-        newBase = maxBase < newBase ? maxBase : newBase;
-        maxBase = remain;
+        lo = top;
     }
-    newBase = newBase < 0 ? 0 : newBase;
-    maxBase = maxBase < 0 ? 0 : maxBase;
-    newBase = maxBase < newBase ? maxBase : newBase;
-    if (base != newBase)
+    s32 follow = newIndex + offset;
+    s32 clampLo = lo < 0 ? 0 : lo;
+    s32 clampRemain = remain < 0 ? 0 : remain;
+    if (clampRemain < clampLo)
     {
-        pState->base = newBase;
+        clampLo = clampRemain;
+    }
+    follow = follow < 0 ? 0 : follow;
+    s32 val = total > pos ? follow : clampLo;
+    val = val < 0 ? 0 : val;
+    if (clampRemain < val)
+    {
+        val = clampRemain;
+    }
+    if (base != val)
+    {
+        pState->base = val;
         if (pState->pWork != 0)
         {
-            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)newBase);
+            utlSliderSetValue((utlWorkState *)pState->pWork, (f32)val);
         }
     }
     return 1;
 }
-
 #else
 INCLUDE_ASM(cmpListTaskPageUp);
 #endif
@@ -297,21 +299,19 @@ s32 cmpListTaskPageDown(cmpListTaskState *pState)
     {
         low = top;
     }
+    s32 clampRemain = remain < 0 ? 0 : remain;
     s32 clampLow = low < 0 ? 0 : low;
-    s32 clampOff = newIndex + offset;
-    clampOff = clampOff < 0 ? 0 : clampOff;
-    if ((remain < 0 ? 0 : remain) < clampLow)
+    s32 follow = newIndex + offset;
+    follow = follow < 0 ? 0 : follow;
+    if (clampRemain < clampLow)
     {
-        clampLow = remain < 0 ? 0 : remain;
+        clampLow = clampRemain;
     }
-    if (total <= pos)
+    s32 val = total > pos ? follow : clampLow;
+    val = val < 0 ? 0 : val;
+    if (clampRemain < val)
     {
-        clampOff = clampLow;
-    }
-    s32 val = clampOff < 0 ? 0 : clampOff;
-    if ((remain < 0 ? 0 : remain) < val)
-    {
-        val = remain < 0 ? 0 : remain;
+        val = clampRemain;
     }
     if (base != val)
     {
@@ -402,7 +402,43 @@ INCLUDE_ASM(_ZN14gameSelectMenuD1Ev);
 INCLUDE_ASM(_ZN14gameSelectMenuD0Ev);
 INCLUDE_ASM(utlTaskObjectInit);
 INCLUDE_ASM(fldInputTaskHandlerRelease);
+#ifdef NON_MATCHING
+// 39/267 words differ
+void utlTaskObjectSetActive(utlRefObject *pObj, char bActive)
+{
+    s32 stateFlags = pObj->stateFlags;
+    if (bActive & 1)
+    {
+        pObj->stateFlags = stateFlags | 1;
+        fldMenuCallbackSet *pSet = reinterpret_cast<fldMenuCallbackSet *>(pObj + 1);
+        utlCallbackSlot slots[2];
+        utlCallbackSlot *pWant = &slots[0];
+        utlCallbackSlot *pCur = &slots[1];
+        utlCallbackSetCopyTo(pSet, pCur);
+        void *pTable = reinterpret_cast<void *>(gfdTaskCallbackTable);
+        pWant->pOwner = reinterpret_cast<s64>(pTable);
+        void *pDefault = reinterpret_cast<void *>(utlTaskCallbackDefault);
+        pWant->isUsed = 1;
+        pWant->handle = pDefault;
+        pWant->userData = 0;
+        if (utlCallbackSetIsNotEqual(reinterpret_cast<utlCallbackSlotCompare *>(pCur), reinterpret_cast<fldMenuCallbackSet *>(pWant)))
+        {
+            pCur->isUsed = 1;
+            pCur->userData = 0;
+            pCur->pOwner = reinterpret_cast<s64>(pTable);
+            pCur->handle = pDefault;
+            utlCallbackSetAssign(pSet, pObj, reinterpret_cast<utlCallRecord *>(pCur));
+        }
+    }
+    else
+    {
+        pObj->stateFlags = stateFlags & ~1;
+    }
+}
+#else
 INCLUDE_ASM(utlTaskObjectSetActive);
+#endif
+
 INCLUDE_ASM(utlRefListInsertSorted);
 INCLUDE_ASM(fldInputTaskRemoveRef);
 INCLUDE_ASM(fldInputListAddRef);

@@ -9,6 +9,8 @@
 #include "lib/nn/gfx/detail.h"
 #include "lib/cri/CriFsMain/crifs_stdio_init.h"
 #include "target/core/src/kernel/gfdMem_3.h"
+#include "lib/nn/gfx/detail/CommandBufferImpl.h"
+#include "lib/needle/Rsdx/source/HeapMemory/Allocator/hhRsdxMemoryMain.h"
 
 s64 hh::needle::DeviceIsEnabled()
 {
