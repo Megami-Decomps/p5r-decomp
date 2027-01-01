@@ -1200,6 +1200,16 @@ SIZE_ASSERT(fldLocal_ADE2B0_ret_t, 192);
 OFFSET_ASSERT(fldLocal_ADE2B0_ret_t, unk0, 0);
 OFFSET_ASSERT(fldLocal_ADE2B0_ret_t, pNext, 184);
 
+/// Size 0x1B0.
+typedef struct fldMainBgBitTasks_tag
+{
+    u8 unk0[424]; ///< 0x0
+    gfdTask *pMissionPanel; ///< 0x1A8
+} fldMainBgBitTasks;
+SIZE_ASSERT(fldMainBgBitTasks, 432);
+OFFSET_ASSERT(fldMainBgBitTasks, unk0, 0);
+OFFSET_ASSERT(fldMainBgBitTasks, pMissionPanel, 424);
+
 /// Size 0x700.
 typedef union fldMainEnemySlot_tag
 {
@@ -1280,6 +1290,16 @@ SIZE_ASSERT(fldMainPcSlot, 3880);
 OFFSET_ASSERT(fldMainPcSlot, unit, 0);
 OFFSET_ASSERT(fldMainPcSlot, info, 0);
 
+/// Size 0x10.
+typedef struct fldMainResTasks_tag
+{
+    gfdTask *pFieldTask; ///< 0x0
+    gfdTask *pCameraTask; ///< 0x8
+} fldMainResTasks;
+SIZE_ASSERT(fldMainResTasks, 16);
+OFFSET_ASSERT(fldMainResTasks, pFieldTask, 0);
+OFFSET_ASSERT(fldMainResTasks, pCameraTask, 8);
+
 /// Size 0x4B00.
 typedef struct fldMainUnitArea_tag
 {
@@ -1323,6 +1343,7 @@ union fldMainWork_tag_F8_u
     s64 q[113]; ///< 0x0
     gfdTask *pFieldTask; ///< 0x0
     fldMainMesBlock mes; ///< 0x0
+    fldMainResTasks tasks; ///< 0x0
 };
 SIZE_ASSERT(fldMainWork_tag_F8_u, 904);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, b, 0);
@@ -1331,16 +1352,19 @@ OFFSET_ASSERT(fldMainWork_tag_F8_u, w, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, q, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, pFieldTask, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, mes, 0);
+OFFSET_ASSERT(fldMainWork_tag_F8_u, tasks, 0);
 
 /// Size 0x1020.
 union fldMainWork_tag_488_u
 {
     u8 b[4128]; ///< 0x0
     s64 q[516]; ///< 0x0
+    fldMainBgBitTasks tasks; ///< 0x0
 };
 SIZE_ASSERT(fldMainWork_tag_488_u, 4128);
 OFFSET_ASSERT(fldMainWork_tag_488_u, b, 0);
 OFFSET_ASSERT(fldMainWork_tag_488_u, q, 0);
+OFFSET_ASSERT(fldMainWork_tag_488_u, tasks, 0);
 
 /// Size 0x20.
 typedef struct fldTboxSlot_tag

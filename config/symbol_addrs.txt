@@ -54219,6 +54219,7 @@ fldEmyBaseTimerPtrs = 0x01DFFA78; // type:data size:0x8
 rgba__fldNpc = 0x01DFFAE0; // type:data size:0x4
 pcCylinder__fldNpc = 0x01DFFAF0; // type:data size:0x30
 fldLocalCorpNpcTables = 0x01DFFBF0; // type:data size:0xD8
+fldPartyFsmTable = 0x01DFFCC8; // type:data size:0x1
 fldPartyPathTable = 0x01DFFF08; // type:data size:0x8
 pRadTable = 0x01DFFF28; // type:data size:0x8
 fldPartyStandardAngleTable = 0x01DFFF48; // type:data size:0x8

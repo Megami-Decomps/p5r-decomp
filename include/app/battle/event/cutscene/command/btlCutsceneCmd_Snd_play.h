@@ -81,6 +81,9 @@ public:
 
     virtual ~CutsceneCmd_Fld_HDR_reset();
     CutsceneCmd_Fld_HDR_reset();
+
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Fld_HDR_reset, 112);
@@ -94,12 +97,15 @@ class CutsceneCmd_Persona_hide : public CutsceneCmd_Base
 {
 public:
     u32 m_PersonaID; ///< 0x58
-    u8 m_unk5c[4]; ///< 0x5C
+    u32 m_unk5c; ///< 0x5C
     s64 m_pPersonaObject; ///< 0x60
 
     virtual ~CutsceneCmd_Persona_hide();
     CutsceneCmd_Persona_hide();
     void Load();
+
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Persona_hide, 104);
@@ -113,16 +119,29 @@ class CutsceneCmd_Persona_load : public CutsceneCmd_Base
 {
 public:
     u32 m_PersonaID; ///< 0x58
-    u8 m_unk5c[36]; ///< 0x5C
+    u8 unk5c[4]; ///< 0x5C
+    s64 m_unk60; ///< 0x60
+    s32 m_unk68; ///< 0x68
+    u8 unk6c[4]; ///< 0x6C
+    s32 m_unk70; ///< 0x70
+    u8 unk74[12]; ///< 0x74
 
     virtual ~CutsceneCmd_Persona_load();
     CutsceneCmd_Persona_load();
     void Load();
+
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Persona_load, 128);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_PersonaID, 88);
-OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_unk5c, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, unk5c, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_unk60, 96);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_unk68, 104);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, unk6c, 108);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, m_unk70, 112);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Persona_load, unk74, 116);
 
 namespace btl { namespace event { 
 /// Size 0x70.
@@ -130,7 +149,7 @@ class CutsceneCmd_Persona_show : public CutsceneCmd_Base
 {
 public:
     u32 m_PersonaID; ///< 0x58
-    u8 m_unk5c[4]; ///< 0x5C
+    u32 m_unk5c; ///< 0x5C
     s64 m_pPersonaObject; ///< 0x60
     u8 m_bVisible; ///< 0x68
     u8 m_VisiblePad[7]; ///< 0x69
@@ -138,6 +157,9 @@ public:
     virtual ~CutsceneCmd_Persona_show();
     CutsceneCmd_Persona_show();
     void Load();
+
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Persona_show, 112);
@@ -176,6 +198,8 @@ public:
     virtual ~CutsceneCmd_Snd_playSingle();
     virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime);
     CutsceneCmd_Snd_playSingle();
+
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Snd_playSingle, 96);
@@ -219,14 +243,21 @@ namespace btl { namespace event {
 class CutsceneCmd_Unit_motion : public CutsceneCmd_Base
 {
 public:
-    u8 m_unk58[16]; ///< 0x58
+    s32 m_unk58; ///< 0x58
+    s32 m_unk5c; ///< 0x5C
+    s64 m_unk60; ///< 0x60
 
     virtual ~CutsceneCmd_Unit_motion();
     CutsceneCmd_Unit_motion();
+
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
 };
 } }
 SIZE_ASSERT(btl::event::CutsceneCmd_Unit_motion, 104);
 OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_motion, m_unk58, 88);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_motion, m_unk5c, 92);
+OFFSET_ASSERT(btl::event::CutsceneCmd_Unit_motion, m_unk60, 96);
 
 namespace btl { namespace event { 
 /// Size 0x88.

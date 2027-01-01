@@ -8,8 +8,6 @@
 #include "app/data/datUnit.h"
 #include "app/data/datPersona.h"
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 btl::event::CutsceneCmd_Fld_HDR_reset::CutsceneCmd_Fld_HDR_reset()
 {
     m_type = 91;
@@ -17,9 +15,6 @@ btl::event::CutsceneCmd_Fld_HDR_reset::CutsceneCmd_Fld_HDR_reset()
     m_Target = 0;
     m_Enable = 1;
 }
-#else
-INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
-#endif
 
 void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)
 {
@@ -47,7 +42,13 @@ void btl::event::CutsceneCmd_Unit_anim::Load(void **reader)
 }
 
 INCLUDE_ASM(_ZN3btl5event21CutsceneCmd_Unit_anim6UpdateEPNS0_18CutsceneCmdPackageE);
-INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_motionC1Ev);
+btl::event::CutsceneCmd_Unit_motion::CutsceneCmd_Unit_motion()
+{
+    m_type = 98;
+    m_unk58 = 0;
+    m_unk5c = 3;
+    m_unk60 = -1;
+}
 void btlCutsceneCmdDestructTargetList(btl::event::CutsceneCmd_Unit_state *pCmd)
 {
     pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();

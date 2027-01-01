@@ -4890,6 +4890,7 @@ s32 checkNearUnit(fldPartyMgr *a0, u64 a1, _VmathVector3 *a2, u64 a3);
 bool checkCoverEnd(fldMainWork_t *pWork, fldPtyInfo_t *pPtyInfo);
 s32 fldPartyCollectActiveUnits(u64 *pParty, u64 *pOut);
 __n128 fldPartyAdjustStandardPos(fldMainWork_t *work, fldCrowdTargetPosExt *a1, _VmathVector3 *a2, u16 unitId);
+extern u8 fldPartyFsmTable HIDDEN;
 #ifdef __cplusplus
 }
 #endif

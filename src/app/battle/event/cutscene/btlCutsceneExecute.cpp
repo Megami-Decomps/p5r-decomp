@@ -23,8 +23,6 @@ btl::event::CutsceneExecute::~CutsceneExecute()
 
 INCLUDE_ASM(_ZN3btl5event18CutsceneCmdPackageD1Ev);
 // D0 is emitted with the D1 definition
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 btl::event::CutsceneExecute *btl::event::CutsceneExecute::Create(btl::event::CutsceneData *pData)
 {
     btl::event::CutsceneExecute *pExe = new btl::event::CutsceneExecute;
@@ -42,9 +40,6 @@ btl::event::CutsceneExecute *btl::event::CutsceneExecute::Create(btl::event::Cut
     }
     return pExe;
 }
-#else
-INCLUDE_ASM(_ZN3btl5event15CutsceneExecute6CreateEPNS0_12CutsceneDataE);
-#endif
 
 INCLUDE_ASM(_ZN3btl5event15CutsceneExecute22SetInvokeAndTargetListEPKN3gfw11PointerListINS2_12SmartPointerINS_6ActionEEEEES9_);
 void btl::event::CutsceneExecute::Start()

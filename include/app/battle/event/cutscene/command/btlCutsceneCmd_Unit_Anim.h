@@ -4,10 +4,11 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/battle/event/cutscene/btlCutsceneExecute.h"
+#include "app/battle/gfw/src/system/gfwMemory.h"
 
 namespace btl { namespace event { 
 /// Size 0x130.
-class CutsceneCmdPackage
+class CutsceneCmdPackage : public gfw::MemObject
 {
 public:
     btl::Package *m_pPackage; ///< 0x0

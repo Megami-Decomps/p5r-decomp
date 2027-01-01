@@ -1837,7 +1837,19 @@ s32 fldScript_FLD_CAMERA_LOCK(void)
 
 INCLUDE_ASM(fldScript_FLD_CAMERA_UNLOCK);
 INCLUDE_ASM(fldScript_FLD_CAMERA_CHECK_LOCK);
-INCLUDE_ASM(fldScript_FLD_CAMERA_BEHIND_LOCK);
+s32 fldScript_FLD_CAMERA_BEHIND_LOCK(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        gfdTask *pCamera = pWork->resource.tasks.pCameraTask;
+
+        if (pCamera != NULL) {
+            fldCameraSetBehindLockState(pCamera, true);
+        }
+    }
+    return 1;
+}
 s32 fldScript_FLD_CAMERA_BEHIND_UNLOCK(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -4284,7 +4296,19 @@ INCLUDE_ASM(fldScript_FLD_MISSION_LIST_GET_FLAG);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_SET_FLAG);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_CLEAR_FLAGS);
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_SWAPTBL);
-INCLUDE_ASM(fldScript_FLD_MISSION_LIST_ON);
+s32 fldScript_FLD_MISSION_LIST_ON(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        gfdTask *pPanel = pWork->bgBit.tasks.pMissionPanel;
+
+        if (pPanel != NULL) {
+            fldPanelSetMissionListVisible(pPanel, true);
+        }
+    }
+    return 1;
+}
 INCLUDE_ASM(fldScript_FLD_MISSION_LIST_ON_FORCE);
 s32 fldScript_FLD_MISSION_LIST_OFF(void)
 {

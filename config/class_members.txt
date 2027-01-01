@@ -259,3 +259,32 @@ class btIDebugDraw
     virtual s32 getDebugMode() const;
     virtual void drawAabb(const btVector3 &from, const btVector3 &to, const btVector3 &color);
     virtual void drawTransform(const btTransform &transform, f32 orthoLen);
+
+# Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
+class btl::event::CutsceneCmd_Fld_HDR_reset
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
+
+# Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
+class btl::event::CutsceneCmd_Persona_load
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
+
+# Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
+class btl::event::CutsceneCmd_Persona_show
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
+
+# Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
+class btl::event::CutsceneCmd_Persona_hide
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
+
+# Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
+class btl::event::CutsceneCmd_Unit_motion
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
+    virtual void Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime) override;
+
+# Shares its Read/Run body with another class, so no vtable slot names it; the original class is concrete.
+class btl::event::CutsceneCmd_Snd_playSingle
+    virtual void Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader) override;
