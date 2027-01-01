@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "app/field/fldUnit.h"
+#include "app/field/fldBattle.h"
 #include "app/resource/resrcSound.h"
 #include "app/resource/resrcApp.h"
 #include "app/field/anim/fldAnimCtrl.h"

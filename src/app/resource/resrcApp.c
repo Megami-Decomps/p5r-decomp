@@ -1113,7 +1113,7 @@ INCLUDE_ASM(appResrcModelGetWeaponVisible);
 
 #ifdef NON_MATCHING
 // 3/40 words differ
-appResrcBlockA *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
+gfdMesh *appResrcModelGetGunMesh_0(appResrcUnit *pRes, s32 slot)
 {
     appResrcModelUi *pModel = (appResrcModelUi *)pRes;
     appResrcModelSlots *pItem;

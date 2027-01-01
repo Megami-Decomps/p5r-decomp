@@ -601,32 +601,32 @@ void gfw::Actor::SetGunCulled(char b)
         return;
     }
     appResrcUnit *unit = m_pResrc;
-    gfdMesh *gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(unit, 0));
+    gfdMesh *gun = appResrcModelGetGunMesh_0(unit, 0);
     if (gun) {
         gfdMeshSetCulled(gun, b & 1);
     }
-    gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(unit, 1));
+    gun = appResrcModelGetGunMesh_0(unit, 1);
     if (gun) {
         gfdMeshSetCulled(gun, b & 1);
     }
     if (m_pSynchroMesh && (IsReadySynchroMesh() & 1)) {
         appResrcUnit *synchroUnit = m_pSynchroResrc;
-        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(synchroUnit, 0));
+        gun = appResrcModelGetGunMesh_0(synchroUnit, 0);
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
         }
-        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(synchroUnit, 1));
+        gun = appResrcModelGetGunMesh_0(synchroUnit, 1);
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
         }
     }
     if (m_pMeshData && (UpdateSynchroMeshNode() & 1)) {
         appResrcUnit *meshUnit = reinterpret_cast<appResrcUnit *>(m_pSynchroUnit);
-        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(meshUnit, 0));
+        gun = appResrcModelGetGunMesh_0(meshUnit, 0);
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
         }
-        gun = reinterpret_cast<gfdMesh *>(appResrcModelGetGunMesh_0(meshUnit, 1));
+        gun = appResrcModelGetGunMesh_0(meshUnit, 1);
         if (gun) {
             gfdMeshSetCulled(gun, b & 1);
         }
