@@ -418,7 +418,45 @@ s32 coverExit(fldPartySlotUnit *pUnit)
     return 0;
 }
 
-INCLUDE_ASM(coverTrans);
+s32 coverTrans(fldPartyTransState *pState)
+{
+    fldPartyCoverTransData *pTransData = pState->pTransData;
+    fldPartyMgr *pMgr = pState->pData;
+
+    if ((pTransData->flags & 1) && pTransData->cposId)
+    {
+        if (fldPCCheckFrameOut((fldPCHiddenWork *)&pMgr->pcUnit))
+        {
+            if (pTransData->cposId == fldPCGetCPosID((fldPCInfo_t *)&pMgr->pcUnit))
+            {
+                return 13;
+            }
+            if (pTransData->cposId == fldPCCheckCoverEnable(pMgr->pFindTask))
+            {
+                return 13;
+            }
+        }
+    }
+    if (checkCoverEnd((fldMainWork_t *)pMgr, (fldPtyInfo_t *)pState))
+    {
+        return 1;
+    }
+    if (!(pState->flags & 4))
+    {
+        if (pState->flags & 0x400)
+        {
+            return 7;
+        }
+        if (fldPCCheckFrameOut((fldPCHiddenWork *)&pMgr->pcUnit)
+            || (fldPCIsStealth((fldPCStealthWork *)&pMgr->pcUnit) & 1)
+            || fldLocalGetStatusBit3()
+            || fldPCIsStopped((fldUnitView5E8A *)&pMgr->pcUnit))
+        {
+            return 7;
+        }
+    }
+    return -1;
+}
 INCLUDE_ASM(behindEntry);
 #ifdef NON_MATCHING
 // 34/52 words differ

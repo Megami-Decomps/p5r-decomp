@@ -484,7 +484,9 @@ OFFSET_ASSERT(fldPartyBehindState, pCurWork, 1648);
 /// Size 0x158.
 typedef struct fldPartyBehindWork_tag
 {
-    u8 unk0[304]; ///< 0x0
+    u8 unk0[192]; ///< 0x0
+    s32 cposId; ///< 0xC0
+    u8 unkc4[108]; ///< 0xC4
     _VmathVector3 srcVec; ///< 0x130
     _VmathVector3 dstVec; ///< 0x140
     f32 offset; ///< 0x150
@@ -492,6 +494,8 @@ typedef struct fldPartyBehindWork_tag
 } fldPartyBehindWork;
 SIZE_ASSERT(fldPartyBehindWork, 344);
 OFFSET_ASSERT(fldPartyBehindWork, unk0, 0);
+OFFSET_ASSERT(fldPartyBehindWork, cposId, 192);
+OFFSET_ASSERT(fldPartyBehindWork, unkc4, 196);
 OFFSET_ASSERT(fldPartyBehindWork, srcVec, 304);
 OFFSET_ASSERT(fldPartyBehindWork, dstVec, 320);
 OFFSET_ASSERT(fldPartyBehindWork, offset, 336);
@@ -866,6 +870,22 @@ OFFSET_ASSERT(fldPartyCoverState, unk0, 0);
 OFFSET_ASSERT(fldPartyCoverState, pMainWork, 1496);
 OFFSET_ASSERT(fldPartyCoverState, unk5e0, 1504);
 OFFSET_ASSERT(fldPartyCoverState, pCurWork, 1648);
+
+/// Size 0x170.
+typedef struct fldPartyCoverTransData_tag
+{
+    u8 unk0[192]; ///< 0x0
+    s32 cposId; ///< 0xC0
+    u8 unkc4[164]; ///< 0xC4
+    u8 flags; ///< 0x168
+    u8 unk169[7]; ///< 0x169
+} fldPartyCoverTransData;
+SIZE_ASSERT(fldPartyCoverTransData, 368);
+OFFSET_ASSERT(fldPartyCoverTransData, unk0, 0);
+OFFSET_ASSERT(fldPartyCoverTransData, cposId, 192);
+OFFSET_ASSERT(fldPartyCoverTransData, unkc4, 196);
+OFFSET_ASSERT(fldPartyCoverTransData, flags, 360);
+OFFSET_ASSERT(fldPartyCoverTransData, unk169, 361);
 
 /// Size 0xE8.
 typedef struct fldPartyExitWork_tag
@@ -2084,7 +2104,8 @@ OFFSET_ASSERT(fldPartySlotUnit, unk678, 1656);
 /// Size 0x141C8.
 typedef struct fldPartyMgr_tag
 {
-    u8 unk0[256]; ///< 0x0
+    u8 unk0[248]; ///< 0x0
+    gfdTask *pFindTask; ///< 0xF8
     gfdTask *pCameraTask; ///< 0x100
     u8 unk108[9576]; ///< 0x108
     fldUnit_t pcUnit; ///< 0x2670
@@ -2095,6 +2116,7 @@ typedef struct fldPartyMgr_tag
 } fldPartyMgr;
 SIZE_ASSERT(fldPartyMgr, 82376);
 OFFSET_ASSERT(fldPartyMgr, unk0, 0);
+OFFSET_ASSERT(fldPartyMgr, pFindTask, 248);
 OFFSET_ASSERT(fldPartyMgr, pCameraTask, 256);
 OFFSET_ASSERT(fldPartyMgr, unk108, 264);
 OFFSET_ASSERT(fldPartyMgr, pcUnit, 9840);
@@ -2733,11 +2755,11 @@ OFFSET_ASSERT(fldPartyTimer, timer, 20);
 typedef struct fldPartyTransState_tag
 {
     u8 unk0[1496]; ///< 0x0
-    s64 pData; ///< 0x5D8
+    fldPartyMgr *pData; ///< 0x5D8
     u8 unk5e0[2]; ///< 0x5E0
     s16 flags; ///< 0x5E2
     u8 unk5e4[140]; ///< 0x5E4
-    s64 pTransData; ///< 0x670
+    fldPartyCoverTransData *pTransData; ///< 0x670
 } fldPartyTransState;
 SIZE_ASSERT(fldPartyTransState, 1656);
 OFFSET_ASSERT(fldPartyTransState, unk0, 0);

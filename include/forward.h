@@ -11203,6 +11203,7 @@ typedef struct fldPartyCheckWork_tag fldPartyCheckWork;
 typedef struct fldPartyColorUnit_tag fldPartyColorUnit;
 typedef struct fldPartyCounter_tag fldPartyCounter;
 typedef struct fldPartyCoverState_tag fldPartyCoverState;
+typedef struct fldPartyCoverTransData_tag fldPartyCoverTransData;
 typedef struct fldPartyEntryA_tag fldPartyEntryA;
 typedef struct fldPartyEntryAnim_tag fldPartyEntryAnim;
 typedef struct fldPartyEntryCursor_tag fldPartyEntryCursor;
