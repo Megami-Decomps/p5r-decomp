@@ -47,7 +47,7 @@ char evtCommandRequest_TEX_MOVE(evtCommandWork_s *pWork)
 
 u32 evtCommandUpdate_TEX_MOVE(evtCommandWork_s *pWork)
 {
-    utlMoverWork_s **ppMover = *(utlMoverWork_s ***)(pWork + 1);
+    utlMoverWork_s **ppMover = pWork->pWork;
     evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pWork->hFile, pWork->pCommonWork->assetId);
     _VmathVector3 pos;
     u32 bRunning;

@@ -80,7 +80,7 @@ INCLUDE_ASM(evtMiscWriteModelAlphaParam);
 char evtCommandRequest_MODEL_SET_DIRECT(evtCommandWork_s *work)
 {
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
-    f32 *pTime = *(f32 **)(work + 1);
+    f32 *pTime = work->pWork;
     evtCommandMoveParam *pParam = (evtCommandMoveParam *)pCommonWork->pParam;
     evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     _VmathVector3 translate;
@@ -140,7 +140,7 @@ INCLUDE_ASM(evtCommandRequest_MODEL_SET_DIRECT);
 u32 evtCommandUpdate_MODEL_SET_DIRECT(evtCommandWork_s *work)
 {
     evtCommandCommonWork_t *pCommonWork = work->pCommonWork;
-    f32 *pTime = *(f32 **)(work + 1);
+    f32 *pTime = work->pWork;
     evtCommandMoveParam *pParam = (evtCommandMoveParam *)pCommonWork->pParam;
     evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, pCommonWork->assetId);
     appResrcUnit *pResrc;

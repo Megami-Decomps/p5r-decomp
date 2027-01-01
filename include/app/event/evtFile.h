@@ -5,7 +5,6 @@
 #include "app/battle/btlAction_types.h"
 #include "app/event/evtCommand.h"
 #include "app/field/fldMisc.h"
-#include "app/resource/resrcApp.h"
 #include "app/system/shared/shdPrimitive.h"
 #include "target/core/src/graphics/gfdPrimitive.h"
 

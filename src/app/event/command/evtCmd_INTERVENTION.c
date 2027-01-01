@@ -12,7 +12,7 @@ INCLUDE_ASM(evtCommandUpdate_INTERVENTION);
 // 68/80 words differ
 void evtCommandRender_INTERVENTION(evtCommandWork_s *work)
 {
-    evtInterventionState *pState = *(evtInterventionState **)(work + 1);
+    evtInterventionState *pState = work->pWork;
 
     if (pState->state == 1) {
         if (pState->lastState == 1 && pState->timeLeft > 0.0f) {

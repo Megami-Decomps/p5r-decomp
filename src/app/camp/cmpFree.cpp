@@ -2,6 +2,7 @@
 #include "app/camp/cmpFree.h"
 #include "app/device/storage/appMemoryCard.h"
 #include "app/resource/appResrc_6.h"
+#include "app/resource/resrcApp.h"
 #include "app/sound/soundManager.h"
 #include "app/data/datGlobal.h"
 #include "target/core/src/kernel/gfdTask.h"

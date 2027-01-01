@@ -66,11 +66,9 @@ OFFSET_ASSERT(evtFileCommandHeader_t, CondCompType, 44);
 typedef struct evtLookAwayCmdWork_tag
 {
     evtCommandWork_s base; ///< 0x0
-    evtLookAwayState *pState; ///< 0x38
 } evtLookAwayCmdWork;
 SIZE_ASSERT(evtLookAwayCmdWork, 64);
 OFFSET_ASSERT(evtLookAwayCmdWork, base, 0);
-OFFSET_ASSERT(evtLookAwayCmdWork, pState, 56);
 
 /// Size 0x40.
 typedef struct evtLookAwayFileCmd_tag
@@ -113,28 +111,6 @@ OFFSET_ASSERT(evtLookAwayParam, targetY, 16);
 OFFSET_ASSERT(evtLookAwayParam, targetZ, 20);
 OFFSET_ASSERT(evtLookAwayParam, assetId, 24);
 OFFSET_ASSERT(evtLookAwayParam, targetHelperId, 28);
-
-/// Size 0xD0.
-typedef struct evtLookAwayState_tag
-{
-    gfdNode *pRes; ///< 0x0
-    u8 unk8[184]; ///< 0x8
-    s32 state; ///< 0xC0
-    s32 remainNum; ///< 0xC4
-    s32 waitTime; ///< 0xC8
-    u8 isReady; ///< 0xCC
-    u8 isHold; ///< 0xCD
-    u8 unkce[2]; ///< 0xCE
-} evtLookAwayState;
-SIZE_ASSERT(evtLookAwayState, 208);
-OFFSET_ASSERT(evtLookAwayState, pRes, 0);
-OFFSET_ASSERT(evtLookAwayState, unk8, 8);
-OFFSET_ASSERT(evtLookAwayState, state, 192);
-OFFSET_ASSERT(evtLookAwayState, remainNum, 196);
-OFFSET_ASSERT(evtLookAwayState, waitTime, 200);
-OFFSET_ASSERT(evtLookAwayState, isReady, 204);
-OFFSET_ASSERT(evtLookAwayState, isHold, 205);
-OFFSET_ASSERT(evtLookAwayState, unkce, 206);
 
 /// Size 0x40.
 typedef struct evtMatrixOperand_tag

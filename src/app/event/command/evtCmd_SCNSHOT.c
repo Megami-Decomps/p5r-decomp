@@ -18,7 +18,7 @@ char evtCommandRequest_SCNSHOT_CAPTURE(evtCommandWork_s *work)
         return 0;
     }
     evtHandleInputData *pParam = (evtHandleInputData *)pCommon->pParam;
-    fldDataPtr_t *pCapture = *(fldDataPtr_t **)(work + 1);
+    fldDataPtr_t *pCapture = work->pWork;
     s_ScreenshotEplSet = 0;
     if (evtTaskCheckEplFlag()) {
         fldScriptSetEplState(0, 1);
@@ -45,7 +45,7 @@ INCLUDE_ASM(evtCommandRequest_SCNSHOT_CAPTURE);
 // 6/56 words differ
 u32 evtCommandUpdate_SCNSHOT_CAPTURE(evtCommandWork_s *work)
 {
-    fldDataPtr_t *pCapture = *(fldDataPtr_t **)(work + 1);
+    fldDataPtr_t *pCapture = work->pWork;
     s32 state = pCapture->dataSize;
     if (state != 1) {
         if (state != 0 || work->pCamera->frame < (s32)(work->pCommonWork->startFrame + ((evtHandleInputData *)work->pCommonWork->pParam)->value)) {

@@ -647,7 +647,7 @@ OFFSET_ASSERT(evtCommandTransform, posY, 52);
 OFFSET_ASSERT(evtCommandTransform, posZ, 56);
 OFFSET_ASSERT(evtCommandTransform, posW, 60);
 
-/// Size 0x38.
+/// Size 0x40.
 struct evtCommandWork_s
 {
     evtCommandWork_s *pSelf; ///< 0x0
@@ -658,8 +658,9 @@ struct evtCommandWork_s
     evtCommandCommonWork_t *pCommonWork; ///< 0x20
     evtCommandWork_s_28_t *pCamera; ///< 0x28
     evtInterventionState *pUpdateWork; ///< 0x30
+    void *pWork; ///< 0x38
 };
-SIZE_ASSERT(evtCommandWork_s, 56);
+SIZE_ASSERT(evtCommandWork_s, 64);
 OFFSET_ASSERT(evtCommandWork_s, pSelf, 0);
 OFFSET_ASSERT(evtCommandWork_s, unk8, 8);
 OFFSET_ASSERT(evtCommandWork_s, hFile, 16);
@@ -668,6 +669,7 @@ OFFSET_ASSERT(evtCommandWork_s, commandType, 28);
 OFFSET_ASSERT(evtCommandWork_s, pCommonWork, 32);
 OFFSET_ASSERT(evtCommandWork_s, pCamera, 40);
 OFFSET_ASSERT(evtCommandWork_s, pUpdateWork, 48);
+OFFSET_ASSERT(evtCommandWork_s, pWork, 56);
 
 /// Size 0x1B8.
 struct evtCommandWork_s_28_t

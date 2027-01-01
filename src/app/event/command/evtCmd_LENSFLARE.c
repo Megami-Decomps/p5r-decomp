@@ -13,7 +13,7 @@ INCLUDE_ASM(evtCommandRequest_LENSFLARE);
 INCLUDE_ASM(evtCommandUpdate_LENSFLARE);
 void evtCommandRender_LENSFLARE(evtCommandWork_s *a_pCmdWork)
 {
-    gfdLensFlare **ppFlare = *(gfdLensFlare ***)(a_pCmdWork + 1);
+    gfdLensFlare **ppFlare = a_pCmdWork->pWork;
     u32 prio = evtFileGetGfdRenderPrio(0);
 
     gfdLensFlareRender(prio, *ppFlare);
@@ -21,7 +21,7 @@ void evtCommandRender_LENSFLARE(evtCommandWork_s *a_pCmdWork)
 
 void evtCommandDestroy_LENSFLARE(evtCommandWork_s *a_pCmdWork)
 {
-    void **ppHandles = *(void ***)(a_pCmdWork + 1);
+    void **ppHandles = a_pCmdWork->pWork;
 
     if (ppHandles[0] != NULL) {
         gfdLensFlareRelease((gfdLensFlare *)ppHandles[0]);

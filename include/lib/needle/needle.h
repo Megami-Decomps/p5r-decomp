@@ -1193,27 +1193,41 @@ OFFSET_ASSERT(needleGfxDeviceCopy, depth, 708);
 OFFSET_ASSERT(needleGfxDeviceCopy, unk2c8, 712);
 OFFSET_ASSERT(needleGfxDeviceCopy, count, 716);
 
+/// Size 0xB38.
+typedef struct nxGfxContextState_tag
+{
+    u8 unk0[88]; ///< 0x0
+    s32 stateFlags; ///< 0x58
+    u8 unk5c[392]; ///< 0x5C
+    s32 deviceType; ///< 0x1E4
+    hh::needle::RsdxDevice11CommandList *pDevice; ///< 0x1E8
+    needleDevice11DrawSync *pDrawSync; ///< 0x1F0
+    u8 unk1f8[1936]; ///< 0x1F8
+    u8 dirtyFlags[424]; ///< 0x988
+    s32 mode; ///< 0xB30
+    s32 flushState; ///< 0xB34
+} nxGfxContextState;
+SIZE_ASSERT(nxGfxContextState, 2872);
+OFFSET_ASSERT(nxGfxContextState, unk0, 0);
+OFFSET_ASSERT(nxGfxContextState, stateFlags, 88);
+OFFSET_ASSERT(nxGfxContextState, unk5c, 92);
+OFFSET_ASSERT(nxGfxContextState, deviceType, 484);
+OFFSET_ASSERT(nxGfxContextState, pDevice, 488);
+OFFSET_ASSERT(nxGfxContextState, pDrawSync, 496);
+OFFSET_ASSERT(nxGfxContextState, unk1f8, 504);
+OFFSET_ASSERT(nxGfxContextState, dirtyFlags, 2440);
+OFFSET_ASSERT(nxGfxContextState, mode, 2864);
+OFFSET_ASSERT(nxGfxContextState, flushState, 2868);
+
 /// Size 0xB60.
 typedef struct needleGfxDeviceDispatch_tag
 {
-    u8 unk0[128]; ///< 0x0
-    s32 flags; ///< 0x80
-    u8 unk84[392]; ///< 0x84
-    s32 isEnabled; ///< 0x20C
-    hh::needle::RsdxDevice11CommandList *pDevice; ///< 0x210
-    needleDevice11DrawSync *pFence; ///< 0x218
-    u8 unk220[2364]; ///< 0x220
-    s32 state; ///< 0xB5C
+    u8 unk0[40]; ///< 0x0
+    nxGfxContextState ctx; ///< 0x28
 } needleGfxDeviceDispatch;
 SIZE_ASSERT(needleGfxDeviceDispatch, 2912);
 OFFSET_ASSERT(needleGfxDeviceDispatch, unk0, 0);
-OFFSET_ASSERT(needleGfxDeviceDispatch, flags, 128);
-OFFSET_ASSERT(needleGfxDeviceDispatch, unk84, 132);
-OFFSET_ASSERT(needleGfxDeviceDispatch, isEnabled, 524);
-OFFSET_ASSERT(needleGfxDeviceDispatch, pDevice, 528);
-OFFSET_ASSERT(needleGfxDeviceDispatch, pFence, 536);
-OFFSET_ASSERT(needleGfxDeviceDispatch, unk220, 544);
-OFFSET_ASSERT(needleGfxDeviceDispatch, state, 2908);
+OFFSET_ASSERT(needleGfxDeviceDispatch, ctx, 40);
 
 /// Size 0x2D0.
 typedef struct needleGfxDeviceSetup_tag
@@ -1750,28 +1764,6 @@ typedef struct needleVertexContext_tag
 SIZE_ASSERT(needleVertexContext, 536);
 OFFSET_ASSERT(needleVertexContext, unk0, 0);
 OFFSET_ASSERT(needleVertexContext, pDevice, 528);
-
-/// Size 0xB38.
-typedef struct nxGfxContextState_tag
-{
-    u8 unk0[90]; ///< 0x0
-    u8 flags; ///< 0x5A
-    u8 unk5b[397]; ///< 0x5B
-    s64 pDevice; ///< 0x1E8
-    u8 unk1f0[1944]; ///< 0x1F0
-    u8 dirtyFlags[424]; ///< 0x988
-    s32 mode; ///< 0xB30
-    u8 unkb34[4]; ///< 0xB34
-} nxGfxContextState;
-SIZE_ASSERT(nxGfxContextState, 2872);
-OFFSET_ASSERT(nxGfxContextState, unk0, 0);
-OFFSET_ASSERT(nxGfxContextState, flags, 90);
-OFFSET_ASSERT(nxGfxContextState, unk5b, 91);
-OFFSET_ASSERT(nxGfxContextState, pDevice, 488);
-OFFSET_ASSERT(nxGfxContextState, unk1f0, 496);
-OFFSET_ASSERT(nxGfxContextState, dirtyFlags, 2440);
-OFFSET_ASSERT(nxGfxContextState, mode, 2864);
-OFFSET_ASSERT(nxGfxContextState, unkb34, 2868);
 
 /// Size 0x40.
 typedef struct nxGfxShaderBinaryHeader_tag

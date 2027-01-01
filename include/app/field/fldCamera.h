@@ -736,23 +736,24 @@ OFFSET_ASSERT(fldCameraInterpParam_t, eFovy, 68);
 OFFSET_ASSERT(fldCameraInterpParam_t, duration, 72);
 OFFSET_ASSERT(fldCameraInterpParam_t, flag, 76);
 
-/// Size 0x68.
+/// Size 0x70.
 typedef struct fldCameraInterpStartArg_tag
 {
     f32 baseX; ///< 0x0
     f32 baseY; ///< 0x4
     f32 baseZ; ///< 0x8
     u8 unkc[4]; ///< 0xC
-    s32 posX; ///< 0x10
-    s32 posY; ///< 0x14
-    s32 posZ; ///< 0x18
+    f32 posX; ///< 0x10
+    f32 posY; ///< 0x14
+    f32 posZ; ///< 0x18
     u8 unk1c[4]; ///< 0x1C
     f32 targetX; ///< 0x20
     f32 targetY; ///< 0x24
     f32 targetZ; ///< 0x28
     u8 unk2c[4]; ///< 0x2C
     f32 rotX; ///< 0x30
-    u8 unk34[8]; ///< 0x34
+    f32 rotY; ///< 0x34
+    f32 rotZ; ///< 0x38
     f32 rotW; ///< 0x3C
     f32 quatX; ///< 0x40
     f32 quatY; ///< 0x44
@@ -763,9 +764,9 @@ typedef struct fldCameraInterpStartArg_tag
     u8 unk58[4]; ///< 0x58
     f32 time; ///< 0x5C
     s32 flags; ///< 0x60
-    u8 unk64[4]; ///< 0x64
+    u8 unk64[12]; ///< 0x64
 } fldCameraInterpStartArg;
-SIZE_ASSERT(fldCameraInterpStartArg, 104);
+SIZE_ASSERT(fldCameraInterpStartArg, 112);
 OFFSET_ASSERT(fldCameraInterpStartArg, baseX, 0);
 OFFSET_ASSERT(fldCameraInterpStartArg, baseY, 4);
 OFFSET_ASSERT(fldCameraInterpStartArg, baseZ, 8);
@@ -779,7 +780,8 @@ OFFSET_ASSERT(fldCameraInterpStartArg, targetY, 36);
 OFFSET_ASSERT(fldCameraInterpStartArg, targetZ, 40);
 OFFSET_ASSERT(fldCameraInterpStartArg, unk2c, 44);
 OFFSET_ASSERT(fldCameraInterpStartArg, rotX, 48);
-OFFSET_ASSERT(fldCameraInterpStartArg, unk34, 52);
+OFFSET_ASSERT(fldCameraInterpStartArg, rotY, 52);
+OFFSET_ASSERT(fldCameraInterpStartArg, rotZ, 56);
 OFFSET_ASSERT(fldCameraInterpStartArg, rotW, 60);
 OFFSET_ASSERT(fldCameraInterpStartArg, quatX, 64);
 OFFSET_ASSERT(fldCameraInterpStartArg, quatY, 68);

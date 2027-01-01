@@ -9,8 +9,8 @@ extern "C" {
 void datSetLevelCap(u32 maxLevel);
 void datSetGameFlagBit(bool value);
 s32 datGetGameFlagBit(void);
-s32 datGlobalFlagGet(s32 id, bool *pValue);
-s32 datGlobalFlagSet(s32 id, bool value);
+bool datGlobalFlagGet(s32 id, bool *pValue);
+bool datGlobalFlagSet(s32 id, bool value);
 s32 datGetRecordRef(s32 id, u32 *pValue);
 s32 datSetProcOptionFlag(s32 id, u32 value);
 s32 datCounterInc(s32 id);

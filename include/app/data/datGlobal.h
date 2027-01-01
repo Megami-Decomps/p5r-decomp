@@ -147,7 +147,7 @@ typedef struct datGlobalCalendarBlob_tag
     u8 nextTimeFlag[1]; ///< 0x3
     s16 calDay; ///< 0x4
     u8 nextTime[1]; ///< 0x6
-    u8 unk7[1]; ///< 0x7
+    u8 pad7; ///< 0x7
 } datGlobalCalendarBlob;
 SIZE_ASSERT(datGlobalCalendarBlob, 8);
 OFFSET_ASSERT(datGlobalCalendarBlob, calYear, 0);
@@ -155,7 +155,7 @@ OFFSET_ASSERT(datGlobalCalendarBlob, time, 2);
 OFFSET_ASSERT(datGlobalCalendarBlob, nextTimeFlag, 3);
 OFFSET_ASSERT(datGlobalCalendarBlob, calDay, 4);
 OFFSET_ASSERT(datGlobalCalendarBlob, nextTime, 6);
-OFFSET_ASSERT(datGlobalCalendarBlob, unk7, 7);
+OFFSET_ASSERT(datGlobalCalendarBlob, pad7, 7);
 
 /// Size 0x80.
 typedef struct datGlobalChallengeRecord_tag
@@ -1066,7 +1066,7 @@ s64 datGlobalLoadPersonaBook(u32 version, s16 flags, void *pStream);
 s64 datGlobalStoreAnalyze(u32 version, s16 flags, void *pStream);
 void datGlobalSwapAnalyze(s64 a0);
 s64 datGlobalLoadAnalyze(u32 version, s16 flags, void *pStream);
-u16 *datGlobalStoreCalendar(u32 version, s16 flags, datGlobalCalendarBlob *pBlob);
+u8 *datGlobalStoreCalendar(u32 version, u32 flags, datGlobalCalendarBlob *pBlob);
 u8 *datGlobalLoadCalendar(u32 version, s16 flags, void *pStream);
 u8 *datGlobalStoreShop(u32 version, u32 flags, void *pStream);
 u8 *datGlobalShopDataLoad(u32 version, u32 flags, void *pStream);
@@ -1085,8 +1085,8 @@ u32 datGlobalPcParamExpSum(s16 pcId, s32 count);
 u32 datGlobalPcParamExpSumExceptLast(s16 pcId, s32 count);
 void datPCSetPcParam(s16 id, s16 type, s16 num);
 u8 *datStore_shop(u32 version, u32 flags, void *pStream);
-u8 *datLoad_shop(u32 version, s16 flags, void *pStream);
-s64 datGlobalConvertLegacyShopStock(s64 a1, s64 a2);
+u8 *datLoad_shop(u32 version, u32 flags, void *pStream);
+void datGlobalConvertLegacyShopStock(void *pSrc, fclPublicShopStock *pDst);
 s64 datGlobalFclShopBuyStore(u32 version, s16 flags, s64 buf);
 s64 datGlobalFclShopBuyLoad(u32 version, s16 flags, s64 buf);
 s64 datGlobalSchedulerStore(u32 version, s16 flags, s64 buf);
@@ -1128,7 +1128,7 @@ void *datGlobalStoreNetAction(u32 index, u32 flags, void *pSrc);
 u8 *datGlobalFldStampStore(u32 version, u32 flags, u8 *buf);
 u8 *datGlobalFldStampLoad(u32 version, u32 flags, u8 *buf);
 u8 *datGlobalLoadStampPad(u32 index, u32 flags, u8 *pDst);
-u8 *datGlobalStoreStampPad(u32 index, s64 flags, u8 *pSrc);
+u8 *datGlobalStoreStampPad(u32 index, u32 flags, u8 *pSrc);
 u8 *datGlobalSchedulerStore_0(u32 version, u32 flags, u8 *buf);
 u8 *datGlobalSchedulerLoad_0(u32 version, u32 flags, u8 *buf);
 u8 *datGlobalChallengeStore(u32 version, u32 flags, u8 *buf);
@@ -1168,7 +1168,7 @@ extern const char *datCustomTypeTextE[11] HIDDEN;
 extern const char *datCustomTypeTextF[11] HIDDEN;
 extern const char *datCustomTypeTextG[11] HIDDEN;
 extern const char *datCustomTypeTextH[11] HIDDEN;
-extern appResrcHold **datGlobalGameDataPtr HIDDEN;
+extern fldCrowdUnitPartList **datGlobalGameDataPtr HIDDEN;
 extern datSaveData datGlb HIDDEN;
 extern datSaveData datGlobalTemporary HIDDEN;
 extern s64 pDatBackupSlot[0] HIDDEN;

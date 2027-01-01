@@ -10,7 +10,7 @@
 
 char evtCommandRequest_CAMQUAKE(evtCommandWork_s *a_pCmdWork)
 {
-    gfdQuake **ppQuake = *(gfdQuake ***)(a_pCmdWork + 1);
+    gfdQuake **ppQuake = a_pCmdWork->pWork;
     f32 *pParam = (f32 *)a_pCmdWork->pCommonWork->pParam;
     gfdScene *pScene = gfdRenderGetState(0);
     gfdQuakeParams params;

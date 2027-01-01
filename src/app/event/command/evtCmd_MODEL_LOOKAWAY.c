@@ -50,7 +50,7 @@ void evtFileParamOutput_MODEL_LOOKAWAY(void *pBuffer, evtLookAwayFileCmd *pComma
 bool evtCommandRequest_MODEL_LOOKAWAY(evtLookAwayCmdWork *pWork)
 {
     evtCommandCommonWork_t *pCommonWork = pWork->base.pCommonWork;
-    evtLookAwayState *pState = pWork->pState;
+    evtLookAwayState *pState = pWork->base.pWork;
     evtLookAwayParam *pParam = (evtLookAwayParam *)pCommonWork->pParam;
     evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(pWork->base.hFile, pCommonWork->assetId);
     appResrcUnit *pResrc;

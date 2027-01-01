@@ -43,7 +43,7 @@ SIZE_ASSERT(_fclShopBaseGreetWork_t, 4);
 OFFSET_ASSERT(_fclShopBaseGreetWork_t, timer, 0);
 OFFSET_ASSERT(_fclShopBaseGreetWork_t, state, 2);
 
-/// Size 0x14.
+/// Size 0x24.
 struct _fclShopBaseItemList_t
 {
     s32 price; ///< 0x0
@@ -52,19 +52,21 @@ struct _fclShopBaseItemList_t
     s16 flag; ///< 0x8
     s16 user; ///< 0xA
     s32 trade[2]; ///< 0xC
+    u8 unk14[16]; ///< 0x14
 };
-SIZE_ASSERT(_fclShopBaseItemList_t, 20);
+SIZE_ASSERT(_fclShopBaseItemList_t, 36);
 OFFSET_ASSERT(_fclShopBaseItemList_t, price, 0);
 OFFSET_ASSERT(_fclShopBaseItemList_t, id, 4);
 OFFSET_ASSERT(_fclShopBaseItemList_t, num, 6);
 OFFSET_ASSERT(_fclShopBaseItemList_t, flag, 8);
 OFFSET_ASSERT(_fclShopBaseItemList_t, user, 10);
 OFFSET_ASSERT(_fclShopBaseItemList_t, trade, 12);
+OFFSET_ASSERT(_fclShopBaseItemList_t, unk14, 20);
 
 /// Size 0x10.
 struct _fclShopBaseList_t
 {
-    void *pItemList; ///< 0x0
+    _fclShopBaseItemList_t *pItemList; ///< 0x0
     s32 itemNum; ///< 0x8
     u8 unkc[4]; ///< 0xC
 };
@@ -1161,7 +1163,7 @@ s32 fclShopBaseFindArcana(void);
 gfdTask *fclShopBaseStart(gfdTask *id, void *pCallback, _fclShopBaseTbl_t *pTable, s16 state, char flag);
 s64 fclShopBaseUpdateMain(gfdTask *a1, long double a2) HIDDEN;
 void fclShopBaseDell(gfdTask *id) HIDDEN;
-_fclShopBaseItemList_t *fclShopBaseGetItemListData(_fclShopBaseItemWork_t *pItemWork, s32 no);
+_fclShopBaseItemList_t *fclShopBaseGetItemListData(_fclShopBaseItemPage_t *pItemPage, s32 no);
 void fclShopBaseInitHandle(s64 a0);
 void fclShopBaseWorkInit(s32 index, char value);
 s32 fclShopBaseGetFlag(s64 a1);

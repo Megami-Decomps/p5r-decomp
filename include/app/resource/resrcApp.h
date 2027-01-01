@@ -2,68 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
-
-/// Size 0x14.
-struct ResrcAnim_t
-{
-    s16 base; ///< 0x0
-    s16 add; ///< 0x2
-    s16 addadd; ///< 0x4
-    s8 baseType; ///< 0x6
-    s8 addType; ///< 0x7
-    s8 addaddType; ///< 0x8
-    s8 emotion; ///< 0x9
-    s16 c_base; ///< 0xA
-    s16 c_add; ///< 0xC
-    s16 c_addadd; ///< 0xE
-    s8 c_baseType; ///< 0x10
-    s8 c_addType; ///< 0x11
-    s8 c_addaddType; ///< 0x12
-    s8 pad; ///< 0x13
-};
-SIZE_ASSERT(ResrcAnim_t, 20);
-OFFSET_ASSERT(ResrcAnim_t, base, 0);
-OFFSET_ASSERT(ResrcAnim_t, add, 2);
-OFFSET_ASSERT(ResrcAnim_t, addadd, 4);
-OFFSET_ASSERT(ResrcAnim_t, baseType, 6);
-OFFSET_ASSERT(ResrcAnim_t, addType, 7);
-OFFSET_ASSERT(ResrcAnim_t, addaddType, 8);
-OFFSET_ASSERT(ResrcAnim_t, emotion, 9);
-OFFSET_ASSERT(ResrcAnim_t, c_base, 10);
-OFFSET_ASSERT(ResrcAnim_t, c_add, 12);
-OFFSET_ASSERT(ResrcAnim_t, c_addadd, 14);
-OFFSET_ASSERT(ResrcAnim_t, c_baseType, 16);
-OFFSET_ASSERT(ResrcAnim_t, c_addType, 17);
-OFFSET_ASSERT(ResrcAnim_t, c_addaddType, 18);
-OFFSET_ASSERT(ResrcAnim_t, pad, 19);
-
-/// Size 0x18.
-struct ResrcMotionSe_t
-{
-    s32 bankId; ///< 0x0
-    u8 pad_4[4]; ///< 0x4
-    void *seData; ///< 0x8
-    bool readyFlag; ///< 0x10
-    bool cloneFlag; ///< 0x11
-    u8 pad_12[6]; ///< 0x12
-};
-SIZE_ASSERT(ResrcMotionSe_t, 24);
-OFFSET_ASSERT(ResrcMotionSe_t, bankId, 0);
-OFFSET_ASSERT(ResrcMotionSe_t, pad_4, 4);
-OFFSET_ASSERT(ResrcMotionSe_t, seData, 8);
-OFFSET_ASSERT(ResrcMotionSe_t, readyFlag, 16);
-OFFSET_ASSERT(ResrcMotionSe_t, cloneFlag, 17);
-OFFSET_ASSERT(ResrcMotionSe_t, pad_12, 18);
-
-/// Size 0x8.
-union Resrc_s_28_u
-{
-    u8 b[8]; ///< 0x0
-    s32 w[2]; ///< 0x0
-};
-SIZE_ASSERT(Resrc_s_28_u, 8);
-OFFSET_ASSERT(Resrc_s_28_u, b, 0);
-OFFSET_ASSERT(Resrc_s_28_u, w, 0);
+#include "app/field/fldMain.h"
 
 /// Size 0x18.
 typedef struct appResrcAnimInfo_tag

@@ -120,6 +120,8 @@ public:
     s64 m_pParent; ///< 0xD0
     s64 m_recordedCount; ///< 0xD8
 
+    s64 Dispatch(s32 groupsX, s32 groupsY, s32 groupsZ);
+    s64 FlushMemory(s32 flags);
     s64 SetTextureSampler(u32 a0, u32 a3, u32 *a4, u32 *a5);
     s64 SetTextureView(u32 a0, u32 a3, u32 *a4);
     s64 SetImageView(u32 a0, u32 a3, u32 *a4);

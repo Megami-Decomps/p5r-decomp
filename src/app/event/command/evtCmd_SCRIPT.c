@@ -10,7 +10,7 @@
 // 9/34 words differ
 char evtCommandRequest_SCRIPT(evtCommandWork_s *work)
 {
-    gfdTask **ppTask = *(gfdTask ***)(work + 1);
+    gfdTask **ppTask = work->pWork;
     u32 *pParam = (u32 *)work->pCommonWork->pParam;
     void *pScript = evtFileGetScriptFile(work->hFile);
     gfdTask *pTask;
@@ -34,7 +34,7 @@ INCLUDE_ASM(evtCommandRequest_SCRIPT);
 
 u32 evtCommandUpdate_SCRIPT(evtCommandWork_s *work)
 {
-    gfdTask *pTask = **(gfdTask ***)(work + 1);
+    gfdTask *pTask = *(gfdTask **)work->pWork;
 
     if (pTask && gfdTaskExist(pTask)) {
         return 0;
@@ -45,7 +45,7 @@ u32 evtCommandUpdate_SCRIPT(evtCommandWork_s *work)
 
 void evtCommandDestroy_SCRIPT(evtCommandWork_s *work)
 {
-    gfdTask **ppTask = *(gfdTask ***)(work + 1);
+    gfdTask **ppTask = work->pWork;
 
     if (*ppTask) {
         if (gfdTaskExist(*ppTask) & 1) {

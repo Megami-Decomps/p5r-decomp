@@ -10,7 +10,7 @@
 // 16/32 words differ
 char evtCommandRequest_MODEL_ICON(evtCommandWork_s *work)
 {
-    u32 *pJobId = *(u32 **)(work + 1);
+    u32 *pJobId = work->pWork;
     u32 *pParam = (u32 *)work->pCommonWork->pParam;
     evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
     appResrcUnit *pResrc;
@@ -38,7 +38,7 @@ INCLUDE_ASM(evtCommandRequest_MODEL_ICON);
 // 33/44 words differ
 u32 evtCommandUpdate_MODEL_ICON(evtCommandWork_s *work)
 {
-    u32 *pJobId = *(u32 **)(work + 1);
+    u32 *pJobId = work->pWork;
     bool done = true;
 
     if (icnJobCheckExist(*pJobId) & 1)
