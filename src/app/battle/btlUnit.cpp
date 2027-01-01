@@ -202,7 +202,7 @@ s64 btl::Unit::AddDamageMoney(btlPackageMoney *pPackage, u32 skillId, s32 damage
             s32 base = (s32)((f32)datEnemyGetTable(datGetID(pWork))->money * 0.5f);
 
             rate = 1.0f < rate ? 1.0f : rate;
-            btlAddValue8((btlTalkItemCounter *)&pPackage->unk0[896], (s32)(rate * (share * (f32)base)));
+            btlAddValue8(&pPackage->counter, (s32)(rate * (share * (f32)base)));
         }
     }
     return result;

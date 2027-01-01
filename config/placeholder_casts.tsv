@@ -7,7 +7,6 @@ _ZN2hh6needle13ThreadCleanupEP30needleTextureStreamingBody_tag	needleTextureStre
 _ZN2hh6needle14FrameQueuePushEP26needleFrameQueueHandle_tag	hh::needle::RsdxResourceGarbageList::unk58[8]	nn::os::MutexType *
 _ZN2hh6needle17TestAndSetFlagAt0EP20needleAtomicFlag_tag	needleAtomicFlag::unk0[8]	u32 *
 _ZN2hh6needle18SyncMemorySlotInitEP24needleTextureGfxDesc_tag	needleTextureGfxDesc::unk2c	s64 *
-_ZN2hh6needle19HeapInitNoIntrusiveEP23needleHeapAllocator_tagli	needleHeapAllocator::bInverseFlag[8]	needleHeapNoIntrusiveState *
 _ZN2hh6needle19JobDispatchCallbackEP14needleJobt_tag	needleJobt::resultSlot[4]	u64 *
 _ZN2hh6needle23ContextBeginCommandListEP20needleSceneState_tag	needleSceneState::unk24[4]	needleDevice11StateBlock *
 _ZN2hh6needle23RsdxResourceGarbageListD1Ev	hh::needle::RsdxResourceGarbageList::unk58[8]	nn::os::MutexType *
@@ -16,7 +15,6 @@ _ZN2hh6needle4Text4ScanEPc	needleScanner::unk60[0]	s32 *
 _ZN2hh6needle8ImplDX1116TextureStreaming11SetCallbackElll	hh::needle::ImplDX11::TextureStreaming::m_unk38	nn::os::MutexType *
 _ZN2hh6needle8ListInitEP24needleCommandContext_tag	needleCommandContext::unk0	u64 *
 _ZN3btl4Talk14UpdateCutSceneEPNS_7PackageEf	btl::Package::m_unk988	gfw::SmartPointer<btl::event::CutscenePlayer> *
-_ZN3btl4Unit14AddDamageMoneyEP19btlPackageMoney_tagji	btlPackageMoney::unk0[896]	btlTalkItemCounter *
 _ZN3btl4boss4TWIN10InitializeEPNS_7PackageE	btl::boss::TWIN::m_unk58	u64 *
 _ZN3btl4boss5LAST14LoadEPNS_7PackageE	btl::boss::LAST1::m_unk78	gfw::SmartPointer<gfw::Actor> *
 _ZN3btl4boss6MUSEUM10InitializeEPNS_7PackageE	btl::boss::MUSEUM::m_Flags.h[2]	u64 *
@@ -69,7 +67,6 @@ cmpSystemSeqPollSubState	cmpSystemSeqSubState::unk0[3704]	cmpMiscParamBlock *
 evtEnvDofParamsGet	evtEnvDofParamsData::unk0	s32 *
 evtEnvDofParamsGet	evtEnvDofParamsData::unk0	u64 *
 evtTaskCreateFromPath	evtTaskWork::unk0[4]	s64 *
-fclCmbMisc_CreateGblWork	fclCmbMiscGblWork_t::races[i].unk0	s16 *
 fclCmbMisc_ReqSearch	fclCmbMiscGblWork_t::searchWork	_fclCmbSearchWork_t *
 fclCmbMisc_UpdateSearch	fclCmbMiscGblWork_t::searchWork	_fclCmbSearchWork_t *
 fclCmbRootCameraUpdate	fclCmbRootState::unk2fc[12]	f32 *
@@ -145,7 +142,6 @@ gfdEPLCameraCreate	?[i].unk10[16]	s32 *
 gfdEPLParticleUpdateBehaviorA	gfdEPLBehaviorResource::unk1a8	gfdCurve4 *
 gfdEPLPolygonBoardCreate	?[i].unk10[16]	s32 *
 icnManagerCreateTask	gfdTask_tag_48_t::unk1ac	s32 *
-itfChatEffectSetParam	itfChatItemParam::unk3c	u64 *
 itfChatProc	list_getParentList_ret_t::unk15[3]	itfMesLineSet *
 itfChatUpdateEffect	itfChatItemPlayback::unk38[4]	f32 *
 itfMsgSelectTimeBarDraw	?[40].unkb0[56]	itfGreetingSprite *

@@ -67,7 +67,8 @@ s16 *itfChatEffectSetParam(itfChatItemParam *pItem, s32 posX, s32 posY, s32 size
     timer = (f32)uvBottom;
     pItem->uvBottom = (f32)uvBottom;
     pItem->state = 0;
-    *(u64 *)pItem->unk3c = 0;
+    pItem->clear3c[0] = 0;
+    pItem->clear3c[1] = 0;
     pItem->flags |= 1;
     pItem->uvRight = (f32)uvRight;
     if (!((f32)sizeX < (f32)uvBottom))

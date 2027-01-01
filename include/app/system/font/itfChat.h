@@ -113,7 +113,8 @@ typedef struct itfChatItemParam_tag
     f32 uvTop; ///< 0x30
     f32 uvRight; ///< 0x34
     f32 uvBottom; ///< 0x38
-    u8 unk3c[180]; ///< 0x3C
+    s32 clear3c[2]; ///< 0x3C
+    u8 unk44[172]; ///< 0x44
     s64 unkf0; ///< 0xF0
 } itfChatItemParam;
 SIZE_ASSERT(itfChatItemParam, 248);
@@ -129,7 +130,8 @@ OFFSET_ASSERT(itfChatItemParam, uvLeft, 44);
 OFFSET_ASSERT(itfChatItemParam, uvTop, 48);
 OFFSET_ASSERT(itfChatItemParam, uvRight, 52);
 OFFSET_ASSERT(itfChatItemParam, uvBottom, 56);
-OFFSET_ASSERT(itfChatItemParam, unk3c, 60);
+OFFSET_ASSERT(itfChatItemParam, clear3c, 60);
+OFFSET_ASSERT(itfChatItemParam, unk44, 68);
 OFFSET_ASSERT(itfChatItemParam, unkf0, 240);
 
 /// Size 0x58.

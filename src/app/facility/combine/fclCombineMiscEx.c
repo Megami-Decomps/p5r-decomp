@@ -23,7 +23,7 @@ void fclCmbMisc_CreateGblWork(void *pData)
         {
             if ((fclCmbMisc_GetFormat(id)->flagLo & 0x1F) == 0 && race == datPersonaGetRaceID(id))
             {
-                pIds = (s16 *)fclCmbMiscGblWork->races[race].unk0;
+                pIds = fclCmbMiscGblWork->races[race].ids;
                 pIds[count++] = id;
             }
         }

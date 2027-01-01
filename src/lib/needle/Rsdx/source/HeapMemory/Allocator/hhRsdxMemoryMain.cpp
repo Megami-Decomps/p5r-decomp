@@ -109,7 +109,7 @@ void hh::needle::HeapInitNoIntrusive(needleHeapAllocator *allocator, s64 name, s
         AssertRaise("D:/project/fiber/build/release/17_nx_release/program/library/needle/msbuild/../../needle/include\\Hedgehog/Rsdx/HeapMemory/Algo/memory_template_nointrusive.hpp",
                     753, "Initialize", "(reinterpret_cast<size_t>(managesize) & 15ull) == 0");
     }
-    MemoryNointrusiveHeapInit((needleHeapNoIntrusiveState *)&allocator->bInverseFlag[8], size, pControl);
+    MemoryNointrusiveHeapInit(&allocator->state, size, pControl);
     allocator->lastBase = 0;
     u64 (*pfnAlloc)(s64, s64, u32) = needleHeapNoIntrusiveAllocFn;
     s64 (*pfnFree)(s64, u64) = needleHeapNoIntrusiveFreeFn;

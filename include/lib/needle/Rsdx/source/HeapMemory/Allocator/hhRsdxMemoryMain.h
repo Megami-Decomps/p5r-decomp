@@ -429,6 +429,34 @@ OFFSET_ASSERT(needleDstWordPair, key, 0);
 OFFSET_ASSERT(needleDstWordPair, value, 2);
 OFFSET_ASSERT(needleDstWordPair, tailPad, 4);
 
+/// Size 0x50.
+typedef struct needleHeapNoIntrusiveState_tag
+{
+    s64 pTop; ///< 0x0
+    s64 pBottom; ///< 0x8
+    s64 size; ///< 0x10
+    s64 freeSize; ///< 0x18
+    s32 allocCount; ///< 0x20
+    s32 freeCount; ///< 0x24
+    s64 usedSize; ///< 0x28
+    s64 peakSize; ///< 0x30
+    s64 pControlBuffer; ///< 0x38
+    s64 pFreeList; ///< 0x40
+    s64 pBlockTop; ///< 0x48
+} needleHeapNoIntrusiveState;
+SIZE_ASSERT(needleHeapNoIntrusiveState, 80);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pTop, 0);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pBottom, 8);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, size, 16);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, freeSize, 24);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, allocCount, 32);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, freeCount, 36);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, usedSize, 40);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, peakSize, 48);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pControlBuffer, 56);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pFreeList, 64);
+OFFSET_ASSERT(needleHeapNoIntrusiveState, pBlockTop, 72);
+
 /// Size 0xF0.
 typedef struct needleHeapAllocator_tag
 {
@@ -444,7 +472,8 @@ typedef struct needleHeapAllocator_tag
     s64 pBase; ///< 0x70
     u8 pEnd[8]; ///< 0x78
     s64 size; ///< 0x80
-    u8 bInverseFlag[88]; ///< 0x88
+    u8 bInverseFlag[8]; ///< 0x88
+    needleHeapNoIntrusiveState state; ///< 0x90
     s64 lastBase; ///< 0xE0
     s32 flags; ///< 0xE8
     u8 option[4]; ///< 0xEC
@@ -463,6 +492,7 @@ OFFSET_ASSERT(needleHeapAllocator, pBase, 112);
 OFFSET_ASSERT(needleHeapAllocator, pEnd, 120);
 OFFSET_ASSERT(needleHeapAllocator, size, 128);
 OFFSET_ASSERT(needleHeapAllocator, bInverseFlag, 136);
+OFFSET_ASSERT(needleHeapAllocator, state, 144);
 OFFSET_ASSERT(needleHeapAllocator, lastBase, 224);
 OFFSET_ASSERT(needleHeapAllocator, flags, 232);
 OFFSET_ASSERT(needleHeapAllocator, option, 236);
@@ -549,34 +579,6 @@ OFFSET_ASSERT(needleHeapMeasureInfo, headerMemoryOffset, 32);
 OFFSET_ASSERT(needleHeapMeasureInfo, heapCountOfs, 40);
 OFFSET_ASSERT(needleHeapMeasureInfo, pHeaderMemory, 48);
 OFFSET_ASSERT(needleHeapMeasureInfo, pHeapHeaders, 56);
-
-/// Size 0x50.
-typedef struct needleHeapNoIntrusiveState_tag
-{
-    s64 pTop; ///< 0x0
-    s64 pBottom; ///< 0x8
-    s64 size; ///< 0x10
-    s64 freeSize; ///< 0x18
-    s32 allocCount; ///< 0x20
-    s32 freeCount; ///< 0x24
-    s64 usedSize; ///< 0x28
-    s64 peakSize; ///< 0x30
-    s64 pControlBuffer; ///< 0x38
-    s64 pFreeList; ///< 0x40
-    s64 pBlockTop; ///< 0x48
-} needleHeapNoIntrusiveState;
-SIZE_ASSERT(needleHeapNoIntrusiveState, 80);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, pTop, 0);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, pBottom, 8);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, size, 16);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, freeSize, 24);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, allocCount, 32);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, freeCount, 36);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, usedSize, 40);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, peakSize, 48);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, pControlBuffer, 56);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, pFreeList, 64);
-OFFSET_ASSERT(needleHeapNoIntrusiveState, pBlockTop, 72);
 
 /// Size 0x708.
 typedef struct needleHeapProxyAlloc_tag

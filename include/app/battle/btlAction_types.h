@@ -17358,14 +17358,12 @@ OFFSET_ASSERT(btlPackageGauge, encountId, 636);
 /// Size 0x390.
 typedef struct btlPackageMoney_tag
 {
-    u8 unk0[904]; ///< 0x0
-    s32 money; ///< 0x388
-    u8 unk38c[4]; ///< 0x38C
+    u8 unk0[896]; ///< 0x0
+    btlTalkItemCounter counter; ///< 0x380
 } btlPackageMoney;
 SIZE_ASSERT(btlPackageMoney, 912);
 OFFSET_ASSERT(btlPackageMoney, unk0, 0);
-OFFSET_ASSERT(btlPackageMoney, money, 904);
-OFFSET_ASSERT(btlPackageMoney, unk38c, 908);
+OFFSET_ASSERT(btlPackageMoney, counter, 896);
 
 /// Size 0x10.
 typedef struct btlUnitEffectLink_tag
