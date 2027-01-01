@@ -14,6 +14,7 @@
 #include "app/data/datGlobal.h"
 #include "app/field/fldNpc.h"
 #include "app/resource/resrcApp.h"
+#include "app/field/appResrc.h"
 #include "app/field/fldBGObj.h"
 #include "app/shared/shdPersona.h"
 #include "lib/nn/gfx/detail.h"
@@ -1741,7 +1742,35 @@ s32 fldScript_FLD_SYMBOL_MODEL_LOAD(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_PERSONA_MODEL_LOAD);
-INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD);
+s32 fldScript_FLD_OBJ_MODEL_LOAD(void)
+{
+    u16 major = scrGetIntPara(0);
+    u16 minor = scrGetIntPara(1);
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    appResrcUnit *pRes;
+    appResrcEditObj *pObj;
+
+    if (pWork != NULL && (pRes = fldResourceSearchCache(pWork->resource.pFieldTask, 13, major, minor, 0)) != NULL)
+    {
+        fldResourceRemoveCache(pWork->resource.pFieldTask, 13, major, minor, 0);
+    }
+    else
+    {
+        pRes = appResrcRequest(13, 2, fldResIdEditObjAllocNewId(), major, minor);
+        if (pRes == NULL)
+        {
+            pObj = NULL;
+            goto set;
+        }
+    }
+    pObj = (pRes->resId >> 58 == 13) ? (appResrcEditObj *)pRes : NULL;
+set:
+    pObj->pItemHolder = 0;
+    pObj->holdState = 0;
+    pObj->objFlags |= 0x2000;
+    scrSetIntReturnValue(pRes->scriptId);
+    return 1;
+}
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD_UID);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOADSYNC);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LINKBG);
@@ -1829,7 +1858,44 @@ INCLUDE_ASM(gfdMatrix4Inverse_2);
 INCLUDE_ASM(fldScriptQuatFromMatrix);
 INCLUDE_ASM(fldScript_FLD_CAMERA_LOOKAT_INTERP);
 INCLUDE_ASM(fldScript_FLD_CAMERA_TUMBLE_INTERP);
-INCLUDE_ASM(fldScript_FLD_CAMERA_FOVY_INTERP);
+s32 fldScript_FLD_CAMERA_FOVY_INTERP(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL)
+    {
+        fldTaskSlot *pSlot = &pWork->effectTasks[-3];
+        fldCameraInterpStartArg arg;
+        gfdTask *pTask;
+
+        if (fldLocalCheckTaskRun(pSlot->pTask, pSlot->taskUid) & 1)
+        {
+            return 0;
+        }
+        gfdDevMemSetZero(&arg, sizeof(arg));
+        fldCameraMakeInterpSParam((fldCameraInterpParam_t *)&arg);
+        arg.posX = arg.baseX;
+        arg.posY = arg.baseY;
+        arg.posZ = arg.baseZ;
+        arg.quatX = arg.rotX;
+        arg.quatY = arg.rotY;
+        arg.quatZ = arg.rotZ;
+        arg.quatW = arg.rotW;
+        arg.fovy = scrGetFloatPara(0);
+        arg.time = (f32)scrGetIntPara(1) / 30.0f;
+        pTask = fldCameraInterpStart(*(gfdTask **)&pWork->resource.q[1], &arg);
+        pSlot->pTask = pTask;
+        if (pTask != NULL)
+        {
+            pSlot->taskUid = pTask->uid;
+        }
+        if (*(gfdTask **)&pWork->resource.q[1] != NULL)
+        {
+            fldCameraClearLockStore(*(gfdTask **)&pWork->resource.q[1]);
+        }
+    }
+    return 1;
+}
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FOVY);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SYNC_INTERP);
 #ifdef NON_MATCHING

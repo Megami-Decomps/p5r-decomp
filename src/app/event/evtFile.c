@@ -1238,7 +1238,59 @@ INCLUDE_ASM(evtFileInitCameraAddMatrix);
 
 INCLUDE_ASM(evtFileUpdateSceneCamera);
 INCLUDE_ASM(evtFileUpdateAssetResrcAll);
-INCLUDE_ASM(evtFileUpdateObjectVisible);
+s32 evtFileUpdateObjectVisible(evtFileWork_s *pFile, u32 assetID)
+{
+    if (!pFile)
+    {
+        return 0;
+    }
+
+    void *pAddr = pFile->pAddr;
+
+    if (pAddr != pFile)
+    {
+        return 0;
+    }
+
+    s32 nodeNum = utlListGetNodeNum(pFile->nodeList);
+
+    if (nodeNum < 1)
+    {
+        return 0;
+    }
+
+    for (s32 i = 0; i != nodeNum; i++)
+    {
+        evtFileAssetListData_s *pAsset = (evtFileAssetListData_s *)utlListGetNodeDataFromIndex(pFile->nodeList, i);
+
+        if (!pAsset || pAsset->ResrcCategory != 3)
+        {
+            continue;
+        }
+
+        if (pAsset->pResrc && pFile->pAddr == pAddr)
+        {
+            utlListNodeWork_s *pNode = utlListGetNodeFromValue(pFile->nodeList, assetID);
+
+            if (pNode)
+            {
+                evtFileAssetListData_s *pTarget = (evtFileAssetListData_s *)utlListNodeGetData(pNode);
+
+                if (pTarget)
+                {
+                    appResrcUnit *pUnit = (appResrcUnit *)pTarget->pResrc;
+
+                    if (pUnit->resId >> 58 == 13 && (u32)pTarget->MainMemBase >= 0xFC21 && pTarget->MainMemBase != pTarget->AssetData.ResrcUniqueID)
+                    {
+                        return fldMainSetObjectVisible(pAsset->pResrc, pUnit, -1);
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+    return 0;
+}
 INCLUDE_ASM(evtFileRenderAssetResrcAll);
 
 void evtFileCheckDebugStub()

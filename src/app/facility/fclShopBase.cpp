@@ -204,7 +204,10 @@ s32 fclShopBaseFindArcana(void)
 INCLUDE_ASM(fclShopBaseStart);
 INCLUDE_ASM(fclShopBaseUpdateMain);
 INCLUDE_ASM(fclShopBaseDell);
-INCLUDE_ASM(fclShopBaseGetItemListData);
+_fclShopBaseItemList_t *fclShopBaseGetItemListData(_fclShopBaseItemPage_t *pItemPage, s32 no)
+{
+    return &pItemPage->list.pItemList[no];
+}
 INCLUDE_ASM(fclShopBaseInitHandle);
 void fclShopBaseWorkInit(s32 index, char value)
 {

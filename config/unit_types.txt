@@ -72,3 +72,6 @@ fldMainPartySlot_tag app/field/fldLocal
 fldMainUnitArea_tag app/field/fldLocal
 fldCrowdCtrlPlayState_u app/field/fldCrowdCtrl
 fldUnqActionWork_tag app/field/fldUnit
+evtCommandTextureAnim_tag app/event/evtCommand_2
+evtFadeSimpleMover_tag app/event/evtCommand_2
+appResrcEditObj_tag app/field/appResrc

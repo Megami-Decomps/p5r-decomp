@@ -2,8 +2,6 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_pos.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
-#ifdef NON_MATCHING
-// matches with header fixes in relay rows
 btl::event::CutsceneCmd_Unit_pos::CutsceneCmd_Unit_pos()
 {
     m_Index = 0;
@@ -13,9 +11,6 @@ btl::event::CutsceneCmd_Unit_pos::CutsceneCmd_Unit_pos()
     m_PosZ = 0.0f;
     m_Yaw = 0.0f;
 }
-#else
-INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_posC1Ev);
-#endif
 
 INCLUDE_ASM(btlCutsceneCmdDestructUnitList);
 INCLUDE_ASM(_ZN3btl5event20CutsceneCmd_Unit_posD0Ev);

@@ -4,6 +4,7 @@
 #include "forward.h"
 #include "app/battle/btlAction_types.h"
 #include "app/event/evtFileMisc.h"
+#include "target/core/src/graphics/gfdPrimitive.h"
 
 /// Size 0x40.
 typedef struct evtCommandArgEffect_tag
@@ -609,6 +610,30 @@ OFFSET_ASSERT(evtCommandStateRecord, minimum, 12);
 OFFSET_ASSERT(evtCommandStateRecord, maximum, 16);
 OFFSET_ASSERT(evtCommandStateRecord, current, 20);
 
+/// Size 0x28.
+typedef struct evtCommandTextureAnim_tag
+{
+    utlMoverWork_s *pMover; ///< 0x0
+    utlMoverWork_s *pMoverAlt; ///< 0x8
+    s32 frame; ///< 0x10
+    s32 frameStart; ///< 0x14
+    s32 frameEnd; ///< 0x18
+    u8 unk1c[3]; ///< 0x1C
+    u8 ratio; ///< 0x1F
+    f32 speed; ///< 0x20
+    u8 unk24[4]; ///< 0x24
+} evtCommandTextureAnim;
+SIZE_ASSERT(evtCommandTextureAnim, 40);
+OFFSET_ASSERT(evtCommandTextureAnim, pMover, 0);
+OFFSET_ASSERT(evtCommandTextureAnim, pMoverAlt, 8);
+OFFSET_ASSERT(evtCommandTextureAnim, frame, 16);
+OFFSET_ASSERT(evtCommandTextureAnim, frameStart, 20);
+OFFSET_ASSERT(evtCommandTextureAnim, frameEnd, 24);
+OFFSET_ASSERT(evtCommandTextureAnim, unk1c, 28);
+OFFSET_ASSERT(evtCommandTextureAnim, ratio, 31);
+OFFSET_ASSERT(evtCommandTextureAnim, speed, 32);
+OFFSET_ASSERT(evtCommandTextureAnim, unk24, 36);
+
 /// Size 0x40.
 typedef struct evtCommandTransform_tag
 {
@@ -774,6 +799,24 @@ OFFSET_ASSERT(evtFadeObj, unk5c, 92);
 OFFSET_ASSERT(evtFadeObj, fadeBuf, 216);
 OFFSET_ASSERT(evtFadeObj, unkf4, 244);
 OFFSET_ASSERT(evtFadeObj, status, 435);
+
+/// Size 0x10.
+typedef struct evtFadeSimpleMover_tag
+{
+    utlMoverWork_s *pMover; ///< 0x0
+    gfdRGBA color; ///< 0x8
+    u8 fadeB; ///< 0xC
+    s8 fadeR; ///< 0xD
+    s8 fadeG; ///< 0xE
+    s8 fadeA; ///< 0xF
+} evtFadeSimpleMover;
+SIZE_ASSERT(evtFadeSimpleMover, 16);
+OFFSET_ASSERT(evtFadeSimpleMover, pMover, 0);
+OFFSET_ASSERT(evtFadeSimpleMover, color, 8);
+OFFSET_ASSERT(evtFadeSimpleMover, fadeB, 12);
+OFFSET_ASSERT(evtFadeSimpleMover, fadeR, 13);
+OFFSET_ASSERT(evtFadeSimpleMover, fadeG, 14);
+OFFSET_ASSERT(evtFadeSimpleMover, fadeA, 15);
 
 /// Size 0x18.
 typedef struct evtInterventionState_tag

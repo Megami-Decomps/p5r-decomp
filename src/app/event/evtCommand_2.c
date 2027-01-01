@@ -677,7 +677,33 @@ void evtCommandReleaseMover(evtReleaseMoverCmdWork * a0)
 }
 
 INCLUDE_ASM(evtCommandRequest_TEXTURE);
-INCLUDE_ASM(evtCommandUpdate_TEXTURE);
+u32 evtCommandUpdate_TEXTURE(evtCommandWork_s *work)
+{
+    evtCommandTextureAnim *pAnim = (evtCommandTextureAnim *)work->pWork;
+    f32 from;
+    f32 to;
+    utlMoverWork_s *pMover;
+
+    if (pAnim->frameStart >= 0 && pAnim->frame < pAnim->frameStart)
+    {
+        evtMoverUpdate(pAnim->pMover);
+        from = 0.0f;
+        to = pAnim->speed;
+        pMover = pAnim->pMover;
+        pAnim->ratio = (s32)utlMoverGetCalcRatio(pMover, from, to);
+    }
+    else if (pAnim->frameEnd >= 0 && pAnim->frame >= pAnim->frameEnd)
+    {
+        evtMoverUpdate(pAnim->pMoverAlt);
+        from = pAnim->speed;
+        to = 0.0f;
+        pMover = pAnim->pMoverAlt;
+        pAnim->ratio = (s32)utlMoverGetCalcRatio(pMover, from, to);
+    }
+    s32 frame = pAnim->frame;
+    pAnim->frame = frame + 1;
+    return frame >= (s32)work->pCommonWork->frameSpan;
+}
 INCLUDE_ASM(evtCommandRender_TEXTURE);
 void evtCommandReleaseTexture(evtCommandReleaseTextureContext *pContext)
 {
@@ -713,7 +739,27 @@ char evtCommandRequest_TEX_REGISTER(evtCommandWork_s *work)
 }
 
 INCLUDE_ASM(evtCommandRequest_TEX_COLOR);
-INCLUDE_ASM(evtCommandUpdate_TEX_COLOR);
+u32 evtCommandUpdate_TEX_COLOR(evtCommandWork_s *work)
+{
+    evtFadeSimpleMover *pFade = (evtFadeSimpleMover *)work->pWork;
+    evtFileAssetListData_s *pAsset = evtFileGetAssetHandle(work->hFile, work->pCommonWork->assetId);
+
+    if (evtFileAssetGetLatestColorCommandID(pAsset) != work->pCommonWork->flags)
+    {
+        return 1;
+    }
+    bool bContinue = evtMoverUpdate(pFade->pMover) != 2;
+    f32 r = utlMoverGetItemResult(pFade->pMover, 0);
+    f32 g = utlMoverGetItemResult(pFade->pMover, 1);
+    f32 b = utlMoverGetItemResult(pFade->pMover, 2);
+    f32 a = utlMoverGetItemResult(pFade->pMover, 3);
+    pFade->color.r = (s32)r;
+    pFade->color.g = (s32)g;
+    pFade->color.b = (s32)b;
+    pFade->color.a = (s32)a;
+    evtFileAssetSetColor(pAsset, &pFade->color);
+    return bContinue;
+}
 void evtCommandReleaseTexColor(evtReleaseTexColorCmdWork * a0)
 {
     utlMoverWork_s **ppMover = a0->pMoverWork;

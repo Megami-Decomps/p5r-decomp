@@ -378,7 +378,28 @@ INCLUDE_ASM(_ZN2hh6needle10ClearStateEP28needleDevice11StateBlock_taglic);
 INCLUDE_ASM(_ZN2hh6needle15ApplyBlendStateEP28needleDevice11StateBlock_tagP19needleBlendDesc_tag);
 INCLUDE_ASM(_ZN2hh6needle23nxGfxContextDrawIndexedEljjj);
 INCLUDE_ASM(_ZN2hh6needle16nxGfxContextDrawEljj);
-INCLUDE_ASM(_ZN2hh6needle20nxGfxContextDispatchEP27needleGfxDeviceDispatch_tagjjj);
+s64 hh::needle::nxGfxContextDispatch(needleGfxDeviceDispatch *context, u32 groupsX, u32 groupsY, u32 groupsZ)
+{
+    nxGfxContextPreDispatch(&context->ctx);
+    s64 result = context->ctx.pDevice->m_gfxCommandBuffer->Dispatch(groupsX, groupsY, groupsZ);
+    if (context->ctx.flushState)
+    {
+        result = context->ctx.pDevice->m_gfxCommandBuffer->FlushMemory(context->ctx.flushState);
+    }
+    context->ctx.stateFlags &= 0xFFE7DFFF;
+    if (*nxGfxWaitDrawEnabledPtr)
+    {
+        ContextFlush(reinterpret_cast<needleContextState *>(&context->ctx));
+        if (context->ctx.deviceType)
+        {
+            AssertRaise(
+                "D:/project/fiber/build/release/17_nx_release/program/library/needle/build/Rsdx/source/Graphics11/Device/RsdxDevice11Context.cpp",
+                2517, "WaitDrawDone", "GetType() == RSDX_DEVICECONTEXTYPE_IMMIDIATE");
+        }
+        return WaitFence(context->ctx.pDrawSync);
+    }
+    return result;
+}
 INCLUDE_ASM(_ZN2hh6needle32nxGfxContextDrawIndexedInstancedEljjjjj);
 INCLUDE_ASM(_ZN2hh6needle33nxGfxContextDrawInstancedIndirectElP22needleNativeBuffer_tagj);
 INCLUDE_ASM(_ZN2hh6needle40nxGfxContextDrawIndexedInstancedIndirectElP22needleNativeBuffer_tagj);

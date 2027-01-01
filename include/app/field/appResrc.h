@@ -23,6 +23,26 @@ SIZE_ASSERT(appResrcBgObj, 5872);
 OFFSET_ASSERT(appResrcBgObj, unk0, 0);
 OFFSET_ASSERT(appResrcBgObj, unk16e8, 5864);
 
+/// Size 0x2F0.
+typedef struct appResrcEditObj_tag
+{
+    u64 resId; ///< 0x0
+    u8 unk8[720]; ///< 0x8
+    s64 pItemHolder; ///< 0x2D8
+    s32 holdState; ///< 0x2E0
+    u8 unk2e4[4]; ///< 0x2E4
+    u32 objFlags; ///< 0x2E8
+    u8 unk2ec[4]; ///< 0x2EC
+} appResrcEditObj;
+SIZE_ASSERT(appResrcEditObj, 752);
+OFFSET_ASSERT(appResrcEditObj, resId, 0);
+OFFSET_ASSERT(appResrcEditObj, unk8, 8);
+OFFSET_ASSERT(appResrcEditObj, pItemHolder, 728);
+OFFSET_ASSERT(appResrcEditObj, holdState, 736);
+OFFSET_ASSERT(appResrcEditObj, unk2e4, 740);
+OFFSET_ASSERT(appResrcEditObj, objFlags, 744);
+OFFSET_ASSERT(appResrcEditObj, unk2ec, 748);
+
 /// Size 0x50.
 typedef struct appResrcRangeGet_tag
 {
