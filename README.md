@@ -81,7 +81,7 @@ Symbols and types
 
 - The Nintendo Switch debug builds of other games. Their unstripped statically linked libraries (NEX, Pia, CRI middleware, nn::gfx, libcurl, zlib and the Nintendo SDK) gave the library function names in `main`. Games used as references: Wolfenstein: Youngblood, Borderlands 2 Game of the Year Edition, NARUTO SHIPPUDEN Ultimate Ninja Storm Trilogy, Batman: Arkham City, SEGA AGES Virtua Racing, Pokemon Sword and Shield (2018 build), DOOM, LEGO Worlds, ARMS (Develop), Castlevania Dominus Collection, Captain Toad: Treasure Tracker, Fate/stay night REMASTERED and LEGO Star Wars: The Skywalker Saga. Only derived names are kept here, not the builds.
 - [HE2-SDK/wars-sdk](https://github.com/HE2-SDK/wars-sdk), whose Hedgehog Engine headers served as the reference for the `hh::needle` classes.
-- [Bullet Physics](https://github.com/bulletphysics/bullet3), whose released source versions were compared against the `bt*` code in `main`.
+- [Bullet Physics](https://github.com/bulletphysics/bullet4), whose released source versions were compared against the `bt*` code in `main`.
 - The 2014 Persona 5 PS3 debug build (`SW.ELF`, with symbols) and the retail `EBOOT.ELF`, from which game function names were carried over by matching. The names come from that build's own symbol table.
 - [Atlus-Script-Tools](https://github.com/tge-was-taken/Atlus-Script-Tools) for the script command names and the P5R charset.
 - [Persona-5-Mod-Menu](https://github.com/ShrineFox/Persona-5-Mod-Menu) for message and flow field names.
