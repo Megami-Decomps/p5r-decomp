@@ -5,6 +5,7 @@
 #include "target/core/src/graphics/gfdRender.h"
 #include "target/core/src/graphics/gfdScene.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(btlPersonaCutInCreate);
 INCLUDE_ASM(btlPersonaCutInStart);

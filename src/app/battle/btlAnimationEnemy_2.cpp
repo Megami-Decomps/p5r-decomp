@@ -41,7 +41,31 @@ f32 btl::animation::Enemy::GetDownLargeDistance()
 
 
 INCLUDE_ASM(_ZN3btl9animation5Enemy8DownWaitEffcfc);
+#ifdef NON_MATCHING
+// 2/59 words differ
+s64 btl::animation::Enemy::DownSmall(bool bOverride, f32 blend, f32 startTime)
+{
+    if (m_bDisabled)
+    {
+        return DownWait(0, 0, 0.0f, 1.0f, 0.0f);
+    }
+    if (m_SwitchExtensionDownWait)
+    {
+        if (IsStandby() & 1)
+        {
+            blend = 0.5f > blend ? 0.5f : blend;
+        }
+    }
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(22, blend, 1.0f, 0, 1, 1, scale, bOverride & 1, 0, startTime, 0, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation5Enemy9DownSmallEbff);
+#endif
+
 bool btl::animation::Enemy::IsDownSmall()
 {
     return (u32)AnimationGetFirstValue() == 22;
@@ -442,7 +466,43 @@ bool btl::animation::Enemy::IsActionFinished()
 INCLUDE_ASM(_ZN3btl9animation5Enemy13IsStateInMaskEv);
 INCLUDE_ASM(_ZN3btl9animation5Enemy8PlayIdleEccefe);
 INCLUDE_ASM(_ZN3btl9animation5Enemy6IsIdleEv_0);
+#ifdef NON_MATCHING
+// 53/99 words differ
+s64 btl::animation::Enemy::PlayIdleSimple(char bOverride, char bBlendTrans, f32 blend, f32 speed, f32 startTime)
+{
+    if (m_bDisabled)
+    {
+        return DownWait(0, 0, 0.0f, 1.0f, 0.0f);
+    }
+    char bHasAnim = ExistsAnimation(24);
+    f32 scaleSpeed;
+    if (m_spUnit.m_p->m_StateBits & 1)
+    {
+        scaleSpeed = m_spUnit.m_p->m_Step > 1 ? 1.5f : 0.8f;
+    }
+    else
+    {
+        scaleSpeed = 1.0f;
+    }
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    if (bHasAnim & 1)
+    {
+        Set(24, blend, scaleSpeed * speed, 1, 1, 0, scale, bOverride & 1, 1, startTime, bBlendTrans & 1, 1);
+    }
+    else
+    {
+        Set(0, blend, scaleSpeed * speed, 1, 1, 0, scale, bOverride & 1, 1, startTime, bBlendTrans & 1, 1);
+    }
+    GetAnimController();
+    return 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation5Enemy14PlayIdleSimpleEccfff);
+#endif
+
 bool btl::animation::Enemy::IsIdleReady()
 {
     bool bHasAnim = HasAnim();
@@ -492,7 +552,33 @@ f32 btl::animation::Enemy::IsRecovering()
 }
 
 
+#ifdef NON_MATCHING
+// 10/48 words differ
+s64 btl::animation::Enemy::Provoke(f32 blend, char bOverride, f32 startTime, char bBlendTrans)
+{
+    if (!m_bDisabled)
+    {
+        f32 speed;
+        if (m_spUnit.m_p->m_StateBits & 1)
+        {
+            speed = m_spUnit.m_p->m_Step > 1 ? 1.5f : 0.8f;
+        }
+        else
+        {
+            speed = 1.0f;
+        }
+        gfw::Vec3 scale;
+        scale.m_Vec.x = 1.0f;
+        scale.m_Vec.y = 1.0f;
+        scale.m_Vec.z = 1.0f;
+        return Set(1, blend, speed, 0, 1, 0, scale, bOverride & 1, 0, startTime, bBlendTrans & 1, 0);
+    }
+    return DownWait(0, 0, 0.0f, 1.0f, 0.0f);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation5Enemy7ProvokeEfcfc);
+#endif
+
 bool btl::animation::Enemy::IsProvoke()
 {
     return (u32)AnimationGetFirstValue() == 1;

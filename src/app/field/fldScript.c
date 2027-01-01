@@ -53,6 +53,9 @@
 #include "app/field/fldUnit.h"
 #include "app/field/fldMain.h"
 #include "target/ps3/src/device/gfdDeviceMemory.h"
+#include "app/calendar/cldAlert.h"
+#include "app/data/fldStamp.h"
+#include "app/field/fldMission.h"
 
 #ifdef NON_MATCHING
 // 14/52 words differ
@@ -291,8 +294,18 @@ INCLUDE_ASM(fldScript_FLD_LMAP_END);
 INCLUDE_ASM(fldScript_FLD_SHOW_NEW_SPOT);
 INCLUDE_ASM(fldScript_FLD_SHOW_NEW_SPOT_SYNC_MODE);
 INCLUDE_ASM(fldScript_FLD_SHOW_NEW_SPOT_SYNC_EXIT);
-INCLUDE_ASM(fldScript_FLD_LMAP_GET_FARE);
-INCLUDE_ASM(fldScript_FLD_LMAP_GET_SELECT_ID);
+s64 fldScript_FLD_LMAP_GET_FARE(void)
+{
+    scrSetIntReturnValue(fldLmapGetRouteValue());
+    return 1;
+}
+
+s64 fldScript_FLD_LMAP_GET_SELECT_ID(void)
+{
+    scrSetIntReturnValue(fldLmapGetSelectId());
+    return 1;
+}
+
 s64 fldScript_FLD_LMAP_SPOT_TROPHY_PROC(void)
 {
     fldLmapCheckSpotTrophy();
@@ -395,7 +408,12 @@ INCLUDE_ASM(fldScript_KFEVT_GET_MINOR);
 INCLUDE_ASM(fldScript_KFEVT_GET_POS_INDEX);
 INCLUDE_ASM(fldScript_KFEVT_GET_DIV_INDEX);
 INCLUDE_ASM(fldScript_FLD_SET_LMAP_POS);
-INCLUDE_ASM(fldScript_FLD_SPOT_FLAG_SET);
+s64 fldScript_FLD_SPOT_FLAG_SET(void)
+{
+    fldLocalSetSpotFlag(scrGetIntPara(0) != 0);
+    return 1;
+}
+
 s32 fldScript_FLD_CHECK_DUNGEON(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -1705,8 +1723,37 @@ s32 fldScript_FLD_NPC_GET_DISTANCE(void)
 
 INCLUDE_ASM(fldScript_FLD_NPC_SET_RUNSTATE);
 INCLUDE_ASM(fldScript_FLD_NPC_SET_RUNSTATE2);
-INCLUDE_ASM(fldScript_FLD_NPC_SET_EFFECT_TARGET);
+s64 fldScript_FLD_NPC_SET_EFFECT_TARGET(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 flag = scrGetIntPara(1);
+    appResrcFieldMng *pMng = fldScrGetFieldMngResrc();
+
+    if (pMng != NULL && pMng->pNpcMng != NULL)
+    {
+        fldNpcSetEffectTarget(pMng->pNpcMng, id, flag != 0);
+    }
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 fldScript_FLD_NPC_LOOKAT_DISABLE(void)
+{
+    s32 id = scrGetIntPara(0);
+    s32 flag = scrGetIntPara(1);
+    appResrcFieldMng *pMng = fldScrGetFieldMngResrc();
+
+    if (pMng != NULL && pMng->pNpcMng != NULL)
+    {
+        fldNpcSetLookAtFlag(pMng->pNpcMng, id, flag != 0);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_NPC_LOOKAT_DISABLE);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_NPC_LOOKAT_DISABLE_FBNID);
 INCLUDE_ASM(fldScript_FLD_NPC_TALKICON_FORCEDISP_FBNID);
 INCLUDE_ASM(fldScript_FLD_NPC_TALKICON_UNDISP_FBNID);
@@ -2668,7 +2715,12 @@ INCLUDE_ASM(fldScript_FLD_GET_STAMP);
 INCLUDE_ASM(fldScript_FLD_GET_INDEX_STAMP_POINT);
 INCLUDE_ASM(fldScript_FLD_GET_INDEX_STAMP_COUNT);
 INCLUDE_ASM(fldScript_FLD_GET_TOTAL_STAMP_POINT);
-INCLUDE_ASM(fldScript_FLD_GET_COIN_COUNT);
+s64 fldScript_FLD_GET_COIN_COUNT(void)
+{
+    scrSetIntReturnValue(fldStampGetTotal());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_CLEAR_COIN);
 INCLUDE_ASM(fldScript_FLD_SET_GMK_CAMERA_UID);
 INCLUDE_ASM(fldScript_FLD_GET_GMK_CAMERA_UID);
@@ -4943,7 +4995,12 @@ s64 fldScript_FLD_DUNGEON_RESULT_CLEAR_VAR(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_DUNGEON_RESULT_SET_DUNGEON_NO);
-INCLUDE_ASM(fldScript_FLD_DUNGEON_RESULT_GET_TOTALPRICE);
+s64 fldScript_FLD_DUNGEON_RESULT_GET_TOTALPRICE(void)
+{
+    scrSetIntReturnValue(fldDungeonResultGetTotalPrice());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_DUNGEON_RESULT_SET_MVP);
 s64 fldScript_FLD_DUNGEON_RESULT_SET_BONUS(void)
 {
@@ -4956,9 +5013,31 @@ s64 fldScript_FLD_DUNGEON_RESULT_SET_BONUS(void)
 
 INCLUDE_ASM(fldScript_FLD_DUNGEON_RESULT_SET_EXP);
 INCLUDE_ASM(fldScript_FLD_CROWD_SET_MESSAGE);
-INCLUDE_ASM(fldScript_FLD_ALERT_VISIBLE);
+s64 fldScript_FLD_ALERT_VISIBLE(void)
+{
+    cldAlertSeqAdvance(scrGetIntPara(0) != 0);
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 fldScript_FLD_ALERT_GET_VISIBLE(void)
+{
+    bool bVisible = cldAlertIsVisible();
+
+    scrSetIntReturnValue(bVisible);
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_ALERT_GET_VISIBLE);
-INCLUDE_ASM(fldScript_FLD_ALERT_HOLD_OFF);
+#endif
+
+s64 fldScript_FLD_ALERT_HOLD_OFF(void)
+{
+    cldAlertSetHold(scrGetIntPara(0) != 0);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_TOOL_CREATE);
 INCLUDE_ASM(fldScript_FLD_TOOL_USE);
 INCLUDE_ASM(fldScript_FLD_TOOL_VIEW);
@@ -4974,10 +5053,32 @@ INCLUDE_ASM(fldScript_FLD_TOOL_SCR_GET_BONUS_NUM);
 INCLUDE_ASM(fldScript_FLD_TOOL_GET_ELEMENTID);
 INCLUDE_ASM(fldScript_FLD_TOOL_GET_ITEMID);
 INCLUDE_ASM(fldScript_FLD_TOOL_SET_ITEM_NAME);
-INCLUDE_ASM(fldScript_FLD_TOOL_CHK_ITEM_AVAILABLE);
-INCLUDE_ASM(fldScript_FLD_TOOL_GET_CREATE_NUM);
+s64 fldScript_FLD_TOOL_CHK_ITEM_AVAILABLE(void)
+{
+    scrSetIntReturnValue(fldItemCheckAvailable());
+    return 1;
+}
+
+s64 fldScript_FLD_TOOL_GET_CREATE_NUM(void)
+{
+    scrSetIntReturnValue(fldCreateNumGet());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_TOOL_CREATE_ITEM);
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 fldScript_FLD_TOOL_ACCOUNT(void)
+{
+    bool bAccount = scrScriptProcessGetToolAccount();
+
+    scrSetIntReturnValue(bAccount);
+    return 1;
+}
+#else
 INCLUDE_ASM(fldScript_FLD_TOOL_ACCOUNT);
+#endif
+
 INCLUDE_ASM(fldScript_FLD_TOOL_SET_DRAWFLAG);
 s64 fldScript_FLD_TOOL_END_EFFECT(void)
 {
@@ -4987,8 +5088,18 @@ s64 fldScript_FLD_TOOL_END_EFFECT(void)
 
 INCLUDE_ASM(fldScript_FLD_TOOL_END_EFFECT_SYNC);
 INCLUDE_ASM(fldScript_FLD_MISSION_ACCEPT);
-INCLUDE_ASM(fldScript_FLD_MISSION_ACCEPT_GET_SELECT_ID);
-INCLUDE_ASM(fldScript_FLD_MISSION_ACCEPT_GET_CHECK_NUM);
+s64 fldScript_FLD_MISSION_ACCEPT_GET_SELECT_ID(void)
+{
+    scrSetIntReturnValue(fldMissionAcceGetSelectId());
+    return 1;
+}
+
+s64 fldScript_FLD_MISSION_ACCEPT_GET_CHECK_NUM(void)
+{
+    scrSetIntReturnValue(fldMissionAcceGetCheckNum());
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_MISSION_ACCEPT_GET_CHECK_ID);
 INCLUDE_ASM(fldScript_FLD_EXIT_TIME_DISP);
 INCLUDE_ASM(fldScript_FLD_SYNC_TIME_DISP);

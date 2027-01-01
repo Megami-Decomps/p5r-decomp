@@ -4,6 +4,8 @@
 #include "lib/needle/needle/ResourceProxy.h"
 #include "lib/nn/gfx/detail.h"
 #include "lib/needle/needle/DeviceObject.h"
+#include "lib/needle/needle/ResourceArray.h"
+#include "lib/needle/needleGet.h"
 
 u64 hh::needle::InitAllocator(needleAllocatorInit *pAllocator)
 {

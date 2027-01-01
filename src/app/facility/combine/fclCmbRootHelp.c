@@ -12,6 +12,9 @@
 #include "app/data/datGlobal.h"
 #include "app/camp/cmpCalendarDay.h"
 #include "app/camp/cmpSet.h"
+#include "app/facility/combine/fclCmbRootSprite.h"
+#include "target/core/src/animation/gfdAnimationController.h"
+#include "target/core/src/graphics/gfdMesh.h"
 
 INCLUDE_ASM(fclCmbRootSetInputLock);
 INCLUDE_ASM(fclCmbRootCopyStatus);

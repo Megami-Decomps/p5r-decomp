@@ -5,6 +5,13 @@
 #include "app/camp/cmpSprite.h"
 #include "app/camp/cmpMain.h"
 #include "lib/nn/gfx/detail.h"
+#include "app/camp/cmpBGExt.h"
+#include "app/facility/fclDraw.h"
+#include "app/field/debug/fldPrimitive.h"
+#include "app/system/itfButton.h"
+#include "target/core/src/kernel/gfdMemory.h"
+#include "target/core/src/kernel/gfdTask.h"
+#include "app/shared/shdPersona.h"
 
 INCLUDE_ASM(cmpDrawSprGetHeight);
 INCLUDE_ASM(cmpMiscSpriteDraw);
@@ -23,9 +30,54 @@ INCLUDE_ASM(cmpDrawFontDraw);
 INCLUDE_ASM(j_fclDrawTextSetJitter);
 INCLUDE_ASM(j_fclDrawFontRotated);
 INCLUDE_ASM(j_itfFontDrawScaled);
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 cmpGetItemSpriteIdA(s64 itemId)
+{
+    u8 id = shdConvertItemId(itemId);
+    s8 idx = id - 29;
+    if ((u8)idx >= 3)
+    {
+        return id + 294;
+    }
+    return CMP_ITEM_SPRITE_IDS_A[idx];
+}
+#else
 INCLUDE_ASM(cmpGetItemSpriteIdA);
+#endif
+
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 cmpGetItemSpriteIdB(s64 itemId)
+{
+    u8 id = shdConvertItemId(itemId);
+    s8 idx = id - 29;
+    if ((u8)idx >= 3)
+    {
+        return id + 841;
+    }
+    return CMP_ITEM_SPRITE_IDS_B[idx];
+}
+#else
 INCLUDE_ASM(cmpGetItemSpriteIdB);
+#endif
+
+#ifdef NON_MATCHING
+// 9/20 words differ
+s32 cmpItemSpriteId(s64 itemId)
+{
+    u8 id = shdConvertItemId(itemId);
+    s8 idx = id - 29;
+    if ((u8)idx >= 3)
+    {
+        return id + 379;
+    }
+    return CMP_ITEM_SPRITE_IDS[idx];
+}
+#else
 INCLUDE_ASM(cmpItemSpriteId);
+#endif
+
 INCLUDE_ASM(cmpItemRowIndex);
 INCLUDE_ASM(cmpDrawItemSprites);
 INCLUDE_ASM(cmpDrawItemIcon);

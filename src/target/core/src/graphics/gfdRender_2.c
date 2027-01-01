@@ -59,8 +59,21 @@ INCLUDE_ASM(gfdRenderSetTransformTextureOtPreCallback);
 INCLUDE_ASM(gfdRenderSetConstantColor);
 INCLUDE_ASM(gfdRenderSetConstantColorOtPreCallback);
 INCLUDE_ASM(gfdRenderSetScissor);
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+s64 gfdRenderSetScissorOtPreCallback(s64 unused, gfdRenderScissorRect *pRect)
+{
+    return gfdDeviceRenderSetScissor(pRect->x, pRect->y, pRect->width, pRect->height);
+}
+#else
 INCLUDE_ASM(gfdRenderSetScissorOtPreCallback);
-INCLUDE_ASM(gfdRenderAddFlags);
+#endif
+
+void gfdRenderAddFlags(s64 flags)
+{
+    appResrcSysBase->gfdRenderFlags |= flags;
+}
+
 INCLUDE_ASM(gfdRenderSetPointSize);
 INCLUDE_ASM(gfdRenderSetPointSizeOtPreCallback);
 INCLUDE_ASM(gfdRenderSetColorMask);
@@ -112,9 +125,28 @@ void gfdRenderSetStencilFunc(u32 prio, u32 func, u8 ref, u8 mask)
 }
 
 INCLUDE_ASM(gfdRenderBeginFullscreenRenderTexture);
-INCLUDE_ASM(gfdRenderBeginFullscreenRenderTextureOtPreCallback);
+s64 gfdRenderBeginFullscreenRenderTextureOtPreCallback(s64 unused, gfdRenderBeginFullscreenData *pData)
+{
+    if (pData)
+    {
+        return gfdDeviceRenderBeginFullscreenRenderTexture(pData->pTexture);
+    }
+    return gfdDeviceRenderBeginFullscreenRenderTexture(NULL);
+}
+
 INCLUDE_ASM(gfdRenderEndFullscreenRenderTexture);
-INCLUDE_ASM(gfdRenderEndFullscreenRenderTextureOtPreCallback);
+void gfdRenderEndFullscreenRenderTextureOtPreCallback(s64 unused, gfdRenderEndFullscreenData *pData)
+{
+    if (pData)
+    {
+        gfdDeviceRenderEndFullscreenRenderTexture(pData->pPassDesc);
+    }
+    else
+    {
+        gfdDeviceRenderEndFullscreenRenderTexture(NULL);
+    }
+}
+
 #ifdef NON_MATCHING
 // 3/28 words differ
 void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
@@ -132,8 +164,28 @@ void gfdRenderCaptureEx(u32 prio, gfdTexture *pTexture, char beforeFrame)
 INCLUDE_ASM(gfdRenderCaptureEx);
 #endif
 
-INCLUDE_ASM(gfdRenderCaptureOtPreCallbackCurrentFrame);
-INCLUDE_ASM(gfdRenderCaptureOtPreCallbackBeforeFrame);
+void gfdRenderCaptureOtPreCallbackCurrentFrame(s64 unused, gfdRenderCaptureCurrentFrameData *pData)
+{
+    gfdDeviceRenderCaptureState *pState = NULL;
+
+    if (pData)
+    {
+        pState = pData->pState;
+    }
+    gfdDeviceRenderCapture(pState, 1);
+}
+
+void gfdRenderCaptureOtPreCallbackBeforeFrame(s64 unused, gfdRenderCaptureBeforeFrameData *pData)
+{
+    gfdDeviceRenderCaptureState *pState = NULL;
+
+    if (pData)
+    {
+        pState = pData->pState;
+    }
+    gfdDeviceRenderCapture(pState, 0);
+}
+
 void gfdRenderCapture(u32 prio, gfdTexture *pTexture)
 {
     gfdRenderPacket *pPacket = (gfdRenderPacket *)gfdCmdBufferAlloc(gfdGetCurrentCmdBuffer(), 80);

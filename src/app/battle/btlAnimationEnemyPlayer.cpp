@@ -160,7 +160,34 @@ bool btl::animation::EnemyPlayer::IsSkillBegin()
     return (u32)AnimationGetFirstValue() == 6;
 }
 
+#ifdef NON_MATCHING
+// 19/56 words differ
+s64 btl::animation::EnemyPlayer::SkillChant(char bOverride, f32 blend, f32 speed)
+{
+    if (m_bMotionDisabled)
+    {
+        blend = 0.0f;
+        return DownWait(0, 0, blend, 1.0f, blend);
+    }
+    f32 scaleSpeed;
+    if ((m_spUnit.m_p->m_StateBits & 1) && m_spUnit.m_p->m_Step > 1)
+    {
+        scaleSpeed = 1.2f;
+    }
+    else
+    {
+        scaleSpeed = 1.0f;
+    }
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(7, 1, 1, 0, &scale, bOverride & 1, 1, blend, scaleSpeed * speed, 0.0f, 0, 1);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer10SkillChantEcff);
+#endif
+
 bool btl::animation::EnemyPlayer::IsSkillChant()
 {
     return (u32)AnimationGetFirstValue() == 7;
@@ -176,7 +203,34 @@ bool btl::animation::EnemyPlayer::IsSkillShot()
     return (u32)AnimationGetFirstValue() == 8;
 }
 
+#ifdef NON_MATCHING
+// 21/56 words differ
+s64 btl::animation::EnemyPlayer::SkillWait(char bOverride, f32 blend, f32 speed)
+{
+    if (m_bMotionDisabled)
+    {
+        blend = 0.0f;
+        return DownWait(0, 0, blend, 1.0f, blend);
+    }
+    f32 scaleSpeed;
+    if ((m_spUnit.m_p->m_StateBits & 1) && m_spUnit.m_p->m_Step > 1)
+    {
+        scaleSpeed = 1.2f;
+    }
+    else
+    {
+        scaleSpeed = 1.0f;
+    }
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(9, 1, 1, 0, &scale, bOverride & 1, 1, blend, scaleSpeed * speed, 0.0f, 0, 1);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer9SkillWaitEcff);
+#endif
+
 bool btl::animation::EnemyPlayer::IsSkillWait()
 {
     return (u32)AnimationGetFirstValue() == 9;
@@ -195,7 +249,34 @@ void btl::animation::EnemyPlayer::SkillChantStart()
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer17IsSkillChantStartEv);
+#ifdef NON_MATCHING
+// 8/48 words differ
+s64 btl::animation::EnemyPlayer::Provoke(char bOverride, char bBlendTrans, f32 blend, f32 startTime)
+{
+    if (m_bMotionDisabled)
+    {
+        blend = 0.0f;
+        return DownWait(0, 0, 0.0f, 1.0f, blend);
+    }
+    f32 scaleSpeed;
+    if (m_spUnit.m_p->m_StateBits & 1)
+    {
+        scaleSpeed = m_spUnit.m_p->m_Step > 1 ? 1.5f : 0.8f;
+    }
+    else
+    {
+        scaleSpeed = 1.0f;
+    }
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(1, 0, 0, 1, &scale, bOverride & 1, 0, blend, scaleSpeed, startTime, bBlendTrans & 1, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7ProvokeEccff);
+#endif
+
 bool btl::animation::EnemyPlayer::IsProvoke()
 {
     return (u32)AnimationGetFirstValue() == 1;
@@ -211,7 +292,25 @@ void btl::animation::EnemyPlayer::ProvokeEnd()
 }
 
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer12IsProvokeEndEv);
+#ifdef NON_MATCHING
+// 6/51 words differ
+s64 btl::animation::EnemyPlayer::Death(char bOverride, char bBlendTrans, f32 blend, f32 startTime)
+{
+    gfw::Vec3 scale;
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    f32 speed = 1.0f;
+    Set(3, 0, 1, 1, &scale, bOverride & 1, 0, blend, speed, startTime, bBlendTrans & 1, 0);
+    scale.m_Vec.x = 1.0f;
+    scale.m_Vec.y = 1.0f;
+    scale.m_Vec.z = 1.0f;
+    return Set(0, 1, 1, 0, &scale, 0, 1, 0.25f, speed, 0.0f, bBlendTrans & 1, 0);
+}
+#else
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer5DeathEccff);
+#endif
+
 INCLUDE_ASM(_ZN3btl9animation11EnemyPlayer7IsDeathEv);
 
 void btl::animation::EnemyPlayer::Revival(char, float, float)

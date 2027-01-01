@@ -12,6 +12,8 @@
 #include "target/ps3/src/device/gfdDeviceMemory.h"
 #include "target/ps3/src/device/gfdDeviceSurface.h"
 #include "target/core/src/graphics/gfdCmdBuffer.h"
+#include "target/ps3/src/device/gfdDeviceShader.h"
+#include "target/ps3/src/device/gfdDev_6.h"
 
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterMode4);
 INCLUDE_ASM(gfdDeviceRenderPostProcessFilterSlot50);
@@ -621,7 +623,13 @@ INCLUDE_ASM(gfdDeviceRenderScene1FXAAOtCallback);
 #endif
 
 INCLUDE_ASM(gfdDeviceRenderScene1EndOtCallback);
-INCLUDE_ASM(gfdDeviceRenderAllocZeroWord);
+s64 gfdDeviceRenderAllocZeroWord(void)
+{
+    void *pWord = gfdMemAllocCore(4);
+    gfdDevMemSetZero(pWord, 4);
+    return (s64)pWord;
+}
+
 INCLUDE_ASM(j_gfdMemFree_22);
 f32 gfdDeviceRenderGetFloatField0(gfdDeviceRenderFloat * pValue)
 {

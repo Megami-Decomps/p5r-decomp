@@ -5,6 +5,7 @@
 #include "lib/nn/gfx/detail.h"
 #include "app/kernel/fldInput_2.h"
 #include "app/utility/utlTableInfo.h"
+#include "app/field/fldScr.h"
 
 utlMenuSliderSnap::~utlMenuSliderSnap()
 {

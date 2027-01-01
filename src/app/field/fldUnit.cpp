@@ -1607,7 +1607,22 @@ gfdNode *fldUnitFindNodeByHelperID(fldUnit_t *pUnit, u32 helperID)
 
 INCLUDE_ASM(sub_B72D40);
 
+#ifdef NON_MATCHING
+// 6/12 words differ
+s64 fldUnitSelectFootNode(fldUnitFootNodes *pNodes, s32 slot)
+{
+    if (!pNodes->pNodeList) {
+        return 0;
+    }
+    if (slot != 1) {
+        return pNodes->pNodeBack;
+    }
+    return pNodes->pNodeFront;
+}
+#else
 INCLUDE_ASM(fldUnitSelectFootNode);
+#endif
+
 void fldUnitSetLookAtPosition(fldUnit_t *pUnit, _VmathVector3 *pPos)
 {
     mdlLookAtParam_t param;
@@ -1700,7 +1715,11 @@ INCLUDE_ASM(fldUnitSetAnimFlag);
 INCLUDE_ASM(fldUnitSetDoorOpen);
 INCLUDE_ASM(fldUnitSetEndCheckFlag);
 INCLUDE_ASM(fldUnitSetPersonalWait);
-INCLUDE_ASM(fldUnitSetResource);
+void fldUnitSetResource(fldUnitResourceWork *pWork, s64 pRes)
+{
+    pWork->pRes = pRes;
+}
+
 gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *pRef)
 {
     return pRef->pTask;

@@ -9,6 +9,10 @@
 #include "lib/needle/needle/DeviceObject.h"
 #include "lib/bullet/BulletCollision/BroadphaseCollision/btDbvtBroadphase.h"
 #include "lib/needle/needle/ImplDX11/NeedleResourceContainer.h"
+#include "lib/needle/needle/NamedParam.h"
+#include "sdk/rocrt.h"
+#include <new>
+#include "lib/needle/needleCall.h"
 
 INCLUDE_ASM(_ZN2hh6needle18PipelineStateBuildEP21needleDeviceTable_tagP17needleSlotRef_tag);
 INCLUDE_ASM(_ZN2hh6needle14MergeStateMaskEP21needleStageHeader_tagP20needleStageInput_taglP19needleStageDesc_tag);
@@ -45,7 +49,34 @@ INCLUDE_ASM(_ZN2hh6needle16LookupTableMergeEP24needleStageSlotState_tagPm);
 INCLUDE_ASM(_ZN2hh6needle17WriteSlotCommandsEPjP19needleSlotTable_tagP20needleSlotRanges_tagh);
 INCLUDE_ASM(_ZN2hh6needle13ResourceTableD1Ev);
 INCLUDE_ASM(_ZN2hh6needle12ImplDX11PassD1Ev);
+#ifdef NON_MATCHING
+// 19/21 words differ
+s32 hh::needle::LookupTableGetSize(s32 maskA, s32 maskB, s64 count)
+{
+    s32 result = 0;
+    if ((u16)count != 0)
+    {
+        s32 bit = 1;
+        s32 shift = 1;
+        u64 remaining = (u16)count;
+        do
+        {
+            s32 add = (bit & maskA) ? shift : 0;
+            bool bStep = ((shift & (u16)maskB) == 0);
+            shift = (u16)shift * 2;
+            if (bStep)
+            {
+                bit *= 2;
+                result |= add;
+            }
+        } while (--remaining != 0);
+    }
+    return result;
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle18LookupTableGetSizeEiil);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle19LookupTableGetEntryElP22needleLookupSource_tagP20needleShaderInfo_tag);
 INCLUDE_ASM(_ZN2hh6needle14LookupTableAddEPtlPjS2_P22needleLookupSource_tagPi);
 INCLUDE_ASM(_ZN2hh6needle21WriteSlotMaskCommandsEP19needleSlotRange_tagPjljj);
@@ -352,10 +383,22 @@ s64 hh::needle::InsertListNode(needleListHead *pHead, needleListNode *pNode)
     return (s64)pHead;
 }
 
-INCLUDE_ASM(_ZN2hh6needle16HeapGetPlacementEll);
+NOINLINE s64 hh::needle::HeapGetPlacement(s64 heap, s64 offset)
+{
+    return offset;
+}
+
 INCLUDE_ASM(needleAlloc16);
 INCLUDE_ASM(needleFree);
-INCLUDE_ASM(_ZN2hh6needle16HeapAllocCheckedEll);
+NOINLINE needleAllocBlock *hh::needle::HeapAllocChecked(s64 heap, s64 size)
+{
+    if (size == 0)
+    {
+        size = 16;
+    }
+    return gfdMemAllocChecked(heap, size);
+}
+
 INCLUDE_ASM(_ZN2hh6needle10FreeMemoryEl);
 inline void hh::needle::CountedBuffer::operator delete(void *p)
 {
@@ -379,7 +422,36 @@ void hh::needle::RefBase::Finalize()
     ReleaseNoop(this);
 }
 
+#ifdef NON_MATCHING
+// 40/51 words differ
+s64 hh::needle::ReleaseBlobEntry(needleCacheEntryRef *pEntry)
+{
+    if (pEntry->pNode != 0)
+    {
+        u32 shard = pEntry->hash & 0x1F;
+        LockShard(shard);
+        s32 refCount = pEntry->refCount;
+        if (refCount == 1)
+        {
+            UnlinkListNode(reinterpret_cast<needleRefBody *>(&pEntry->pNode));
+            UnlockShard(shard);
+        }
+        else
+        {
+            s64 result = UnlockShard(shard);
+            if (refCount != 0)
+            {
+                __atomic_fetch_sub(&pEntry->refCount, 1, __ATOMIC_SEQ_CST);
+                return result;
+            }
+        }
+    }
+    return needleCallWithRefHeld(reinterpret_cast<needleVtableHolder *>(pEntry));
+}
+#else
 INCLUDE_ASM(_ZN2hh6needle16ReleaseBlobEntryEP23needleCacheEntryRef_tag);
+#endif
+
 INCLUDE_ASM(_ZN2hh6needle6HandleD1Ev);
 void hh::needle::RefBase::Destroy()
 {
