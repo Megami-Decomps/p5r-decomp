@@ -88,15 +88,15 @@ bool fldCheckSkipFastProc(void)
 }
 
 
-s32 evtSoundIsSkipFastRunning(void)
+bool evtSoundIsSkipFastRunning(void)
 {
     gfdTask *pTask = gfdTaskFindByName("evtSkipFastProc");
 
     if (pTask && pTask->workData)
     {
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 

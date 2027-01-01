@@ -778,7 +778,7 @@ bool appResrcNpcIsStale(appResrcNpcStateArgs *pArgs)
     return false;
 }
 
-s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
+bool appResrcNpcUpdate(appResrcNpcArgs *pResrc)
 {
     if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
         return 1;
@@ -787,7 +787,7 @@ s32 appResrcNpcUpdate(appResrcNpcArgs *pResrc)
 }
 
 
-s32 appResrcFieldMngSyncNpcMesh(appResrcNpcArgs *pResrc)
+s64 appResrcFieldMngSyncNpcMesh(appResrcNpcArgs *pResrc)
 {
     if (pResrc == NULL || (u64)pResrc->resType >> 58 != 11 || pResrc->pNpc == NULL) {
         return 1;

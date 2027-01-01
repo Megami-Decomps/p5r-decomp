@@ -1257,7 +1257,9 @@ OFFSET_ASSERT(fldNpcTransformWork, pTarget, 736);
 typedef struct fldNpcWork_tag
 {
     s32 flags; ///< 0x0
-    u8 unk4[28]; ///< 0x4
+    s32 state; ///< 0x4
+    s32 prevState; ///< 0x8
+    u8 unkc[20]; ///< 0xC
     s64 pPakFirst; ///< 0x20
     s64 pPakSecond; ///< 0x28
     s64 pPakThird; ///< 0x30
@@ -1302,7 +1304,9 @@ typedef struct fldNpcWork_tag
 } fldNpcWork;
 SIZE_ASSERT(fldNpcWork, 768);
 OFFSET_ASSERT(fldNpcWork, flags, 0);
-OFFSET_ASSERT(fldNpcWork, unk4, 4);
+OFFSET_ASSERT(fldNpcWork, state, 4);
+OFFSET_ASSERT(fldNpcWork, prevState, 8);
+OFFSET_ASSERT(fldNpcWork, unkc, 12);
 OFFSET_ASSERT(fldNpcWork, pPakFirst, 32);
 OFFSET_ASSERT(fldNpcWork, pPakSecond, 40);
 OFFSET_ASSERT(fldNpcWork, pPakThird, 48);
@@ -1447,7 +1451,7 @@ fldNpc_t *fldNpcClone(fldNpc_t *pSrc);
 gfdTask *fldNpcCtrlTask(s64 a0, s64 a1, s64 a2, u32 a3, u32 a4, s32 a5, char a6, char a7, s32 a8, s32 a9);
 s64 fldNpcCtrlUpdate(gfdTask *a1, long double a2) HIDDEN;
 void fldNpcCtrlShutdown(gfdTask *id) HIDDEN;
-void fldNpcCtrlPause(gfdTask *id, char pause);
+void fldNpcCtrlPause(gfdTask *pNpc, bool bPause);
 bool fldNpcCheckDataDivIndex(gfdTask *result, s32 a1, s32 a3, s32 a4, s32 a5, s32 a6);
 s64 fldNpcReload(gfdTask *result);
 s64 fldNpcSetSuspend(gfdTask *a0, u64 a1);
@@ -1467,10 +1471,10 @@ void fldNpcSetFlag(fldNpcFlagTask *pTask, bool bEnable);
 appResrcUnit *fldNpcResrcSetHoldFlag(appResrcUnit *pUnit);
 s64 fldNpcSetMeshDetach(gfdTask *a0, bool bDetach);
 void fldNpcSetTimeScale(fldNpcSpeedTask *a0, f32 a1);
-s32 fldNpcIsDone(gfdTask *pNpc);
+bool fldNpcIsDone(gfdTask *pNpc);
 bool fldNpcTakeFirstUpdate(gfdTask *a1);
 s64 fldNpcCheckAllReady(gfdTask *a0);
-s32 fldNpcStateResume(gfdTask *pNpc);
+s64 fldNpcStateResume(gfdTask *pNpc);
 s32 fldNpcStateSearchId(gfdTask *pNpc, s32 id);
 s64 fldNpcSyncFade(gfdTask *a1, s32 a2);
 u32 syncResrcBillBoardRead(fldNpcFadeSlot *a0, fldNpcFadeEntry *a1);

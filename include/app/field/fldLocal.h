@@ -1228,6 +1228,38 @@ OFFSET_ASSERT(fldMainFieldWork, flags, 480);
 OFFSET_ASSERT(fldMainFieldWork, unk1e8, 488);
 OFFSET_ASSERT(fldMainFieldWork, pResrcUnit, 672);
 
+/// Size 0x388.
+typedef struct fldMainMesBlock_tag
+{
+    u8 unk0[424]; ///< 0x0
+    fldMainMesRes *pMesRes; ///< 0x1A8
+    u8 unk1b0[472]; ///< 0x1B0
+} fldMainMesBlock;
+SIZE_ASSERT(fldMainMesBlock, 904);
+OFFSET_ASSERT(fldMainMesBlock, unk0, 0);
+OFFSET_ASSERT(fldMainMesBlock, pMesRes, 424);
+OFFSET_ASSERT(fldMainMesBlock, unk1b0, 432);
+
+/// Size 0x16.
+typedef struct fldMainMesRes_tag
+{
+    u8 unk0[21]; ///< 0x0
+    u8 mesFlags; ///< 0x15
+} fldMainMesRes;
+SIZE_ASSERT(fldMainMesRes, 22);
+OFFSET_ASSERT(fldMainMesRes, unk0, 0);
+OFFSET_ASSERT(fldMainMesRes, mesFlags, 21);
+
+/// Size 0x680.
+typedef struct fldMainPartyRes_tag
+{
+    appResrcUnit *pRes; ///< 0x0
+    u8 unk8[1656]; ///< 0x8
+} fldMainPartyRes;
+SIZE_ASSERT(fldMainPartyRes, 1664);
+OFFSET_ASSERT(fldMainPartyRes, pRes, 0);
+OFFSET_ASSERT(fldMainPartyRes, unk8, 8);
+
 /// Size 0x680.
 typedef struct fldMainPartySlot_tag
 {
@@ -1255,7 +1287,9 @@ typedef struct fldMainUnitArea_tag
     fldMainPcSlot pc; ///< 0x90
     u8 unkfb8[8]; ///< 0xFB8
     fldMainPartySlot party[4]; ///< 0xFC0
-    u8 unk29c0[6688]; ///< 0x29C0
+    u8 unk29c0[16]; ///< 0x29C0
+    fldMainPartyRes partyRes[4]; ///< 0x29D0
+    u8 unk43d0[16]; ///< 0x43D0
     fldMainEnemySlot enemy[1]; ///< 0x43E0
     u8 unk4ae0[32]; ///< 0x4AE0
 } fldMainUnitArea;
@@ -1265,6 +1299,8 @@ OFFSET_ASSERT(fldMainUnitArea, pc, 144);
 OFFSET_ASSERT(fldMainUnitArea, unkfb8, 4024);
 OFFSET_ASSERT(fldMainUnitArea, party, 4032);
 OFFSET_ASSERT(fldMainUnitArea, unk29c0, 10688);
+OFFSET_ASSERT(fldMainUnitArea, partyRes, 10704);
+OFFSET_ASSERT(fldMainUnitArea, unk43d0, 17360);
 OFFSET_ASSERT(fldMainUnitArea, enemy, 17376);
 OFFSET_ASSERT(fldMainUnitArea, unk4ae0, 19168);
 
@@ -1285,12 +1321,16 @@ union fldMainWork_tag_F8_u
     s16 h[452]; ///< 0x0
     s32 w[226]; ///< 0x0
     s64 q[113]; ///< 0x0
+    gfdTask *pFieldTask; ///< 0x0
+    fldMainMesBlock mes; ///< 0x0
 };
 SIZE_ASSERT(fldMainWork_tag_F8_u, 904);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, b, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, h, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, w, 0);
 OFFSET_ASSERT(fldMainWork_tag_F8_u, q, 0);
+OFFSET_ASSERT(fldMainWork_tag_F8_u, pFieldTask, 0);
+OFFSET_ASSERT(fldMainWork_tag_F8_u, mes, 0);
 
 /// Size 0x1020.
 union fldMainWork_tag_488_u
@@ -1411,7 +1451,9 @@ typedef struct fldMainWork_tag
     fldTaskSlot doorTask; ///< 0x16FF8
     u8 unk17008[152]; ///< 0x17008
     fldHitSearch *pHitSearch; ///< 0x170A0
-    u8 unk170a8[72]; ///< 0x170A8
+    u8 unk170a8[64]; ///< 0x170A8
+    u32 lockFlags; ///< 0x170E8
+    u8 unk170ec[4]; ///< 0x170EC
     appResrcUnit *pNpcReloadRes; ///< 0x170F0
     appResrcUnit *pBGObjRes; ///< 0x170F8
     u8 unk17100[16]; ///< 0x17100
@@ -1504,6 +1546,8 @@ OFFSET_ASSERT(fldMainWork_t, doorTask, 94200);
 OFFSET_ASSERT(fldMainWork_t, unk17008, 94216);
 OFFSET_ASSERT(fldMainWork_t, pHitSearch, 94368);
 OFFSET_ASSERT(fldMainWork_t, unk170a8, 94376);
+OFFSET_ASSERT(fldMainWork_t, lockFlags, 94440);
+OFFSET_ASSERT(fldMainWork_t, unk170ec, 94444);
 OFFSET_ASSERT(fldMainWork_t, pNpcReloadRes, 94448);
 OFFSET_ASSERT(fldMainWork_t, pBGObjRes, 94456);
 OFFSET_ASSERT(fldMainWork_t, unk17100, 94464);

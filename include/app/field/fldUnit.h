@@ -221,7 +221,7 @@ void fldUnitSetEndCheckFlag(fldUnitPrefix *a0, char a1);
 void fldUnitSetPersonalWait(fldUnitData *a0, char a1);
 void fldUnitSetResource(fldUnitResourceWork *a0, s64 a1);
 gfdTask *fldUnitGetRippleTask(fldUnitRippleRef *pRef);
-void fldUnitReleaseResources(fldUnitReleaseWork *a0);
+void fldUnitReleaseResources(fldUnit_t *pUnit);
 s64 fldUnitResetResrc(u64 a0, appResrcUnit *a1, u64 a2);
 s64 fldUnitCreateClone(fldUnitCloneDest *a0, fldUnitPoseTarget *a1, appResrcUnit *a2);
 bool unitAnimChange(fldUnit_t *pUnit, bool bForce);

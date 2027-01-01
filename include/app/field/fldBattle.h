@@ -56,6 +56,58 @@ OFFSET_ASSERT(fldBattleState, unk0, 0);
 OFFSET_ASSERT(fldBattleState, pFlag, 72);
 OFFSET_ASSERT(fldBattleState, unk50, 80);
 
+/// Size 0x5B0.
+typedef struct fldUnitReleaseWork_tag
+{
+    appResrcUnit *pResUnit; ///< 0x0
+    s64 taskId; ///< 0x8
+    gfdTask *pTask; ///< 0x10
+    u8 unk18[2]; ///< 0x18
+    s16 pendingState; ///< 0x1A
+    u8 unk1c[4]; ///< 0x1C
+    gfdBipedIK *pBipedIK; ///< 0x20
+    s64 handleA; ///< 0x28
+    s64 handleB; ///< 0x30
+    s64 handleC; ///< 0x38
+    s64 handleD; ///< 0x40
+    s64 handleE; ///< 0x48
+    s64 handleF; ///< 0x50
+    s64 handleG; ///< 0x58
+    s64 handleH; ///< 0x60
+    s64 handleI; ///< 0x68
+    s64 handleJ; ///< 0x70
+    u8 unk78[544]; ///< 0x78
+    _A100CA3BDB1E4B3DA18370AC920F8D8E flags; ///< 0x298
+    u8 unk2a0[336]; ///< 0x2A0
+    gfdNode *pNode; ///< 0x3F0
+    u8 unk3f8[432]; ///< 0x3F8
+    void *pExtra; ///< 0x5A8
+} fldUnitReleaseWork;
+SIZE_ASSERT(fldUnitReleaseWork, 1456);
+OFFSET_ASSERT(fldUnitReleaseWork, pResUnit, 0);
+OFFSET_ASSERT(fldUnitReleaseWork, taskId, 8);
+OFFSET_ASSERT(fldUnitReleaseWork, pTask, 16);
+OFFSET_ASSERT(fldUnitReleaseWork, unk18, 24);
+OFFSET_ASSERT(fldUnitReleaseWork, pendingState, 26);
+OFFSET_ASSERT(fldUnitReleaseWork, unk1c, 28);
+OFFSET_ASSERT(fldUnitReleaseWork, pBipedIK, 32);
+OFFSET_ASSERT(fldUnitReleaseWork, handleA, 40);
+OFFSET_ASSERT(fldUnitReleaseWork, handleB, 48);
+OFFSET_ASSERT(fldUnitReleaseWork, handleC, 56);
+OFFSET_ASSERT(fldUnitReleaseWork, handleD, 64);
+OFFSET_ASSERT(fldUnitReleaseWork, handleE, 72);
+OFFSET_ASSERT(fldUnitReleaseWork, handleF, 80);
+OFFSET_ASSERT(fldUnitReleaseWork, handleG, 88);
+OFFSET_ASSERT(fldUnitReleaseWork, handleH, 96);
+OFFSET_ASSERT(fldUnitReleaseWork, handleI, 104);
+OFFSET_ASSERT(fldUnitReleaseWork, handleJ, 112);
+OFFSET_ASSERT(fldUnitReleaseWork, unk78, 120);
+OFFSET_ASSERT(fldUnitReleaseWork, flags, 664);
+OFFSET_ASSERT(fldUnitReleaseWork, unk2a0, 672);
+OFFSET_ASSERT(fldUnitReleaseWork, pNode, 1008);
+OFFSET_ASSERT(fldUnitReleaseWork, unk3f8, 1016);
+OFFSET_ASSERT(fldUnitReleaseWork, pExtra, 1448);
+
 /// Size 0x2060.
 typedef struct fldBtlEndEffWork_tag
 {

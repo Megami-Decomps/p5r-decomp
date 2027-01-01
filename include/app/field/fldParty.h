@@ -2813,7 +2813,8 @@ OFFSET_ASSERT(fldPartyUnit, flags, 1506);
 /// Size 0x678.
 typedef struct fldPtyInfo_tag
 {
-    u8 unk0[304]; ///< 0x0
+    appResrcUnit *pRes; ///< 0x0
+    u8 unk8[296]; ///< 0x8
     fldAnimCtrlUserState animCtrlUserState; ///< 0x130
     u8 unk228[956]; ///< 0x228
     s32 slot; ///< 0x5E4
@@ -2824,7 +2825,8 @@ typedef struct fldPtyInfo_tag
     void *pCoverTarget; ///< 0x670
 } fldPtyInfo_t;
 SIZE_ASSERT(fldPtyInfo_t, 1656);
-OFFSET_ASSERT(fldPtyInfo_t, unk0, 0);
+OFFSET_ASSERT(fldPtyInfo_t, pRes, 0);
+OFFSET_ASSERT(fldPtyInfo_t, unk8, 8);
 OFFSET_ASSERT(fldPtyInfo_t, animCtrlUserState, 304);
 OFFSET_ASSERT(fldPtyInfo_t, unk228, 552);
 OFFSET_ASSERT(fldPtyInfo_t, slot, 1508);
@@ -4516,21 +4518,6 @@ OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk58, 88);
 OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk7740, 30528);
 OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk7748, 30536);
 OFFSET_ASSERT(gfdTask_tag_48_t_C8_t, unk77e0, 30688);
-
-/// Size 0x12.
-struct gfdTask_tag_48_t_D0_t
-{
-    u8 unk0[8]; ///< 0x0
-    s16 unk8; ///< 0x8
-    u8 unka[6]; ///< 0xA
-    u8 unk10; ///< 0x10
-    u8 pad_11[1]; ///< 0x11
-};
-SIZE_ASSERT(gfdTask_tag_48_t_D0_t, 18);
-OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unk0, 0);
-OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unk8, 8);
-OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unka, 10);
-OFFSET_ASSERT(gfdTask_tag_48_t_D0_t, unk10, 16);
 
 /// Size 0x11.
 struct gfdTask_tag_48_t_D8_t

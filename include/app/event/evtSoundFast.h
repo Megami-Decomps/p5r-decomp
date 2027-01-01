@@ -14,7 +14,7 @@ gfdTask *evtSoundSkipFastCancel(void);
 s32 fldGetSceneFrequency(void);
 void fldScriptResetGameData(void);
 bool fldCheckSkipFastProc(void);
-s32 evtSoundIsSkipFastRunning(void);
+bool evtSoundIsSkipFastRunning(void);
 s32 evtSoundSkipFastSync(void);
 s32 evtSoundCanStartSkipFast(void);
 void fldScriptSetEplState(bool isSlow, bool useScene);

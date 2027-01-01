@@ -362,7 +362,7 @@ struct gfdTask_tag_48_t
     gfdTask_tag_48_t_B8_t *pHead; ///< 0xB8
     gfdTask_tag_48_t_C0_t *pTail; ///< 0xC0
     gfdTask_tag_48_t_C8_t *pEntry; ///< 0xC8
-    gfdTask_tag_48_t_D0_t *pTable; ///< 0xD0
+    gfdTask *pTable; ///< 0xD0
     gfdTask_tag_48_t_D8_t *pParam; ///< 0xD8
     gfdTask_tag_48_t_E0_t *pInfo; ///< 0xE0
     gfdTask_tag_48_t_E8_t *pConfig; ///< 0xE8

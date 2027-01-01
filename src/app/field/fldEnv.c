@@ -62,7 +62,7 @@ void fldEnvSetMonotone(gfdTask *id, bool flag)
 
 
 INCLUDE_ASM(fldMainSetSearchEffect);
-s32 fldEnvCheckMonotone(gfdTask *pTask)
+bool fldEnvCheckMonotone(gfdTask *pTask)
 {
     gfdTask_tag_48_t *pWorkData = pTask->workData;
     return pWorkData[2].envTween.flags & 1;
