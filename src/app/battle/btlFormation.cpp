@@ -73,35 +73,7 @@ void _FormationLoadFileJob(gfdJobWork *pWork)
     *pDone = 1;
 }
 
-#ifdef NON_MATCHING
-// 37/50 words differ (register allocation)
-void btl::Formation::Load(void *pData, u32 size, bool bImmediate)
-{
-    u64 job[8];
-    u8 *pLoaded = &field_8;
-
-    gfdDevMemSetZero(field_10, 0x15C00);
-    *reinterpret_cast<u32 *>(pLoaded) = 0x10000;
-    field_15c10.slotId = 0xFFFFFFFF;
-    field_15c10.isActive = 0;
-    if (bImmediate)
-    {
-        _FormationLoad(reinterpret_cast<btlFormationPack *>(field_10), pData, size);
-        field_8 = 1;
-    }
-    else
-    {
-        job[0] = reinterpret_cast<u64>(_FormationLoadDataJob);
-        job[1] = reinterpret_cast<u64>(pData);
-        job[2] = size;
-        job[3] = reinterpret_cast<u64>(field_10);
-        job[4] = reinterpret_cast<u64>(pLoaded);
-        gfdDeviceJobSubmit(0, job);
-    }
-}
-#else
 INCLUDE_ASM(_ZN3btl9Formation4LoadEPvjb);
-#endif
 void _FormationLoadDataJob(gfdJobWork *pWork)
 {
     void **pArgs = reinterpret_cast<void **>(pWork->userData);
