@@ -15,7 +15,7 @@
 gfdShaderCacheNode *gfdShaderCacheNodeCreate(s16 *key, s64 source, s32 flags)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
-    u32 *pMutex = (u32 *)&pGlobal->padAD0;
+    u32 *pMutex = &pGlobal->shaderCacheMutex;
     gfdShaderCacheNode *pNode;
 
     gfdMutexLock(pMutex);
@@ -24,7 +24,7 @@ gfdShaderCacheNode *gfdShaderCacheNodeCreate(s16 *key, s64 source, s32 flags)
         if (pNode->key == *key)
         {
             gfdAtomicIncrement(&pNode->refCount);
-            gfdMutexUnlock((u32 *)&pGlobal->padAD0);
+            gfdMutexUnlock(&pGlobal->shaderCacheMutex);
             gfdAtomicIncrement(&pNode->refCount);
             gfdShaderCacheNodeRelease(pNode, gfdDelayedProcGetDelayForceFrame());
             return pNode;
@@ -48,7 +48,7 @@ gfdShaderCacheNode *gfdShaderCacheNodeCreate(s16 *key, s64 source, s32 flags)
         pNode->pNext = NULL;
     }
     pGlobal->gfdShaderCacheHead = pNode;
-    gfdMutexUnlock((u32 *)&pGlobal->padAD0);
+    gfdMutexUnlock(&pGlobal->shaderCacheMutex);
     if ((~pGlobal->flags.word & 0x3000000) == 0)
     {
         gfdShaderCacheEntryPrefetch(pNode);
@@ -64,7 +64,7 @@ INCLUDE_ASM(gfdShaderCacheNodeCreate);
 void gfdShaderCacheNodeRelease(gfdShaderCacheNode *node, s32 delayFrame)
 {
     gfdGlobal *pGlobal = appResrcSysBase;
-    u32 *pMutex = (u32 *)&pGlobal->padAD0;
+    u32 *pMutex = &pGlobal->shaderCacheMutex;
     gfdShaderCacheNode *pNext;
     gfdShaderCacheNode **ppLink;
 
@@ -90,7 +90,7 @@ void gfdShaderCacheNodeRelease(gfdShaderCacheNode *node, s32 delayFrame)
             ppLink = &pGlobal->gfdShaderCacheHead;
         }
         *ppLink = pNext;
-        gfdMutexUnlock((u32 *)&pGlobal->padAD0);
+        gfdMutexUnlock(&pGlobal->shaderCacheMutex);
         if (delayFrame != 0)
         {
             gfdDelayedProcQueue(node, (void (*)(void *))gfdXorBufferFree, delayFrame);

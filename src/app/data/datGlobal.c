@@ -346,14 +346,14 @@ s32 datGlobalGetUnitFirstWord(datUnit *pUnit)
         return 0;
     }
     u64 id = datGetID(pUnit);
-    return *(u16 *)&datGlb.miscSaveData[id * 12];
+    return datGlb.miscSaveData[id].firstWord;
 }
 
 void datGlobalSetUnitFirstWord(datUnit *pUnit, s16 word)
 {
     if (!datIsEnemy(pUnit)) {
         u64 id = datGetID(pUnit);
-        *(u16 *)&datGlb.miscSaveData[id * 12] = word;
+        datGlb.miscSaveData[id].firstWord = word;
     }
 }
 
@@ -363,16 +363,16 @@ s32 datGlobalGetUnitSecondWord(datUnit *pUnit)
         return 0;
     }
     u64 id = datGetID(pUnit);
-    u16 *pEntry = (u16 *)&datGlb.miscSaveData[id * 12];
-    return pEntry[1];
+    datUnitMiscSave *pEntry = &datGlb.miscSaveData[id];
+    return pEntry->secondWord;
 }
 
 void datGlobalSetUnitSecondWord(datUnit *pUnit, s16 word)
 {
     if (!datIsEnemy(pUnit)) {
         u64 id = datGetID(pUnit);
-        u16 *pEntry = (u16 *)&datGlb.miscSaveData[id * 12];
-        pEntry[1] = word;
+        datUnitMiscSave *pEntry = &datGlb.miscSaveData[id];
+        pEntry->secondWord = word;
     }
 }
 

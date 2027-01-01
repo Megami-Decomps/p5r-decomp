@@ -64,7 +64,7 @@ gfdEPLPolygonWind *gfdEPLPolygonWindCreate(u32 type, void *pParams)
     gfdEPLPolygonWind *pPolyWind = gfdEPLPolygonWindAlloc(type, (gfdEPLPolygonWindSetup *)pParams);
     gfdEPLPolygonTypeEntry *pEntry = &gfdEPLPolygonWindTypeTable[type];
 
-    pPolyWind->params = gfdEPLParameterCreate(pParams, *(s32 *)&pEntry->unk10[16]);
+    pPolyWind->params = gfdEPLParameterCreate(pParams, pEntry->paramSize);
     return pPolyWind;
 }
 

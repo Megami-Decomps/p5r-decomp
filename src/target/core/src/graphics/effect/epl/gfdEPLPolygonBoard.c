@@ -52,7 +52,7 @@ gfdEPLPolygonBoard *gfdEPLPolygonBoardCreate(u32 type, gfdEPLPolygonBoardCreateA
     pBoard->seed = seed;
     pBoard->base = seed;
     pBoard->parts->timeLeft = -1.0f;
-    pBoard->params = gfdEPLParameterCreate(pArgs, *(s32 *)&pEntries[type].unk10[16]);
+    pBoard->params = gfdEPLParameterCreate(pArgs, pEntries[type].paramSize);
     return pBoard;
 }
 #else

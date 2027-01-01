@@ -20458,7 +20458,7 @@ public:
         s64 m_pLink; ///< 0x28
         s64 m_pListLink; ///< 0x30
         s64 m_pEffect; ///< 0x38
-        u8 m_unk40[4]; ///< 0x40
+        s32 m_Handle; ///< 0x40
         u8 m_IsActive; ///< 0x44
         u8 m_unk45[3]; ///< 0x45
     };
@@ -20487,7 +20487,7 @@ OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk20, 32);
 OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pLink, 40);
 OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pListLink, 48);
 OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_pEffect, 56);
-OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk40, 64);
+OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_Handle, 64);
 OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_IsActive, 68);
 OFFSET_ASSERT(btl::ScriptCommand::stCutScene, m_unk45, 69);
 SIZE_ASSERT(btl::ScriptCommand::stCutScene_30_t, 16);
@@ -22353,7 +22353,7 @@ typedef struct gfdEnvironment_tag
     gfdEnvironmentPhysics physics; ///< 0x394
     s32 clearColor; ///< 0x3BC
     s32 flags; ///< 0x3C0
-    u8 unk3c4[4]; ///< 0x3C4
+    u32 stateFlags; ///< 0x3C4
     s32 mode; ///< 0x3C8
     u8 fogEnabled; ///< 0x3CC
     u8 heightFogEnabled; ///< 0x3CD
@@ -22388,7 +22388,7 @@ OFFSET_ASSERT(gfdEnvironment, depthScale, 912);
 OFFSET_ASSERT(gfdEnvironment, physics, 916);
 OFFSET_ASSERT(gfdEnvironment, clearColor, 956);
 OFFSET_ASSERT(gfdEnvironment, flags, 960);
-OFFSET_ASSERT(gfdEnvironment, unk3c4, 964);
+OFFSET_ASSERT(gfdEnvironment, stateFlags, 964);
 OFFSET_ASSERT(gfdEnvironment, mode, 968);
 OFFSET_ASSERT(gfdEnvironment, fogEnabled, 972);
 OFFSET_ASSERT(gfdEnvironment, heightFogEnabled, 973);
@@ -28855,6 +28855,28 @@ struct fldUnit_tag_668_t_20_t
 SIZE_ASSERT(fldUnit_tag_668_t_20_t, 192);
 OFFSET_ASSERT(fldUnit_tag_668_t_20_t, unk0, 0);
 OFFSET_ASSERT(fldUnit_tag_668_t_20_t, handle, 184);
+
+/// Size 0x640.
+typedef struct fldUnqActionWork_tag
+{
+    u32 magic; ///< 0x0
+    u8 unk4[4]; ///< 0x4
+    gfdTask *pTask; ///< 0x8
+    gfdTask *pParent; ///< 0x10
+    u16 flags; ///< 0x18
+    u8 unk1a[2]; ///< 0x1A
+    s16 actionId; ///< 0x1C
+    u8 unk1e[1570]; ///< 0x1E
+} fldUnqActionWork;
+SIZE_ASSERT(fldUnqActionWork, 1600);
+OFFSET_ASSERT(fldUnqActionWork, magic, 0);
+OFFSET_ASSERT(fldUnqActionWork, unk4, 4);
+OFFSET_ASSERT(fldUnqActionWork, pTask, 8);
+OFFSET_ASSERT(fldUnqActionWork, pParent, 16);
+OFFSET_ASSERT(fldUnqActionWork, flags, 24);
+OFFSET_ASSERT(fldUnqActionWork, unk1a, 26);
+OFFSET_ASSERT(fldUnqActionWork, actionId, 28);
+OFFSET_ASSERT(fldUnqActionWork, unk1e, 30);
 
 /// Size 0x30.
 typedef struct collisWork_tag

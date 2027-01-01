@@ -820,6 +820,18 @@ SIZE_ASSERT(fclPublicShopBuy, 484);
 OFFSET_ASSERT(fclPublicShopBuy, item, 0);
 OFFSET_ASSERT(fclPublicShopBuy, total, 480);
 
+/// Size 0xC.
+typedef struct datUnitMiscSave_tag
+{
+    u16 firstWord; ///< 0x0
+    u16 secondWord; ///< 0x2
+    u8 unk4[8]; ///< 0x4
+} datUnitMiscSave;
+SIZE_ASSERT(datUnitMiscSave, 12);
+OFFSET_ASSERT(datUnitMiscSave, firstWord, 0);
+OFFSET_ASSERT(datUnitMiscSave, secondWord, 2);
+OFFSET_ASSERT(datUnitMiscSave, unk4, 4);
+
 /// Size 0x10.
 typedef struct soundAppSave_tag
 {
@@ -891,7 +903,7 @@ typedef struct PACKED datSaveData_tag
     fclArbeitWork fclArbeit_; ///< 0x17614
     scrTrophy scrTrophy_; ///< 0x17640
     fclPublicShopBuy fclPublicShopBuy_; ///< 0x176C8
-    u8 miscSaveData[144]; ///< 0x178AC
+    datUnitMiscSave miscSaveData[12]; ///< 0x178AC
     u8 fldCasino[80]; ///< 0x1793C
     soundAppSave soundApp; ///< 0x1798C
     u16 netAction[365]; ///< 0x1799C

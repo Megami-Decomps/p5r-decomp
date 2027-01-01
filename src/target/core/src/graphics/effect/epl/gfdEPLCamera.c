@@ -91,7 +91,7 @@ gfdEPLCamera *gfdEPLCameraCreate(u32 type, gfdEPLCameraCreateArgs *pArgs)
     }
     pCamera->seed = seed;
     *(s32 *)pCamera->parts = 0;
-    pCamera->params = (gfdEPLCamera_tag_A8_t *)gfdEPLParameterCreate(pArgs, *(s32 *)&pEntry[type].unk10[16]);
+    pCamera->params = (gfdEPLCamera_tag_A8_t *)gfdEPLParameterCreate(pArgs, pEntry[type].paramSize);
     return pCamera;
 }
 
@@ -248,15 +248,15 @@ gfdEPLCamera *gfdEPLCameraStreamRead(gfdStream *pStream)
 {
     u32 type = gfdStreamReadUInt32(pStream);
     gfdEPLPolygonTypeEntry *pEntry = &((gfdEPLPolygonTypeEntry *)gfdEPLCameraTypeTable)[type];
-    gfdEPLCameraCreateArgs *pArgs = (gfdEPLCameraCreateArgs *)gfdChipAllocCore(*(s32 *)&pEntry->unk10[16]);
+    gfdEPLCameraCreateArgs *pArgs = (gfdEPLCameraCreateArgs *)gfdChipAllocCore(pEntry->paramSize);
     gfdEPLCamera *pCamera;
     gfdAsset *pAsset;
 
-    *(u32 *)&pArgs->flags = gfdStreamReadUInt32(pStream);
-    *(f32 *)&pArgs->unk1[3] = gfdStreamReadFloat(pStream);
-    *(f32 *)&pArgs->unk1[7] = gfdStreamReadFloat(pStream);
+    pArgs->flags = gfdStreamReadUInt32(pStream);
+    pArgs->param4 = gfdStreamReadFloat(pStream);
+    pArgs->param8 = gfdStreamReadFloat(pStream);
     s32 seed = gfdStreamReadUInt32(pStream);
-    void (*pRead)(gfdStream *, gfdEPLCameraCreateArgs *) = (void (*)(gfdStream *, gfdEPLCameraCreateArgs *))*(void **)&pEntry->unk10[0];
+    void (*pRead)(gfdStream *, void *) = pEntry->pRead;
 
     pArgs->seed = seed;
     pRead(pStream, pArgs);
@@ -283,13 +283,13 @@ s32 gfdEPLCameraStreamWrite(gfdStream *pStream, gfdEPLCamera *pCamera)
 {
     s32 size = gfdStreamWriteUInt32(pStream, pCamera->type);
     gfdEPLCameraCreateArgs *pArgs = (gfdEPLCameraCreateArgs *)pCamera->params->pParams;
-    s32 (*(*pRows)[5])(gfdStream *, void *) = (s32 (*(*)[5])(gfdStream *, void *))gfdEPLCameraTypeTable;
+    gfdEPLPolygonTypeEntry *pEntries = (gfdEPLPolygonTypeEntry *)gfdEPLCameraTypeTable;
 
-    size += gfdStreamWriteUInt32(pStream, *(u32 *)&pArgs->flags);
-    size += gfdStreamWriteFloat(pStream, *(f32 *)&pArgs->unk1[3]);
-    size += gfdStreamWriteFloat(pStream, *(f32 *)&pArgs->unk1[7]);
+    size += gfdStreamWriteUInt32(pStream, pArgs->flags);
+    size += gfdStreamWriteFloat(pStream, pArgs->param4);
+    size += gfdStreamWriteFloat(pStream, pArgs->param8);
     size += gfdStreamWriteUInt32(pStream, pArgs->seed);
-    size += pRows[(u32)pCamera->type][3](pStream, pArgs);
+    size += pEntries[(u32)pCamera->type].pWrite(pStream, pArgs);
     if (pCamera->material != NULL) {
         size += gfdStreamWriteUInt8(pStream, 1);
         size += gfdAssetStreamWrite(pStream, *(gfdAsset **)pCamera->material);

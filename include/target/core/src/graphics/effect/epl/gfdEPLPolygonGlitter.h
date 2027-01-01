@@ -73,13 +73,17 @@ typedef struct gfdEPLPolygonTypeEntry_tag
 {
     u8 unk0[8]; ///< 0x0
     void *pUpdate; ///< 0x8
-    u8 unk10[20]; ///< 0x10
+    void(*pRead)(gfdStream *, void *); ///< 0x10
+    s32(*pWrite)(gfdStream *, void *); ///< 0x18
+    s32 paramSize; ///< 0x20
     s32 typeId; ///< 0x24
 } gfdEPLPolygonTypeEntry;
 SIZE_ASSERT(gfdEPLPolygonTypeEntry, 40);
 OFFSET_ASSERT(gfdEPLPolygonTypeEntry, unk0, 0);
 OFFSET_ASSERT(gfdEPLPolygonTypeEntry, pUpdate, 8);
-OFFSET_ASSERT(gfdEPLPolygonTypeEntry, unk10, 16);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, pRead, 16);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, pWrite, 24);
+OFFSET_ASSERT(gfdEPLPolygonTypeEntry, paramSize, 32);
 OFFSET_ASSERT(gfdEPLPolygonTypeEntry, typeId, 36);
 
 #ifdef __cplusplus

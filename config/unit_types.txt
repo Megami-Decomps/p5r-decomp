@@ -71,3 +71,4 @@ fldMainEnemySlot_tag app/field/fldLocal
 fldMainPartySlot_tag app/field/fldLocal
 fldMainUnitArea_tag app/field/fldLocal
 fldCrowdCtrlPlayState_u app/field/fldCrowdCtrl
+fldUnqActionWork_tag app/field/fldUnit

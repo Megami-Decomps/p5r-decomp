@@ -31,7 +31,8 @@ OFFSET_ASSERT(gfdInt16Src, unk4, 4);
 struct gfdItemArrayNewEntry_ret_t
 {
     gfdItemArrayNewEntry_ret_t_0_t *pEntry; ///< 0x0
-    u8 unk8[20]; ///< 0x8
+    s32 value; ///< 0x8
+    u8 unkc[16]; ///< 0xC
     s32 scale; ///< 0x1C
     s64 pos; ///< 0x20
     s32 tableId; ///< 0x28
@@ -51,7 +52,8 @@ struct gfdItemArrayNewEntry_ret_t
 };
 SIZE_ASSERT(gfdItemArrayNewEntry_ret_t, 120);
 OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, pEntry, 0);
-OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, unk8, 8);
+OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, value, 8);
+OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, unkc, 12);
 OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, scale, 28);
 OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, pos, 32);
 OFFSET_ASSERT(gfdItemArrayNewEntry_ret_t, tableId, 40);

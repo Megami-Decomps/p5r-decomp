@@ -1812,4 +1812,14 @@ bool unitAnimChange(fldUnit_t *pUnit, bool bForce)
 }
 
 INCLUDE_ASM(calcGroundPose);
-INCLUDE_ASM(fldUnqActionStart);
+gfdTask *fldUnqActionStart(gfdTask *pParent, s16 actionId)
+{
+    fldUnqActionWork *pWork = static_cast<fldUnqActionWork *>(gfdMemCalloc(1, sizeof(fldUnqActionWork)));
+    pWork->magic = 0x46554E41;
+    gfdTask *pTask = gfdTaskStartCore(pParent, "fld_unq_action", 8, 0, 0, 0, fldSmokeBallTaskUpdate, nullptr, fldSmokeBallTaskRelease, pWork, nullptr);
+    pWork->pTask = pTask;
+    pWork->pParent = pParent;
+    pWork->actionId = actionId;
+    return pTask;
+}
+

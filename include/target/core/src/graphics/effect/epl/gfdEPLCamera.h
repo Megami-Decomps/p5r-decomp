@@ -8,13 +8,15 @@
 /// Size 0x10.
 typedef struct gfdEPLCameraCreateArgs_tag
 {
-    u8 flags; ///< 0x0
-    u8 unk1[11]; ///< 0x1
+    u32 flags; ///< 0x0
+    f32 param4; ///< 0x4
+    f32 param8; ///< 0x8
     s32 seed; ///< 0xC
 } gfdEPLCameraCreateArgs;
 SIZE_ASSERT(gfdEPLCameraCreateArgs, 16);
 OFFSET_ASSERT(gfdEPLCameraCreateArgs, flags, 0);
-OFFSET_ASSERT(gfdEPLCameraCreateArgs, unk1, 1);
+OFFSET_ASSERT(gfdEPLCameraCreateArgs, param4, 4);
+OFFSET_ASSERT(gfdEPLCameraCreateArgs, param8, 8);
 OFFSET_ASSERT(gfdEPLCameraCreateArgs, seed, 12);
 
 /// Size 0xB0.

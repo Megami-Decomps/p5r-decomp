@@ -14,7 +14,7 @@ s32 btl::ScriptCommand::AddList(gfw::SmartPointer<btl::event::Cutscene> pScene)
         handle++;
         for (gfw::ListItem<> *pPos = m_objList.m_pHead; pPos != nullptr; pPos = pPos->m_pNext) {
             stCutScene *pEntry = reinterpret_cast<stCutScene *>(pPos + 1);
-            if (*reinterpret_cast<s32 *>(pEntry->m_unk40) == handle) {
+            if (pEntry->m_Handle == handle) {
                 bUsed = true;
             }
         }
@@ -30,7 +30,7 @@ s32 btl::ScriptCommand::AddList(gfw::SmartPointer<btl::event::Cutscene> pScene)
     pList->m_Count++;
     stCutScene *pEntry = reinterpret_cast<stCutScene *>(pItem + 1);
     btlSmartPointerAssignCutscene(reinterpret_cast<gfw::SmartPointer_btl::GuiTalk_ *>(pEntry), reinterpret_cast<btlCutsceneHandle *>(&pScene));
-    *reinterpret_cast<s32 *>(pEntry->m_unk40) = handle;
+    pEntry->m_Handle = handle;
     pEntry->m_IsActive = 0;
     return handle;
 }
@@ -50,7 +50,7 @@ void btl::ScriptCommand::RemoveList(s32 handle)
             return;
         }
         stCutScene *pScene = reinterpret_cast<stCutScene *>(pItem + 1);
-        if (*reinterpret_cast<s32 *>(pScene->m_unk40) == handle) {
+        if (pScene->m_Handle == handle) {
             break;
         }
     }
@@ -93,7 +93,7 @@ btl::ScriptCommand::stCutScene *btl::ScriptCommand::GetList(s32 handle)
             break;
         }
         stCutScene *pScene = reinterpret_cast<stCutScene *>(pItem + 1);
-        if (*reinterpret_cast<s32 *>(pScene->m_unk40) == handle) {
+        if (pScene->m_Handle == handle) {
             return pScene;
         }
     }

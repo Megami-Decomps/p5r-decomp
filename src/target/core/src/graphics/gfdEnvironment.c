@@ -172,15 +172,15 @@ void gfdEnvironmentShadowApplyScene(gfdEnvironmentShadow *pEnvShadow)
 
     gfdGlb.flags.word = (flags & ~1) | active;
     gfdGlb.pad2408[0] = pEnvShadow->active;
-    *(f32 *)&gfdGlb.pad2410[8] = pEnvShadow->depthRange;
-    *(f32 *)&gfdGlb.pad2420 = pEnvShadow->epsilon;
+    gfdGlb.shadowDepthRange = pEnvShadow->depthRange;
+    gfdGlb.shadowEpsilon = pEnvShadow->epsilon;
     *(f32 *)&gfdGlb.gfdDeviceRenderSetting31 = pEnvShadow->dimmerAmb;
     *(f32 *)&gfdGlb.unk2428 = pEnvShadow->dimmerDif;
     gfdGlb.gfdEnvSceneState = pEnvShadow->bias;
     word3 = pEnvShadow->words.w[3];
     gfdGlb.gfdDeviceRenderSetting28 = word3;
     *(f32 *)&gfdGlb.gfdSceneRenderMode = pEnvShadow->split;
-    *(s32 *)&gfdGlb.pad2410[4] = pEnvShadow->samples;
+    gfdGlb.shadowSamples = pEnvShadow->samples;
     *(s32 *)&gfdGlb.gfdEnvSceneCache = pEnvShadow->flags;
     *((s32 *)&gfdGlb.gfdEnvSceneCache + 1) = pEnvShadow->words.w[0];
     *(s32 *)&gfdGlb.gfdEnvSceneParam = pEnvShadow->words.w[1];
@@ -284,7 +284,7 @@ gfdEnvironment *gfdEnvironmentLoadAsyncFromFile(char *pFilename)
     void *pFile;
 
     gfdDevMemSetZero(pEnv, sizeof(gfdEnvironment));
-    *(u32 *)pEnv->unk3c4 |= 0x80000000;
+    pEnv->stateFlags |= 0x80000000;
     pFile = gfdDevFileReadAsyncCore(pFilename, NULL, 0, 0);
     if (pFile == NULL)
     {
@@ -318,7 +318,7 @@ void gfdEnvironmentLoadAsyncFromFileJob(gfdJobWork *pWork)
     gfdEnvironmentStreamReadInside(pStream, pEnv);
     gfdStreamClose(pStream);
     gfdDevFileRelease(pFile);
-    *(u32 *)pEnv->unk3c4 &= ~0x80000000;
+    pEnv->stateFlags &= ~0x80000000;
 }
 
 bool gfdEnvironmentCheckPrepared(gfdEnvironmentObject *pEnv)

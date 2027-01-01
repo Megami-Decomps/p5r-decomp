@@ -58,7 +58,7 @@ void collectLodCameraDistHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray
             {
                 pEntry = gfdItemArrayNewEntry(pArray, 0);
                 pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-                *(s32 *)pEntry->unk8 = pChunk->value;
+                pEntry->value = pChunk->value;
             }
         }
         for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
@@ -172,10 +172,10 @@ void collectEncHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, char roo
         {
             pEntry = gfdItemArrayNewEntry(pArray, 0);
             pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-            *(s32 *)pEntry->unk8 = 1137180672;
+            pEntry->value = 1137180672;
             if (pChunk->kind == 2)
             {
-                *(s32 *)pEntry->unk8 = pChunk->value;
+                pEntry->value = pChunk->value;
             }
         }
     }
@@ -218,7 +218,7 @@ void collectGimmickHierarchyRecursive(gfdNode *pNode, gfdItemArray *pArray, bool
             {
                 pEntry = gfdItemArrayNewEntry(pArray, 0);
                 pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pNode;
-                *(s32 *)pEntry->unk8 = pChunk->value;
+                pEntry->value = pChunk->value;
             }
         }
         for (pChild = (gfdNode *)pNode->link.child; pChild; pChild = pChild->link.next)
@@ -260,7 +260,7 @@ void fldPropertyAddMementosItems(fldPropertyObj *pObj, gfdItemArray *pArray, boo
         {
             pEntry = gfdItemArrayNewEntry(pArray, 0);
             pEntry->pEntry = (gfdItemArrayNewEntry_ret_t_0_t *)pObj;
-            *(s32 *)pEntry->unk8 = pChunk->value;
+            pEntry->value = pChunk->value;
         }
     }
     for (pChild = pObj->pFirstChild; pChild; pChild = pChild->unke0)

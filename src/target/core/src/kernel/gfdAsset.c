@@ -50,7 +50,7 @@ void gfdAssetRelease(gfdAsset *pAsset)
 gfdAsset *gfdAssetFindByName(const char *name)
 {
     gfdGlobal *pGlobal = &gfdGlb;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
+    u32 *pMutex = &pGlobal->assetMutex;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
     gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;
@@ -71,7 +71,7 @@ gfdAsset *gfdAssetFindByName(const char *name)
 gfdAsset *gfdAssetFindByNameRef(const char *name)
 {
     gfdGlobal *pGlobal = &gfdGlb;
-    u32 *pMutex = (u32 *)pGlobal->padB20;
+    u32 *pMutex = &pGlobal->assetMutex;
     gfdMutexLock(pMutex);
     size_t length = j_strlen_got(name);
     gfdAsset *pAsset = pGlobal->s_GfdAssetSystem;

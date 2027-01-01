@@ -2037,9 +2037,11 @@ typedef struct gfdGlobal_tag
     u32 materialMutex; ///< 0x120
     u8 unk124[2468]; ///< 0x124
     gfdShaderCacheNode *gfdShaderCacheHead; ///< 0xAC8
-    u8 padAD0[72]; ///< 0xAD0
+    u32 shaderCacheMutex; ///< 0xAD0
+    u8 unkad4[68]; ///< 0xAD4
     gfdAsset *s_GfdAssetSystem; ///< 0xB18
-    u8 padB20[32]; ///< 0xB20
+    u32 assetMutex; ///< 0xB20
+    u8 unkb24[28]; ///< 0xB24
     u8 gfdStreamFlag; ///< 0xB40
     u8 padB41[7]; ///< 0xB41
     void *gfdRenderOtBufferCur; ///< 0xB48
@@ -2297,9 +2299,11 @@ typedef struct gfdGlobal_tag
     gfdTexture *gfdTextureMaterial; ///< 0x2400
     u8 pad2408[4]; ///< 0x2408
     u32 gfdDeviceRenderSetting28; ///< 0x240C
-    u8 pad2410[12]; ///< 0x2410
+    u8 unk2410[4]; ///< 0x2410
+    s32 shadowSamples; ///< 0x2414
+    f32 shadowDepthRange; ///< 0x2418
     f32 gfdEnvSceneState; ///< 0x241C
-    u8 pad2420[4]; ///< 0x2420
+    f32 shadowEpsilon; ///< 0x2420
     u32 gfdDeviceRenderSetting31; ///< 0x2424
     u32 unk2428; ///< 0x2428
     u32 gfdSceneRenderMode; ///< 0x242C
@@ -2538,9 +2542,11 @@ OFFSET_ASSERT(gfdGlobal, unk11c, 284);
 OFFSET_ASSERT(gfdGlobal, materialMutex, 288);
 OFFSET_ASSERT(gfdGlobal, unk124, 292);
 OFFSET_ASSERT(gfdGlobal, gfdShaderCacheHead, 2760);
-OFFSET_ASSERT(gfdGlobal, padAD0, 2768);
+OFFSET_ASSERT(gfdGlobal, shaderCacheMutex, 2768);
+OFFSET_ASSERT(gfdGlobal, unkad4, 2772);
 OFFSET_ASSERT(gfdGlobal, s_GfdAssetSystem, 2840);
-OFFSET_ASSERT(gfdGlobal, padB20, 2848);
+OFFSET_ASSERT(gfdGlobal, assetMutex, 2848);
+OFFSET_ASSERT(gfdGlobal, unkb24, 2852);
 OFFSET_ASSERT(gfdGlobal, gfdStreamFlag, 2880);
 OFFSET_ASSERT(gfdGlobal, padB41, 2881);
 OFFSET_ASSERT(gfdGlobal, gfdRenderOtBufferCur, 2888);
@@ -2798,9 +2804,11 @@ OFFSET_ASSERT(gfdGlobal, gfdTextureDebugBlank, 9208);
 OFFSET_ASSERT(gfdGlobal, gfdTextureMaterial, 9216);
 OFFSET_ASSERT(gfdGlobal, pad2408, 9224);
 OFFSET_ASSERT(gfdGlobal, gfdDeviceRenderSetting28, 9228);
-OFFSET_ASSERT(gfdGlobal, pad2410, 9232);
+OFFSET_ASSERT(gfdGlobal, unk2410, 9232);
+OFFSET_ASSERT(gfdGlobal, shadowSamples, 9236);
+OFFSET_ASSERT(gfdGlobal, shadowDepthRange, 9240);
 OFFSET_ASSERT(gfdGlobal, gfdEnvSceneState, 9244);
-OFFSET_ASSERT(gfdGlobal, pad2420, 9248);
+OFFSET_ASSERT(gfdGlobal, shadowEpsilon, 9248);
 OFFSET_ASSERT(gfdGlobal, gfdDeviceRenderSetting31, 9252);
 OFFSET_ASSERT(gfdGlobal, unk2428, 9256);
 OFFSET_ASSERT(gfdGlobal, gfdSceneRenderMode, 9260);

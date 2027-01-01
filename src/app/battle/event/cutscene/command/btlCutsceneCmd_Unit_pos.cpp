@@ -9,26 +9,26 @@ void btl::event::CutsceneCmd_Unit_pos::Load(void **reader)
 {
     ReadBaseData(*reader);
     f32 value;
-    btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &m_unk58[0], 4, 1);
+    btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &m_Index, 4, 1);
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &value, 4, 1);
     if (value > -0.0001f && value < 0.0001f)
     {
         value = 0.0f;
     }
-    *reinterpret_cast<f32 *>(&m_unk58[8]) = value;
+    m_PosX = value;
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &value, 4, 1);
     if (value > -0.0001f && value < 0.0001f)
     {
         value = 0.0f;
     }
-    *reinterpret_cast<f32 *>(&m_unk58[12]) = value;
+    m_PosY = value;
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, &value, 4, 1);
     if (value > -0.0001f && value < 0.0001f)
     {
         value = 0.0f;
     }
-    *reinterpret_cast<f32 *>(&m_unk58[16]) = value;
-    f32 *pLast = reinterpret_cast<f32 *>(&m_unk58[24]);
+    m_PosZ = value;
+    f32 *pLast = &m_Yaw;
     btl::event::CutsceneDataReader::ReadEndianAdjust32(*reader, pLast, 4, 1);
     if (*pLast > -0.0001f && *pLast < 0.0001f)
     {
