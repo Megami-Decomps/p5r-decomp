@@ -8,7 +8,19 @@
 #include "app/data/datUnit.h"
 #include "app/data/datPersona.h"
 
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+btl::event::CutsceneCmd_Fld_HDR_reset::CutsceneCmd_Fld_HDR_reset()
+{
+    m_type = 91;
+    m_Origin = 0;
+    m_Target = 0;
+    m_Enable = 1;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event25CutsceneCmd_Fld_HDR_resetC1Ev);
+#endif
+
 void btlCutsceneCmdDestructEffectList(btl::event::CutsceneCmd_Persona_show *pCmd)
 {
     pCmd->CutsceneCmd_Base::~CutsceneCmd_Base();
@@ -66,6 +78,7 @@ void btl::event::CutsceneCmd_Persona_load::Load()
         }
     }
 }
+
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_showC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_showD0Ev);
 void btl::event::CutsceneCmd_Persona_show::Load()
@@ -84,6 +97,7 @@ void btl::event::CutsceneCmd_Persona_show::Load()
         }
     }
 }
+
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideC1Ev);
 INCLUDE_ASM(_ZN3btl5event24CutsceneCmd_Persona_hideD0Ev);
 void btl::event::CutsceneCmd_Persona_hide::Load()
@@ -102,6 +116,7 @@ void btl::event::CutsceneCmd_Persona_hide::Load()
         }
     }
 }
+
 btl::event::CutsceneCmd_Snd_play::CutsceneCmd_Snd_play()
 {
     m_PlayId = 0;
@@ -128,7 +143,18 @@ void btlCutsceneCmdOnFinish(void *)
 {
 }
 
+#ifdef NON_MATCHING
+// 12/74 words differ
+btl::event::CutsceneCmd_Snd_playSingle::CutsceneCmd_Snd_playSingle()
+{
+    m_type = 93;
+    m_SoundId = 0;
+    m_SoundIdPad[0] = 0;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingleC1Ev);
+#endif
+
 INCLUDE_ASM(_ZN3btl5event26CutsceneCmd_Snd_playSingleD0Ev);
 void btl::event::CutsceneCmd_Snd_playSingle::Run(btl::event::CutsceneCmdPackage *a_pPackage, f32 a_fElapsedTime)
 {

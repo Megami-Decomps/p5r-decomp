@@ -35,6 +35,7 @@
 #include "app/field/fldMap.h"
 #include "app/field/fldHit.h"
 #include "app/field/fldResource.h"
+#include "app/field/panel/fldDngFilter.h"
 
 INCLUDE_ASM(fldLocalTaskFreeWork);
 INCLUDE_ASM(fclNameEntryInitWork);

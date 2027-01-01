@@ -145,7 +145,71 @@ INCLUDE_ASM(fldNpcCtrlRemoveResource);
 INCLUDE_ASM(gfdNavGenerateThread);
 INCLUDE_ASM(syncResrcRead);
 INCLUDE_ASM(fldNpcSetDefMotion);
+#ifdef NON_MATCHING
+// 51/60 words differ
+fldNpcSlot *fldNpcFindById(gfdTask *pTask, u32 id)
+{
+    fldNpcWork *pWork;
+    fldNpcSlot *pSlot;
+    s64 i;
+    s64 num;
+
+    if (pTask == NULL)
+    {
+        return NULL;
+    }
+    pWork = (fldNpcWork *)pTask->workData;
+    num = pWork->itemNum;
+    if (num >= 1 && (pSlot = pWork->pSlotsSub) != NULL)
+    {
+        i = 0;
+        while (true)
+        {
+            if (pSlot->pEntryData != NULL && (pSlot->flags & 0x20000000010ULL) != 0 &&
+                (pSlot->flags & 0x400000000000000ULL) == 0 &&
+                ((pSlot->flags & 0x20000000000ULL) != 0 || pSlot->pResrcUnit != NULL) && *pSlot->pIdSub == id)
+            {
+                return pSlot;
+            }
+            i++;
+            pSlot++;
+            if (i >= num)
+            {
+                break;
+            }
+        }
+    }
+    num = pWork->queueNum;
+    if (num < 1)
+    {
+        return NULL;
+    }
+    pSlot = pWork->pSlotsMain;
+    if (pSlot == NULL)
+    {
+        return pSlot;
+    }
+    i = 0;
+    while (true)
+    {
+        if (pSlot->pEntryData != NULL && (pSlot->flags & 0x20000000010ULL) != 0 &&
+            (pSlot->flags & 0x400000000000000ULL) == 0 &&
+            ((pSlot->flags & 0x20000000000ULL) != 0 || pSlot->pResrcUnit != NULL) && *pSlot->pIdMain == id)
+        {
+            return pSlot;
+        }
+        i++;
+        pSlot++;
+        if (i >= num)
+        {
+            return NULL;
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldNpcFindById);
+#endif
+
 INCLUDE_ASM(fldNpcSetEmoteAnim);
 INCLUDE_ASM(fldNpcCancelEngulf);
 fldNpcSlot *fldNpcSetRadius(f32 radius, gfdTask *task, s64 id)
@@ -264,7 +328,66 @@ void fldNpcSetLookAtFlag(gfdTask *pTask, s64 id, bool flag)
     }
 }
 
+#ifdef NON_MATCHING
+// 47/56 words differ
+fldNpcSlot *fldNpcFindEntry(gfdTask *pTask, u32 scriptId)
+{
+    fldNpcWork *pWork;
+    fldNpcSlot *pSlot;
+    s64 i;
+    s64 num;
+
+    if (pTask == NULL)
+    {
+        return NULL;
+    }
+    pWork = (fldNpcWork *)pTask->workData;
+    num = pWork->itemNum;
+    if (num > 0)
+    {
+        pSlot = pWork->pSlotsSub;
+        if (pSlot != NULL)
+        {
+            i = 0;
+            do
+            {
+                if (pSlot->pEntryData != NULL && (pSlot->flags & 0x20000000010ULL) != 0 &&
+                    (pSlot->flags & 0x400000000000000ULL) == 0 && pSlot->pResrcUnit != NULL &&
+                    pSlot->pResrcUnit->scriptId == scriptId)
+                {
+                    return pSlot;
+                }
+                i++;
+                pSlot++;
+            } while (i < num);
+        }
+    }
+    num = pWork->queueNum;
+    if (num > 0)
+    {
+        pSlot = pWork->pSlotsMain;
+        if (pSlot != NULL)
+        {
+            i = 0;
+            do
+            {
+                if (pSlot->pEntryData != NULL && (pSlot->flags & 0x20000000010ULL) != 0 &&
+                    (pSlot->flags & 0x400000000000000ULL) == 0 && pSlot->pResrcUnit != NULL &&
+                    pSlot->pResrcUnit->scriptId == scriptId)
+                {
+                    return pSlot;
+                }
+                i++;
+                pSlot++;
+            } while (i < num);
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM(fldNpcFindEntry);
+#endif
+
 INCLUDE_ASM(fldNpcSetLookAtDisable);
 INCLUDE_ASM(fldNpcLookAtReset);
 INCLUDE_ASM(fldNpcSetTalkIconForceDisp);
@@ -323,7 +446,77 @@ s32 fldNpcCtrlGetIconTextNo(fldNpcPack_t *pNpcPack)
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 44/60 words differ
+char fldNpcCtrlCheckAutoScript(gfdTask *id, fldNpcPack_t *pPack, char *flag)
+{
+    fldNpcWork *pWork;
+    fldNpcSlot **ppSlots;
+    fldNpcSlot *pSlots;
+    fldNpcSlot *pSlot;
+    s32 packInfo;
+    s32 kind;
+    u64 slotFlags;
+
+    *flag = 1;
+    if (id == NULL || pPack == NULL)
+    {
+        return 0;
+    }
+    pWork = (fldNpcWork *)id->workData;
+    packInfo = pPack->packInfo;
+    kind = packInfo >> 16;
+    if (kind == 2)
+    {
+        ppSlots = &pWork->pSlotsExtra;
+    }
+    else if (kind != 1)
+    {
+        if (kind != 0)
+        {
+            return 0;
+        }
+        ppSlots = &pWork->pSlotsSub;
+    }
+    else
+    {
+        ppSlots = &pWork->pSlotsMain;
+    }
+    pSlots = *ppSlots;
+    if (pSlots == NULL)
+    {
+        return 0;
+    }
+    pSlot = &pSlots[(s16)packInfo];
+    slotFlags = pSlot->flags;
+    if ((slotFlags & 0x24000001ULL) == 0x20000000ULL)
+    {
+        pSlot->flags = slotFlags | 0x40000ULL;
+        return 1;
+    }
+    if ((slotFlags & 0x400000000000000ULL) != 0)
+    {
+        return 0;
+    }
+    if (pSlots[(s16)packInfo].pEntryData == NULL)
+    {
+        return 0;
+    }
+    if ((slotFlags & 0x10000ULL) != 0)
+    {
+        return 0;
+    }
+    if (pSlots[(s16)packInfo].timer < pSlots[(s16)packInfo].timerMax)
+    {
+        return 0;
+    }
+    pSlot->flags = slotFlags | 0x50000ULL;
+    return 1;
+}
+#else
 INCLUDE_ASM(fldNpcCtrlCheckAutoScript);
+#endif
+
 INCLUDE_ASM(fldNpcCtrlScriptTask);
 void fldNpcCtrlStartScriptPause(gfdTask *id, char pause)
 {
@@ -423,7 +616,46 @@ f32 fldNpcGetGreetingTime(fldNpcGreetOwner *a0)
 INCLUDE_ASM(fldNpcSetVisibleAll);
 INCLUDE_ASM(fldNpcSetRiskFlower);
 INCLUDE_ASM(fldNpcCtrlStopChaser);
+#ifdef NON_MATCHING
+// 29/40 words differ
+void fldNpcCtrlStartChaser(gfdTask *id, u32 scriptID)
+{
+    fldNpcWork *pWork;
+    fldNpcSlot *pSlot;
+    s64 i;
+    s64 num;
+
+    if (id == NULL)
+    {
+        return;
+    }
+    pWork = (fldNpcWork *)id->workData;
+    num = pWork->queueNum;
+    if (num >= 1 && pWork->pSlotsMain != NULL)
+    {
+        i = 0;
+        while (true)
+        {
+            pSlot = &pWork->pSlotsMain[i];
+            if (pSlot->pEntryData != NULL && (pSlot->flags & 0x400000000000000ULL) == 0 &&
+                pSlot->pResrcUnit->scriptId == scriptID)
+            {
+                break;
+            }
+            i++;
+            if (i >= num)
+            {
+                return;
+            }
+        }
+        fldPCInitSearchBC(pWork->pTask, &pSlot->searchParam, &pSlot->pos, &pWork->chasePos);
+        pWork->pSlotsMain[i].flags |= 0x10000000ULL;
+    }
+}
+#else
 INCLUDE_ASM(fldNpcCtrlStartChaser);
+#endif
+
 #ifdef NON_MATCHING
 // 21/28 words differ
 char fldNpcCtrlCheckChaseStat(gfdTask *id, u32 scriptID)
@@ -456,7 +688,65 @@ INCLUDE_ASM(fldNpcCtrlCheckChaseStat);
 #endif
 
 INCLUDE_ASM(fldNpcCtrlSetLookAt);
+#ifdef NON_MATCHING
+// 46/56 words differ
+void fldNpcCtrlPrgAnimCtrl(gfdTask *id, u32 scriptID, bool enable)
+{
+    fldNpcWork *pWork;
+    fldNpcSlot *pSlot;
+    s64 i;
+    s64 num;
+
+    if (id == NULL)
+    {
+        return;
+    }
+    pWork = (fldNpcWork *)id->workData;
+    num = pWork->itemNum;
+    if (num >= 1 && (pSlot = pWork->pSlotsSub) != NULL)
+    {
+        i = 0;
+        while (true)
+        {
+            if ((pSlot->flags & 0x400000000000000ULL) == 0 && pSlot->pResrcUnit != NULL &&
+                pSlot->pResrcUnit->scriptId == scriptID)
+            {
+                pSlot->flags = (pSlot->flags & ~0x4000000000ULL) | (enable ? 0x4000000000ULL : 0);
+                return;
+            }
+            i++;
+            pSlot++;
+            if (i >= num)
+            {
+                break;
+            }
+        }
+    }
+    num = pWork->queueNum;
+    if (num >= 1 && (pSlot = pWork->pSlotsMain) != NULL)
+    {
+        i = 0;
+        while (true)
+        {
+            if (pSlot->pEntryData != NULL && (pSlot->flags & 0x400000000000000ULL) == 0 &&
+                pSlot->pResrcUnit != NULL && pSlot->pResrcUnit->scriptId == scriptID)
+            {
+                pSlot->flags = (pSlot->flags & ~0x4000000000ULL) | (enable ? 0x4000000000ULL : 0);
+                return;
+            }
+            i++;
+            pSlot++;
+            if (i >= num)
+            {
+                break;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM(fldNpcCtrlPrgAnimCtrl);
+#endif
+
 INCLUDE_ASM(fldNpcSetPathNode);
 INCLUDE_ASM(fldNpcStopNow);
 INCLUDE_ASM(fldNpcGetCurrentPathNode);

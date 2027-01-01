@@ -2,10 +2,38 @@
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Unit_Culled.h"
 #include "app/battle/event/cutscene/command/btlCutsceneCmd_Env_blur.h"
 
+#ifdef NON_MATCHING
+// 3/21 words differ
+btl::event::CutsceneCmd_Unit_Culled::CutsceneCmd_Unit_Culled()
+{
+    m_listBefore.m_pTail = nullptr;
+    m_listBefore.m_Count = 0;
+    m_bCulled = false;
+    m_listBefore.m_pHead = nullptr;
+    m_type = 10;
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_CulledC1Ev);
+#endif
+
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+btl::event::CutsceneCmd_Unit_Culled::~CutsceneCmd_Unit_Culled()
+{
+    m_listBefore.Clear();
+}
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_CulledD1Ev);
+#endif
+
 INCLUDE_ASM(_ZN15btlItemNodeListD1Ev);
+#ifdef NON_MATCHING
+// matches with header fixes in relay rows
+// D0 is emitted with the D1 definition
+#else
 INCLUDE_ASM(_ZN3btl5event23CutsceneCmd_Unit_CulledD0Ev);
+#endif
+
 void btl::event::CutsceneCmd_Unit_Culled::Read(void *&a_pData, btl::event::CutsceneDataHeader const *a_pHeader)
 {
     ReadBaseData(a_pData);

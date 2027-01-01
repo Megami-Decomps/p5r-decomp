@@ -424,30 +424,35 @@ INCLUDE_ASM(evtFileApplyAssetByIdOnce);
 
 INCLUDE_ASM(evtFileAssetReleaseResrc);
 INCLUDE_ASM(evtFileAssetReleaseById);
-#ifdef NON_MATCHING
-// 2/24 words differ
-char evtFileAssetIsValidResrc(evtFileAssetListData_s *hAsset)
+char evtFileAssetIsValidResrc(evtFileAssetListData_s *a_hAsset)
 {
-    if (!hAsset) {
+    s32 state;
+
+    if (a_hAsset == NULL)
+    {
         return 0;
     }
-    s32 flags = hAsset->Flags;
-    s32 state;
-    if (flags & 0x40000000) {
+    if ((a_hAsset->Flags & 0x40000000) != 0)
+    {
         state = 1;
-    } else if (!(flags & 1)) {
+    }
+    else if ((a_hAsset->Flags & 1) != 0)
+    {
+        if ((a_hAsset->Flags & 4) != 0)
+        {
+            state = (((s8)(a_hAsset->pResrc->stat << 7)) >> 7) & 5;
+        }
+        else
+        {
+            state = ((a_hAsset->Flags & 2) != 0) ? 4 : 3;
+        }
+    }
+    else
+    {
         state = 2;
-    } else if (flags & 4) {
-        state = (s8)hAsset->pResrc->stat << 31 >> 31 & 5;
-    } else {
-        state = (flags & 2) ? 4 : 3;
     }
     return state == 5;
 }
-
-#else
-INCLUDE_ASM(evtFileAssetIsValidResrc);
-#endif
 
 #ifdef NON_MATCHING
 // 2/2 words differ
@@ -1029,27 +1034,38 @@ void evtFileAssetSetAttachOffsetTranslate(evtFileAssetListData_s *a_hAsset, f32 
 
 #ifdef NON_MATCHING
 // 17/64 words differ
-void evtFileAssetSetAttachOffsetRotateDeg(evtFileAssetListData_s *pAsset, f32 rotXDeg, f32 rotYDeg, f32 rotZDeg)
+void evtFileAssetSetAttachOffsetRotateDeg(evtFileAssetListData_s *a_hAsset, f32 a_RotXDeg, f32 a_RotYDeg, f32 a_RotZDeg)
 {
-    if (pAsset) {
-        f32 radX = rotXDeg * 0.017453292f;
-        f32 radY = rotYDeg * 0.017453292f;
-        f32 radZ = rotZDeg * 0.017453292f;
-        f32 halfX = radX * 0.5f;
-        f32 halfY = radY * 0.5f;
-        f32 halfZ = radZ * 0.5f;
-        f32 sx = j_sinf_got(halfX);
-        f32 cx = j_cosf_got(halfX);
-        f32 sy = j_sinf_got(halfY);
-        f32 cy = j_cosf_got(halfY);
-        f32 sz = j_sinf_got(halfZ);
-        f32 cz = j_cosf_got(halfZ);
-        _VmathQuat q;
-        q.x = ((sx * cy) * cz) - ((cx * sy) * sz);
-        q.y = ((sx * cy) * sz) + ((cx * sy) * cz);
-        q.z = ((cx * cy) * sz) - ((sx * sy) * cz);
-        q.w = ((sx * sy) * sz) + ((cx * cy) * cz);
-        gfdNodeSetRotate(pAsset->pAttachOfsNode0, &q);
+    f32 halfX;
+    f32 halfY;
+    f32 halfZ;
+    f32 sinX;
+    f32 cosX;
+    f32 sinY;
+    f32 cosY;
+    f32 sinZ;
+    f32 cosZ;
+    _VmathQuat rot;
+
+    if (a_hAsset != NULL)
+    {
+        a_RotXDeg = a_RotXDeg * 0.017453292f;
+        a_RotYDeg = a_RotYDeg * 0.017453292f;
+        a_RotZDeg = a_RotZDeg * 0.017453292f;
+        halfX = a_RotXDeg * 0.5f;
+        halfY = a_RotYDeg * 0.5f;
+        halfZ = a_RotZDeg * 0.5f;
+        sinX = j_sinf_got(halfX);
+        cosX = j_cosf_got(halfX);
+        sinY = j_sinf_got(halfY);
+        cosY = j_cosf_got(halfY);
+        sinZ = j_sinf_got(halfZ);
+        cosZ = j_cosf_got(halfZ);
+        rot.x = ((sinX * cosY) * cosZ) - ((cosX * sinY) * sinZ);
+        rot.y = ((sinX * cosY) * sinZ) + ((cosX * sinY) * cosZ);
+        rot.z = ((cosX * cosY) * sinZ) - ((sinX * sinY) * cosZ);
+        rot.w = ((sinX * sinY) * sinZ) + ((cosX * cosY) * cosZ);
+        gfdNodeSetRotate((gfdNode *)a_hAsset->pAttachOfsNode0, &rot);
     }
 }
 #else
@@ -1291,6 +1307,7 @@ s32 evtFileUpdateObjectVisible(evtFileWork_s *pFile, u32 assetID)
     }
     return 0;
 }
+
 INCLUDE_ASM(evtFileRenderAssetResrcAll);
 
 void evtFileCheckDebugStub()
@@ -1314,40 +1331,42 @@ INCLUDE_ASM(evtFileAttachDefaultMeshes);
 // 28/60 words differ
 s32 evtFileDetachMeshes(evtFileWork_s *pFile, s32 count)
 {
+    s32 i;
+    evtFileAssetListData_s *pAsset;
+    Resrc_t *pResrc;
+    gfdMesh *pMesh;
+    s32 id;
+
     if (count >= 1)
     {
-        for (s32 i = 0; i != count; i++)
+        for (i = 0; i != count; i++)
         {
-            evtFileAssetListData_s *pAsset = (evtFileAssetListData_s *)utlListGetNodeDataFromIndex(pFile->nodeList, i);
-
-            if (!pAsset || (pAsset->Flags & 0x40000000))
+            pAsset = (evtFileAssetListData_s *)utlListGetNodeDataFromIndex(pFile->nodeList, i);
+            if (pAsset == NULL || (pAsset->Flags & 0x40000000) != 0)
             {
                 continue;
             }
-
-            Resrc_t *pResrc = pAsset->pResrc;
-
-            if (!pResrc || !(pResrc->stat & 1) || (u16)pAsset->ResrcTypeID != 5)
+            pResrc = pAsset->pResrc;
+            if (pResrc == NULL || (pResrc->stat & 1) == 0 || (u16)pAsset->ResrcTypeID != 5)
             {
                 continue;
             }
-
-            s32 id = (u16)(pResrc->resId >> 20);
-
-            if ((u32)(id - 1001) < 14 || (u32)(id - 1) < 10 || id == 2013)
+            id = (u16)(pResrc->resId >> 20);
+            if ((u32)(id - 1001) >= 14 && (u32)(id - 1) >= 10 && id != 2013)
             {
-                gfdMesh *pMesh = appResrcGetMesh((appResrcUnit *)pResrc);
-
-                if (pMesh)
-                {
-                    if (!gfdMeshCheckPrepared(pMesh))
-                    {
-                        return 0;
-                    }
-                    appResrcDetachMesh((appResrcUnit *)pAsset->pResrc);
-                    gfdMeshSetCulled(pMesh, 0);
-                }
+                continue;
             }
+            pMesh = appResrcGetMesh((appResrcUnit *)pResrc);
+            if (pMesh == NULL)
+            {
+                continue;
+            }
+            if (!gfdMeshCheckPrepared(pMesh))
+            {
+                return 0;
+            }
+            appResrcDetachMesh((appResrcUnit *)pAsset->pResrc);
+            gfdMeshSetCulled(pMesh, 0);
         }
     }
     return 1;

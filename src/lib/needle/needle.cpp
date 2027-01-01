@@ -400,6 +400,7 @@ s64 hh::needle::nxGfxContextDispatch(needleGfxDeviceDispatch *context, u32 group
     }
     return result;
 }
+
 INCLUDE_ASM(_ZN2hh6needle32nxGfxContextDrawIndexedInstancedEljjjjj);
 INCLUDE_ASM(_ZN2hh6needle33nxGfxContextDrawInstancedIndirectElP22needleNativeBuffer_tagj);
 INCLUDE_ASM(_ZN2hh6needle40nxGfxContextDrawIndexedInstancedIndirectElP22needleNativeBuffer_tagj);

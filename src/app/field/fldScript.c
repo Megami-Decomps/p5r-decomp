@@ -1771,6 +1771,7 @@ set:
     scrSetIntReturnValue(pRes->scriptId);
     return 1;
 }
+
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOAD_UID);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LOADSYNC);
 INCLUDE_ASM(fldScript_FLD_OBJ_MODEL_LINKBG);
@@ -1896,6 +1897,7 @@ s32 fldScript_FLD_CAMERA_FOVY_INTERP(void)
     }
     return 1;
 }
+
 INCLUDE_ASM(fldScript_FLD_CAMERA_SET_FOVY);
 INCLUDE_ASM(fldScript_FLD_CAMERA_SYNC_INTERP);
 #ifdef NON_MATCHING
@@ -2974,7 +2976,18 @@ INCLUDE_ASM(fldScript_FLD_SEARCH_CLOSEST_ENEMY);
 INCLUDE_ASM(fldScript_FLD_GET_FOUND_ENEMY_TYPE);
 INCLUDE_ASM(fldScript_FLD_GET_TARGET_ENEMY_TYPE);
 INCLUDE_ASM(fldScript_FLD_CHECK_APPROACH_ENEMY);
-INCLUDE_ASM(fldScriptCheckCoverEnable);
+s32 fldScriptCheckCoverEnable(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 0;
+
+    if (pWork != NULL) {
+        result = fldLocalCheckCoverEnable(pWork->resource.pFieldTask);
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_EMY_SET_EFFECT_TARGET);
 INCLUDE_ASM(fldScript_FLD_ENEMY_SET_MAD_EFFECT);
 s32 fldScript_FLD_REPORT_MSG(void)
@@ -4232,7 +4245,16 @@ s32 fldScript_FLD_PANEL_DISP(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_PANEL_HIDE_DISABLE);
+s32 fldScript_FLD_PANEL_HIDE_DISABLE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldPanelDisableHide(pWork->resource.pFieldTask);
+    }
+    return 1;
+}
+
 s32 fldScript_FLD_DOKIDOKI_ON(void)
 {
     s32 bEnable = scrGetIntPara(0);
@@ -4323,7 +4345,18 @@ s32 fldScript_FLD_SEARCH_EFFECT_OFF(void)
     return 1;
 }
 
-INCLUDE_ASM(fldScript_FLD_SEARCH_EFFECT_CHECK);
+s32 fldScript_FLD_SEARCH_EFFECT_CHECK(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+    s32 result = 0;
+
+    if (pWork != NULL) {
+        result = fldEnvCheckMonotone(pWork->resource.pFieldTask);
+    }
+    scrSetIntReturnValue(result);
+    return 1;
+}
+
 s32 fldScript_FLD_SCH_OBJ_VISIBLE(void)
 {
     fldMainWork_t *pWork = fldScrGetMainWork();
@@ -4365,7 +4398,16 @@ s32 fldScript_FLD_NPC_RELOAD(void)
 }
 
 INCLUDE_ASM(fldScript_FLD_NPC_APPEND_LOAD);
-INCLUDE_ASM(fldScript_FLD_SET_COVER_STATE);
+s32 fldScript_FLD_SET_COVER_STATE(void)
+{
+    fldMainWork_t *pWork = fldScrGetMainWork();
+
+    if (pWork != NULL) {
+        fldPCSetCoverState(pWork->resource.pFieldTask);
+    }
+    return 1;
+}
+
 INCLUDE_ASM(fldScript_FLD_SYNC_COVER_STATE);
 INCLUDE_ASM(fldScript_FLD_CLEAR_COVER_STATE);
 s32 fldScript_FLD_TUTORIAL_OK_ONLY(void)
