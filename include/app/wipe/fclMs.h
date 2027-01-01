@@ -16,19 +16,19 @@ OFFSET_ASSERT(sub_985830_ret_t, shopItemId, 12);
 #ifdef __cplusplus
 extern "C" {
 #endif
-sub_985830_ret_t *fclShopGetRecordEntry(s64 a1);
-s64 fclMsShopFlagGetPtr(s64 a1);
+sub_985830_ret_t *fclShopGetRecordEntry(s32 index);
+u32 *fclMsShopFlagGetPtr(s32 index);
 s32 fclMsShopTableGetCount(void);
-s64 fclMsShopTableGetEntryData(s64 a1);
+void *fclMsShopTableGetEntryData(s16 index);
 s32 wpeTableCount(void);
-s64 fclMsShopTableGetItemData(s64 a1);
-s64 fldGetEntryCount(void);
+void *fclMsShopTableGetItemData(s16 index);
+u32 fldGetEntryCount(void);
 s32 fldFindEntryIndex(s64 key);
-s64 nameEntryGetSlotPtr(s64 a1);
+void *nameEntryGetSlotPtr(s32 index);
 s32 fclNameEntryGetFieldValue(void);
-s64 fclShopGetPriceType1(s64 a1);
-s64 fclShopGetPriceType2(s64 a1);
-s64 fclShopGetPriceType9(s64 a1);
+s32 fclShopGetPriceType1(s32 id);
+s32 fclShopGetPriceType2(s32 id);
+s32 fclShopGetPriceType9(s32 id);
 s32 fclMenuInputUpdate(utlListCtrlWork_s *pCtrl, u64 pSoundId, u64 pScrollPos);
 extern u8 *fldEntryTable HIDDEN;
 extern void *nameEntryTable HIDDEN;

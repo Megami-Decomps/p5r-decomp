@@ -34,7 +34,7 @@ public:
     virtual s64 getBufferEnd();
     virtual s64 getAllocCount();
     virtual s64 getAllocCallCount();
-    virtual s64 verifyBlock(void *a0);
+    virtual bool verifyBlock(void *a0);
     s64 GetFreeSize();
     s64 forEachFreeBlock(void *a0);
     FreelistHeap(char const*a0);
@@ -146,14 +146,6 @@ OFFSET_ASSERT(needleFreelistHeapInit, blockCount, 192);
 OFFSET_ASSERT(needleFreelistHeapInit, guard, 200);
 OFFSET_ASSERT(needleFreelistHeapInit, isInitialized, 208);
 OFFSET_ASSERT(needleFreelistHeapInit, unkd1, 209);
-
-/// Size 0x8.
-typedef struct needleFreelistHeapView_tag
-{
-    s64 vtable; ///< 0x0
-} needleFreelistHeapView;
-SIZE_ASSERT(needleFreelistHeapView, 8);
-OFFSET_ASSERT(needleFreelistHeapView, vtable, 0);
 
 /// Size 0xD8.
 typedef struct needleFreelistHeap_tag

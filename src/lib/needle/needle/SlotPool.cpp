@@ -25,5 +25,15 @@ INCLUDE_ASM(_ZN2hh6needle8SlotPoolD0Ev);
 #endif
 
 INCLUDE_ASM(_ZN2hh6needle8SlotPool11GetItemSizeEv);
-INCLUDE_ASM(_ZN2hh6needle8SlotPool4FreeEPv);
-INCLUDE_ASM(_ZN2hh6needle8SlotPool7ReleaseEv);
+void hh::needle::SlotPool::Free(void *pItem)
+{
+    if (pItem != nullptr) {
+        m_Live--;
+        *static_cast<void **>(pItem) = m_pFree;
+        m_pFree = pItem;
+    }
+}
+void hh::needle::SlotPool::Release()
+{
+    m_Pending--;
+}

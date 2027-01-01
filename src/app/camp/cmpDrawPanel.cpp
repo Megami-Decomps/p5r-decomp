@@ -43,7 +43,13 @@ sub_D860D0_ret_t *msnDataGetVideoTable(void)
     return (sub_D860D0_ret_t *)table;
 }
 
-INCLUDE_ASM(msnDataGetVideoInfo);
+void *msnDataGetVideoInfo(u32 index)
+{
+    u8 *data = (u8 *)gameVideoInfoData;
+    u8 *p = data + ((u32 *)data)[4];
+    void *pEntry = p + (s64)(s32)index * 64 + 16;
+    return ((s32 *)p)[2] > (s32)index ? pEntry : nullptr;
+}
 u64 *fldProcOptionGetEntry(u32 index)
 {
     u8 *data = (u8 *)royalMypalaceMsnData.pData;
@@ -73,7 +79,11 @@ s32 msnSoundTrackGetCount(void)
     return ((u32 *)p)[2];
 }
 
-INCLUDE_ASM(msnDataGetSoundTable);
+void *msnDataGetSoundTable(void)
+{
+    u8 *data = subMypListData.pData;
+    return data + ((u32 *)data)[4] + 16;
+}
 INCLUDE_ASM(subMypGetEntryData);
 INCLUDE_ASM(subMypGetEntryLimit);
 INCLUDE_ASM(subMypGetListCount);
@@ -86,7 +96,11 @@ s32 msnImageGetCount(void)
     return ((u32 *)p)[2];
 }
 
-INCLUDE_ASM(subGalleryGetListData);
+void *subGalleryGetListData(void)
+{
+    u8 *data = msnRecordTableData.pData;
+    return data + ((u32 *)data)[4] + 16;
+}
 INCLUDE_ASM(msnItemTableGetEntry);
 INCLUDE_ASM(msnRecordTableGetRecord);
 #ifdef NON_MATCHING

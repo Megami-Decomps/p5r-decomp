@@ -953,7 +953,13 @@ s64 btlAIScript_BTL_CUTIN_START_SYNC(void)
     return isStarted & 1;
 }
 
-INCLUDE_ASM(btlAIScript_BTL_CUTIN_END_SYNC);
+s32 btlAIScript_BTL_CUTIN_END_SYNC(void)
+{
+    gfdTask *task = gfdTaskFindByName("btl_persona_cutin");
+    bool isEnd = btlCutInIsEnd(task);
+    scrSetIntReturnValue(0);
+    return isEnd;
+}
 s64 btlAIScript_BTL_CUTIN_DELETE(void)
 {
     gfdTask *task = gfdTaskFindByName("btl_persona_cutin");

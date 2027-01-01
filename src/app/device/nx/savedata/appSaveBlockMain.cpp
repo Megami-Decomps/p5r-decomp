@@ -13,7 +13,16 @@ s64 appSaveBlockTableMain::GetCount()
 
 INCLUDE_ASM(_ZN21appSaveBlockTableMain8GetEntryEl);
 INCLUDE_ASM(_ZN21appSaveBlockTableMain9FindEntryEl);
-INCLUDE_ASM(_ZN16appSaveBlockMain9SetBufferEPvm);
+appSaveBlockMain *appSaveBlockMain::SetBuffer(void *pBuffer, u64 size)
+{
+    void *buffer = pBuffer;
+    if (size < 672 || buffer == nullptr)
+    {
+        buffer = nullptr;
+    }
+    m_pBuffer = buffer;
+    return this;
+}
 u64 appSaveBlockMain::GetSize()
 {
     return 672;
@@ -21,8 +30,22 @@ u64 appSaveBlockMain::GetSize()
 
 INCLUDE_ASM(_ZN16appSaveBlockMain5StoreEv);
 INCLUDE_ASM(_ZN16appSaveBlockMain4LoadEv);
-INCLUDE_ASM(_ZN16appSaveBlockMain13SwapByteOrderEv);
-INCLUDE_ASM(_ZN20appDevicePartyVerify9SetBufferElm);
+s64 appSaveBlockMain::SwapByteOrder()
+{
+    return appSaveDataSwapEndian(this, m_pBuffer);
+}
+appDevicePartyVerify *appDevicePartyVerify::SetBuffer(s64 pBuffer, u64 size)
+{
+    if (size < 20 || pBuffer == 0)
+    {
+        m_pBuffer = 0;
+    }
+    else
+    {
+        m_pBuffer = pBuffer;
+    }
+    return this;
+}
 s64 appDevicePartyVerify::GetRecordSize()
 {
     return 20;

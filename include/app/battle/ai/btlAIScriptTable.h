@@ -400,7 +400,7 @@ s64 btlAIScript_BTL_CUTIN_CREATE(void);
 s64 btlAIScript_BTL_CUTIN_SYNC(void);
 s64 btlAIScript_BTL_CUTIN_START(void);
 s64 btlAIScript_BTL_CUTIN_START_SYNC(void);
-s64 btlAIScript_BTL_CUTIN_END_SYNC(void);
+s32 btlAIScript_BTL_CUTIN_END_SYNC(void);
 s64 btlAIScript_BTL_CUTIN_DELETE(void);
 s64 btlAIScript_BTL_TALK_EXIST_BLANK(void);
 s64 btlAIScript_AI_GET_ENTALK_ITEM(void);

@@ -12,7 +12,7 @@ public:
     u8 m_unk14[4]; ///< 0x14
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(s64 a0, u64 a1);
+    virtual appDevicePartyVerify *SetBuffer(s64 pBuffer, u64 size);
     virtual s64 GetValue();
     virtual s64 GetRecordSize();
     virtual bool Store();
@@ -28,7 +28,7 @@ OFFSET_ASSERT(appDevicePartyVerify, m_unk14, 20);
 class appSaveBlockMain
 {
 public:
-    s64 m_pBuffer; ///< 0x8
+    void *m_pBuffer; ///< 0x8
     s32 m_SlotId; ///< 0x10
     u8 m_unk14[4]; ///< 0x14
     s64 m_unk18; ///< 0x18
@@ -217,7 +217,7 @@ public:
     u8 m_unk464[4]; ///< 0x464
 
     virtual s64 ResetTarget();
-    virtual s64 SetBuffer(void *a0, u64 a1);
+    virtual appSaveBlockMain *SetBuffer(void *pBuffer, u64 size);
     virtual s64 GetValue();
     virtual u64 GetSize();
     virtual bool Store();
@@ -1015,7 +1015,7 @@ public:
     virtual s64 Reset();
     virtual s64 GetCount();
     virtual s64 GetEntry(s64 a0);
-    virtual s64 FindEntry(s64 a0);
+    virtual appSaveBlockEntry *FindEntry(s64 kind);
     appSaveBlockTableMain();
     ~appSaveBlockTableMain();
 };
@@ -1225,6 +1225,6 @@ class appSaveParty
 public:
     // layout unknown: no IDB struct
     bool Load();
-    s64 ByteSwap();
+    bool ByteSwap();
     s64 SwapEndian();
 };

@@ -78,7 +78,7 @@ void fldPCSetupSubjectUnit(fldUnit_t *pUnit)
 
 
 INCLUDE_ASM(fldPCSetSubjectMode);
-char fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo)
+bool fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo)
 {
     return (pPCInfo->field_5e4 >> 5) & 1;
 }

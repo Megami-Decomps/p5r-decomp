@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "forward.h"
+#include "app/battle/btlAction_types.h"
 
 /// Size 0x670.
 typedef struct fldCounterResetCtx_tag
@@ -13,13 +14,43 @@ SIZE_ASSERT(fldCounterResetCtx, 1648);
 OFFSET_ASSERT(fldCounterResetCtx, unk0, 0);
 OFFSET_ASSERT(fldCounterResetCtx, pLocal, 1640);
 
+/// Size 0x160.
+typedef struct fldEmyMiscChase_tag
+{
+    u8 unk0[240]; ///< 0x0
+    s32 flags; ///< 0xF0
+    u8 unkf4[12]; ///< 0xF4
+    fldPcSearchInitParam searchParam; ///< 0x100
+    u8 unk138[8]; ///< 0x138
+    s32 rotX; ///< 0x140
+    s32 rotY; ///< 0x144
+    s32 rotZ; ///< 0x148
+    u8 unk14c[4]; ///< 0x14C
+    s64 pTarget; ///< 0x150
+    s16 state; ///< 0x158
+    u8 unk15a[6]; ///< 0x15A
+} fldEmyMiscChase;
+SIZE_ASSERT(fldEmyMiscChase, 352);
+OFFSET_ASSERT(fldEmyMiscChase, unk0, 0);
+OFFSET_ASSERT(fldEmyMiscChase, flags, 240);
+OFFSET_ASSERT(fldEmyMiscChase, unkf4, 244);
+OFFSET_ASSERT(fldEmyMiscChase, searchParam, 256);
+OFFSET_ASSERT(fldEmyMiscChase, unk138, 312);
+OFFSET_ASSERT(fldEmyMiscChase, rotX, 320);
+OFFSET_ASSERT(fldEmyMiscChase, rotY, 324);
+OFFSET_ASSERT(fldEmyMiscChase, rotZ, 328);
+OFFSET_ASSERT(fldEmyMiscChase, unk14c, 332);
+OFFSET_ASSERT(fldEmyMiscChase, pTarget, 336);
+OFFSET_ASSERT(fldEmyMiscChase, state, 344);
+OFFSET_ASSERT(fldEmyMiscChase, unk15a, 346);
+
 /// Size 0x6A8.
 typedef struct fldEmyMiscUnit_tag
 {
     u8 unk0[1496]; ///< 0x0
     s64 pTask; ///< 0x5D8
     u8 unk5e0[136]; ///< 0x5E0
-    s64 pWork; ///< 0x668
+    fldEmyMiscChase *pWork; ///< 0x668
     u8 unk670[52]; ///< 0x670
     f32 range; ///< 0x6A4
 } fldEmyMiscUnit;
@@ -377,20 +408,6 @@ OFFSET_ASSERT(fldEnemyActor, unk650, 1616);
 OFFSET_ASSERT(fldEnemyActor, unk658, 1624);
 OFFSET_ASSERT(fldEnemyActor, pLocal, 1640);
 
-/// Size 0x670.
-typedef struct fldEnemyEncountUnit_tag
-{
-    u8 unk0[1496]; ///< 0x0
-    s64 pTransWork; ///< 0x5D8
-    u8 unk5e0[136]; ///< 0x5E0
-    s64 pWork; ///< 0x668
-} fldEnemyEncountUnit;
-SIZE_ASSERT(fldEnemyEncountUnit, 1648);
-OFFSET_ASSERT(fldEnemyEncountUnit, unk0, 0);
-OFFSET_ASSERT(fldEnemyEncountUnit, pTransWork, 1496);
-OFFSET_ASSERT(fldEnemyEncountUnit, unk5e0, 1504);
-OFFSET_ASSERT(fldEnemyEncountUnit, pWork, 1640);
-
 /// Size 0x104.
 typedef struct fldEnemyLocal_tag
 {
@@ -427,7 +444,7 @@ OFFSET_ASSERT(fldEnemyLocal, searchTime, 256);
 typedef struct fldEnemySightWork_tag
 {
     u8 unk0[248]; ///< 0x0
-    s64 pTask; ///< 0xF8
+    gfdTask *pTask; ///< 0xF8
 } fldEnemySightWork;
 SIZE_ASSERT(fldEnemySightWork, 256);
 OFFSET_ASSERT(fldEnemySightWork, unk0, 0);

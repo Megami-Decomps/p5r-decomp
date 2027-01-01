@@ -28,7 +28,7 @@ public:
     virtual s64 getBufferEnd();
     virtual s64 getAllocCount();
     virtual s64 getAllocCallCount();
-    virtual s64 verifyBlock(void *a0);
+    virtual bool verifyBlock(void *a0);
     virtual s64 GetLargestFreeSize();
     s64 GetFreeSize();
     TlsfHeap(char const*a0);
@@ -159,22 +159,6 @@ OFFSET_ASSERT(needleTlsfHeapStats, allocCount, 152);
 OFFSET_ASSERT(needleTlsfHeapStats, freeCount, 156);
 OFFSET_ASSERT(needleTlsfHeapStats, pFirstBlock, 160);
 OFFSET_ASSERT(needleTlsfHeapStats, pLastBlock, 168);
-
-/// Size 0x8.
-typedef struct needleTlsfHeapView_tag
-{
-    s64 pVtbl; ///< 0x0
-} needleTlsfHeapView;
-SIZE_ASSERT(needleTlsfHeapView, 8);
-OFFSET_ASSERT(needleTlsfHeapView, pVtbl, 0);
-
-/// Size 0x8.
-typedef struct needleTlsfSplitBlock_tag
-{
-    s64 sizeFlags; ///< 0x0
-} needleTlsfSplitBlock;
-SIZE_ASSERT(needleTlsfSplitBlock, 8);
-OFFSET_ASSERT(needleTlsfSplitBlock, sizeFlags, 0);
 
 extern "C" {
 extern const char *needleTlsfHeapName;

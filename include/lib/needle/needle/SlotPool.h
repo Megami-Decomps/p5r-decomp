@@ -12,7 +12,7 @@ public:
     u8 m_InlineItems[80]; ///< 0x10
     s32 m_Capacity; ///< 0x60
     s32 m_Count; ///< 0x64
-    s64 m_pFree; ///< 0x68
+    void *m_pFree; ///< 0x68
     s32 m_Live; ///< 0x70
     s32 m_AllocCount; ///< 0x74
     s32 m_Peak; ///< 0x78
@@ -21,8 +21,8 @@ public:
     virtual ~SlotPool();
     virtual s64 GetItemSize();
     virtual u64 *Alloc();
-    virtual s64 Free(void *a0);
-    virtual s64 Release();
+    virtual void Free(void *pItem);
+    virtual void Release();
     virtual void Clear();
 };
 } }

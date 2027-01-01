@@ -314,13 +314,13 @@ void fldEmyClearStateFlag(s64 a0, fldEmyState *a1)
     a1->flags &= ~8;
 }
 
-s32 fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
+bool fldEnemyCheckAlertFlag(fldEnemyStatus *a0)
 {
     if (fldLocalCheckEnemyEnabled() & 1)
     {
         return (a0->flags >> 3) & 1;
     }
-    return 0;
+    return false;
 }
 
 

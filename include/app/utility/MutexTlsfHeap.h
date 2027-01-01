@@ -10,7 +10,7 @@ public:
     s64 m_pOwner; ///< 0x8
 
     virtual void Reset();
-    virtual s64 Notify();
+    virtual void Notify();
 };
 SIZE_ASSERT(HeapNotifier, 16);
 OFFSET_ASSERT(HeapNotifier, m_pOwner, 8);
@@ -31,13 +31,13 @@ class MutexTlsfHeap
 public:
     virtual const char *GetName();
     virtual ~MutexTlsfHeap();
-    virtual s64 alloc(u64 a0, u32 a1);
-    virtual s64 allocTail(u64 a0, u32 a1);
-    virtual s64 free(void *a0);
+    virtual needleTlsfSplitBlock *alloc(u64 size, u32 align);
+    virtual s64 allocTail(u64 size, u32 align);
+    virtual void free(void *pBlock);
     virtual s64 getTypeName();
     virtual bool contains(u64 a0);
     virtual s64 getBlockSize(s64 a0);
-    virtual s64 getInfo(void *a0);
+    virtual void getInfo(void *pInfo);
     virtual s64 getStats(s64 a0);
     virtual s64 getBufferStart();
     virtual s64 getBufferEnd();
@@ -45,7 +45,7 @@ public:
     virtual s64 getAllocCallCount();
     virtual s64 IsReady();
     virtual void OnInit();
-    virtual s64 verifyBlock(void *a1);
+    virtual bool verifyBlock(void *pBlock);
     virtual s64 SetCheckOnFree(char a0);
     virtual s64 SetFillOnAlloc(char a0);
     virtual s64 SetFillOnFree(char a0);
@@ -54,12 +54,20 @@ public:
     virtual s64 GetFreeSize();
     virtual s64 GetLargestFreeSize();
     virtual s64 isThreadSafe();
-    virtual s64 lock();
-    virtual s64 unlock();
+    virtual void lock();
+    virtual void unlock();
     virtual s64 IsVerifying();
     virtual s64 OnReset();
 };
 SIZE_ASSERT(MutexTlsfHeap, 8);
+
+/// Size 0x8.
+typedef struct needleTlsfSplitBlock_tag
+{
+    s64 sizeFlags; ///< 0x0
+} needleTlsfSplitBlock;
+SIZE_ASSERT(needleTlsfSplitBlock, 8);
+OFFSET_ASSERT(needleTlsfSplitBlock, sizeFlags, 0);
 
 /// Size 0x18.
 typedef struct utlHeapAllocatorSlot_tag

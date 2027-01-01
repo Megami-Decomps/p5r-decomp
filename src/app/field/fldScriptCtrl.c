@@ -48,9 +48,24 @@ void evtTaskUpdateEplFlag(void)
     }
 }
 
-INCLUDE_ASM(fldScriptSyncTitleFlag);
-INCLUDE_ASM(btlSyncFlag150);
-INCLUDE_ASM(fldScriptSyncTitleFlagAlt);
+void fldScriptSyncTitleFlag(void)
+{
+    bool flag = datGetFlag(0x40000080);
+
+    datSetFlag(150, flag & 1);
+}
+void btlSyncFlag150(void)
+{
+    bool flag = datGetFlag(0x40000080);
+
+    datSetFlag(150, flag & 1);
+}
+void fldScriptSyncTitleFlagAlt(void)
+{
+    bool flag = datGetFlag(0x40000080);
+
+    datSetFlag(150, flag & 1);
+}
 void fldScriptStub()
 {
 }

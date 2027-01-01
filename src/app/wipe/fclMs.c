@@ -5,14 +5,40 @@
 #include "app/field/fldLocalTable.h"
 
 INCLUDE_ASM(fclShopGetRecordEntry);
-INCLUDE_ASM(fclMsShopFlagGetPtr);
+u32 *fclMsShopFlagGetPtr(s32 index)
+{
+    u8 *p = (u8 *)fclMsShopTable + ((u32 *)fclMsShopTable)[4];
+    u32 *pHead = (u32 *)p;
+
+    return &(pHead + 4)[index];
+}
 INCLUDE_ASM(fclMsShopTableGetCount);
-INCLUDE_ASM(fclMsShopTableGetEntryData);
+void *fclMsShopTableGetEntryData(s16 index)
+{
+    u8 *p = (u8 *)fclMsShopCountTable + ((u32 *)fclMsShopCountTable)[4];
+
+    return p + 16 + index * 48;
+}
 INCLUDE_ASM(wpeTableCount);
-INCLUDE_ASM(fclMsShopTableGetItemData);
-INCLUDE_ASM(fldGetEntryCount);
+void *fclMsShopTableGetItemData(s16 index)
+{
+    u8 *p = (u8 *)wpeTable + ((u32 *)wpeTable)[4];
+
+    return p + 16 + index * 48;
+}
+u32 fldGetEntryCount(void)
+{
+    u8 *p = fldEntryTable + ((u32 *)fldEntryTable)[4];
+
+    return ((u32 *)p)[2];
+}
 INCLUDE_ASM(fldFindEntryIndex);
-INCLUDE_ASM(nameEntryGetSlotPtr);
+void *nameEntryGetSlotPtr(s32 index)
+{
+    u8 *p = (u8 *)nameEntryTable + ((u32 *)nameEntryTable)[4];
+
+    return p + 16 + (s64)index * 64;
+}
 INCLUDE_ASM(fclNameEntryGetFieldValue);
 INCLUDE_ASM(fclShopGetPriceType1);
 INCLUDE_ASM(fclShopGetPriceType2);

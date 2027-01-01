@@ -3,11 +3,37 @@
 #include "app/device/nx/savedata/appRecordTable.h"
 
 INCLUDE_ASM(_ZN20appDeviceLookupTableD0Ev);
-INCLUDE_ASM(_ZN20appDeviceLookupTable5ResetEv);
-INCLUDE_ASM(_ZN20appDeviceLookupTable8GetCountEv);
+void appDeviceLookupTable::Reset()
+{
+    m_Flag = 0;
+    m_pOwner = 0;
+    m_pRoot = 0;
+    m_pAux = 0;
+    m_pExtra = 0;
+    m_pLink = 0;
+    m_pSpare = 0;
+    m_pNext = 0;
+    m_pPrev = 0;
+    m_pTail = 0;
+}
+s32 appDeviceLookupTable::GetCount()
+{
+    return 10;
+}
 INCLUDE_ASM(_ZN20appDeviceLookupTable8GetEntryEl);
 INCLUDE_ASM(_ZN20appDeviceLookupTable9FindEntryEj);
-INCLUDE_ASM(_ZN17gameDeviceSaveJob9SetBufferElm);
+gameDeviceSaveJob *gameDeviceSaveJob::SetBuffer(s64 pBuffer, u64 size)
+{
+    if (size < 64 || pBuffer == 0)
+    {
+        m_pData = 0;
+    }
+    else
+    {
+        m_pData = pBuffer;
+    }
+    return this;
+}
 s64 gameDeviceSaveJob::GetBlockSize()
 {
     return 64;

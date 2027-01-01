@@ -8,9 +8,9 @@ class HeapBase
 public:
     // layout unknown: no IDB struct
     static s64 IsReady();
-    s64 SetCheckOnFree(char a0);
-    s64 SetFillOnAlloc(char a0);
-    s64 SetFillOnFree(char a0);
+    void SetCheckOnFree(char bEnable);
+    void SetFillOnAlloc(char bEnable);
+    void SetFillOnFree(char bEnable);
     static s64 GetFailValue();
     void OnReset();
 };
@@ -23,7 +23,7 @@ public:
     virtual ~MutexFreelistHeap();
     virtual s64 alloc(u64 a0, s32 a1);
     virtual s64 allocTail(u64 a0, s32 a1);
-    virtual s64 free(void *a0);
+    virtual void free(void *pBlock);
     virtual s64 getTypeName();
     virtual bool contains(u64 a0);
     virtual s64 getBlockSize(s64 a0);
@@ -35,7 +35,7 @@ public:
     virtual s64 getAllocCallCount();
     virtual s64 IsReady();
     virtual void OnInit();
-    virtual s64 verifyBlock(void *a0);
+    virtual bool verifyBlock(void *pBlock);
     virtual s64 SetCheckOnFree(char a0);
     virtual s64 SetFillOnAlloc(char a0);
     virtual s64 SetFillOnFree(char a0);

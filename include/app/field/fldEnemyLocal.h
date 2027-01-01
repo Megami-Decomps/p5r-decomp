@@ -444,7 +444,7 @@ s64 fldLocalUpdateAlert(gfdTask *a1);
 void fldLocalAlertEffUpdateColor(gfdTask *a1);
 s32 fldEmyMiscCheckSurprise(gfdTask *pTask, fldEmyMiscActor *pActor);
 void fldEmyClearStateFlag(s64 a0, fldEmyState *a1);
-s32 fldEnemyCheckAlertFlag(fldEnemyStatus *pEnemy);
+bool fldEnemyCheckAlertFlag(fldEnemyStatus *pEnemy);
 s64 fldEnemySetPauseAll(gfdTask *a1, char a2);
 void fldEmySetEffectTarget(fldEmyEffectTarget *pEnemy, bool bEnable);
 void fldEmyBaseShutdownDebugViewer(fldEmyBaseOwner *a0);

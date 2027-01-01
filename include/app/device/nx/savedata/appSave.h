@@ -1353,7 +1353,7 @@ s64 appSaveDataGetSizeByVersion(s64 a1);
 s32 appSaveDataCheckVersion(s64 a1, s64 a2, s64 a3);
 s64 appSaveDataConvert(s64 a1, s64 a2, s64 a3, s64 a4, s64 a5);
 s64 appSaveDataGetConvertedSize(s64 a1, s64 a2, s64 a3);
-s64 appSaveDataSwapEndian(s64 a0, void *a1);
+s64 appSaveDataSwapEndian(void *pObject, void *pBlock);
 s64 appSaveWordsSwapEndian(s64 a1, u32 *a2);
 s64 appSaveRecordSwapEndian(s64 a0, appSaveAppRecord *a1);
 s64 appSaveTableSwapEndian(s64 a0, appSaveFldStampRecord *a1);

@@ -32,21 +32,21 @@ OFFSET_ASSERT(gameByteSwapRecord, offset, 24);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 khFontTestGetItemSubId(s64 a1);
-s32 khFontTestGetItemCategory(s64 a1);
-s32 khMypalaceGetEntryFlag(s64 a1);
-s32 khFontTestGetItemKind(s64 a1);
-s64 khFontTestGetItemPrice(s64 a1);
-s64 subAreaGetName(s64 a1);
+s32 khFontTestGetItemSubId(u32 idx);
+s32 khFontTestGetItemCategory(u32 idx);
+s32 khMypalaceGetEntryFlag(u32 idx);
+s32 khFontTestGetItemKind(u32 idx);
+s64 khFontTestGetItemPrice(u32 idx);
+void *subAreaGetName(s32 idx);
 s32 msnOrnamentGetCount(void);
-s64 msnSubTableGetEntry(s64 a1);
-s64 gameDataGetWeaponOrnamentInfo(s64 a1);
+void *msnSubTableGetEntry(u32 idx);
+void *gameDataGetWeaponOrnamentInfo(s32 idx);
 s32 msnAwardGetCount(void);
-s32 msnAwardGetKind(s64 a1);
-s32 msnDataGetAwardValue(s64 a1);
-s32 awardGetTargetCount(s64 a1);
-s32 awardGetCondType(s64 a1);
-s64 subAwardGetName(s64 a1);
+s32 msnAwardGetKind(u32 idx);
+s32 msnDataGetAwardValue(u32 idx);
+s32 awardGetTargetCount(u32 idx);
+s32 awardGetCondType(u32 idx);
+void *subAwardGetName(s32 idx);
 s64 subMypTableTaskStart(gfdTask *a0);
 s64 subMypTableLoadProc(void *a0) HIDDEN;
 s64 gameFreeWorkDataC(gfdTask *a0) HIDDEN;

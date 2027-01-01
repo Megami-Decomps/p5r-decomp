@@ -30,7 +30,7 @@ public:
     virtual s64 getAllocCallCount() = 0;
     virtual s64 IsReady();
     virtual void OnInit();
-    virtual s64 verifyBlock(void *a0) = 0;
+    virtual bool verifyBlock(void *a0) = 0;
     virtual s64 SetCheckOnFree(char a0);
     virtual s64 SetFillOnAlloc(char a0);
     virtual s64 SetFillOnFree(char a0);

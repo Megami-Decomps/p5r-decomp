@@ -27,7 +27,7 @@ s32 cameraHitCheck(fldPcCameraCollisWork *pWork, _VmathVector3 *pPos, _VmathVect
 s32 fldPCUpdateCameraPreset(fldPcCameraCollisWork *pWork, _VmathVector3 *pPos, _VmathVector3 *pDir, s32 flag);
 void fldPCSetupSubjectUnit(fldUnit_t *a1);
 void fldPCSetSubjectMode(gfdTask *id, char flag);
-char fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo);
+bool fldPCCheckSubjectMode(fldPCInfo_t *pPCInfo);
 s64 fldPCUpdateNearBGHit(gfdTask *a1);
 s64 fldPCReleaseBGObj(gfdTask *a1);
 s64 fldPCSetSegment(fldPCUnit *a0, _VmathVector3 *a1, _VmathVector3 *a2);

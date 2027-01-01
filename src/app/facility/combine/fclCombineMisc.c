@@ -168,10 +168,32 @@ INCLUDE_ASM(fclCmbMisc_NormalSpreadCombine);
 INCLUDE_ASM(fclCmbMisc_SPSpreadCombine);
 INCLUDE_ASM(fclCmbMiscGetSkillLimit);
 INCLUDE_ASM(fclCmbMisc_SkillSuccessionList);
-INCLUDE_ASM(fclCmbMiscFreeSkillList);
+void fclCmbMiscFreeSkillList(ilist_s *pList)
+{
+    iitem_s *pItem;
+
+    pItem = list_getHead(pList);
+    while (pItem != NULL)
+    {
+        gfdMemFree(list_getParentList(pItem));
+        pItem = pItem->pNext;
+    }
+    list_release(pList);
+}
 INCLUDE_ASM(fclCmbMisc_SkillSuccession);
 INCLUDE_ASM(fclCmbMiscAddSkillSuccession);
-INCLUDE_ASM(fclCmbMiscFreeSkillSuccessionList);
+void fclCmbMiscFreeSkillSuccessionList(ilist_s *pList)
+{
+    iitem_s *pItem;
+
+    pItem = list_getHead(pList);
+    while (pItem != NULL)
+    {
+        gfdMemFree(list_getParentList(pItem));
+        pItem = pItem->pNext;
+    }
+    list_release(pList);
+}
 INCLUDE_ASM(fclCmbMisc_FixSpreadCombine);
 s32 fclCmbMiscEmptyEnd()
 {
@@ -234,7 +256,13 @@ s32 fclCmbMiscSetSamePersonaCombine(fclCmbMiscPersonaSlot *pDst, fclCmbMiscPerso
 INCLUDE_ASM(fclCmbMiscGetRateTable);
 INCLUDE_ASM(fclCmbMiscAddGrowthParams);
 INCLUDE_ASM(fclCombineCmbBonusUpdate);
-INCLUDE_ASM(fclCmbMiscSlotIsEmpty);
+bool fclCmbMiscSlotIsEmpty(u16 *pSlots, s32 index)
+{
+    u16 *pSlot;
+
+    pSlot = &pSlots[index];
+    return pSlot[1] == 0;
+}
 #ifdef NON_MATCHING
 // 3/24 words differ
 s32 fclCmbMiscGetSpreadRate(void)
@@ -259,7 +287,12 @@ INCLUDE_ASM(fclCmbMiscLowSpreadUpdate);
 INCLUDE_ASM(fclCmbMiscLowSpreadCheck);
 INCLUDE_ASM(fclCmbMiscStartResultMessage);
 INCLUDE_ASM(fclCmbMiscAccidentUpdate);
-INCLUDE_ASM(fclCmbMiscEndTask);
+s64 fclCmbMiscEndTask(gfdTask *pTask)
+{
+    RequestFadeOut(40, 5);
+    fclCmbTaskReset(pTask);
+    return fclCmbRootSetInputLock(pTask, 0);
+}
 INCLUDE_ASM(j_IsFadeEnd);
 INCLUDE_ASM(fclCmbMiscSetSpecialCombine);
 INCLUDE_ASM(fclCmbMiscListSpreadPersona);
@@ -296,7 +329,17 @@ u16 fclCmbMiscGetHighSpreadId(fclHighSpread_s *pSpread)
 INCLUDE_ASM(fclCmbMiscCollectIds);
 INCLUDE_ASM(fclCmbMiscRollOutcome);
 INCLUDE_ASM(fclCmbMiscAddCombineGrowth);
-INCLUDE_ASM(fclCmbMiscIncCount);
+void fclCmbMiscIncCount(void)
+{
+    s32 count;
+
+    count = fclCmbMiscGetCount();
+    if (count >= 2)
+    {
+        count = 2;
+    }
+    fclCmbMiscSetGlobalCount(count + 1);
+}
 void fclCmbMiscEmptyCallback()
 {
 }
@@ -441,12 +484,24 @@ u32 *fclCmbMiscFindRecordByID(u16 id)
     return NULL;
 }
 
-INCLUDE_ASM(fclCmbMiscStartPending);
+void fclCmbMiscStartPending(void)
+{
+    if ((u16)datGlobalGetValue(270))
+    {
+        datSetCounter(251, 2);
+    }
+}
 INCLUDE_ASM(fclCmbMiscGetPendingValue);
 INCLUDE_ASM(fclCmbMiscSetSelectedId);
 INCLUDE_ASM(fclCmbMiscResetCounters);
-INCLUDE_ASM(fclCmbMiscGetParamCount);
-INCLUDE_ASM(fclCmbMiscGetParamTotal);
+s32 fclCmbMiscGetParamCount(u16 index)
+{
+    return (u16)datGlobalGetValue(fclCmbMiscParamGlobals[index]);
+}
+s32 fclCmbMiscGetParamTotal(u16 index)
+{
+    return (u32)datGlobalGetValue(fclCmbMiscParamGlobals[index]) >> 16;
+}
 INCLUDE_ASM(fclCmbMiscUpdateEveryMorning);
 void fclCmbMiscFlushParamBonus(datPersonaWork *pWork)
 {
