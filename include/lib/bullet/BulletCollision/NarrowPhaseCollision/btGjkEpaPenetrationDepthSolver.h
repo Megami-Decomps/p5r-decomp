@@ -368,16 +368,16 @@ OFFSET_ASSERT(gameBulletStepState, size, 136);
 /// Size 0x10.
 typedef struct gameVec3Ref_tag
 {
-    u8 unk0[4]; ///< 0x0
-    f32 x; ///< 0x4
-    f32 y; ///< 0x8
-    s32 z; ///< 0xC
+    f32 x; ///< 0x0
+    f32 y; ///< 0x4
+    f32 z; ///< 0x8
+    f32 w; ///< 0xC
 } gameVec3Ref;
 SIZE_ASSERT(gameVec3Ref, 16);
-OFFSET_ASSERT(gameVec3Ref, unk0, 0);
-OFFSET_ASSERT(gameVec3Ref, x, 4);
-OFFSET_ASSERT(gameVec3Ref, y, 8);
-OFFSET_ASSERT(gameVec3Ref, z, 12);
+OFFSET_ASSERT(gameVec3Ref, x, 0);
+OFFSET_ASSERT(gameVec3Ref, y, 4);
+OFFSET_ASSERT(gameVec3Ref, z, 8);
+OFFSET_ASSERT(gameVec3Ref, w, 12);
 
 /// Size 0x28.
 typedef struct needleInputLayoutParams_tag

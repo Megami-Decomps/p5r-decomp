@@ -63,7 +63,7 @@ u64 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
     {
         return 0;
     }
-    u16 *bindings = (u16 *)&pEntry->unk0[24];
+    u16 *bindings = pEntry->bindings;
 
     return bindings[index];
 }
@@ -71,7 +71,7 @@ u64 appInputGetBinding(appInputSlotEntry *pEntry, s32 index)
 
 void appInputSetBinding(appInputSlotEntry *pEntry, s32 index, s16 key)
 {
-    s16 *bindings = (s16 *)&pEntry->unk0[24];
+    u16 *bindings = pEntry->bindings;
 
     bindings[index] = key;
 }

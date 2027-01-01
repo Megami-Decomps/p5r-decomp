@@ -16,11 +16,11 @@ INCLUDE_ASM(bulletTriangleClosestPoint);
 INCLUDE_ASM(bulletTetrahedronClosestPoint);
 f32 bulletHullPlaneSupport(bulletHullState *pHull, gameVec3Ref *pDir, bulletHullPlane *pPlane)
 {
-    f32 dirX = *(f32 *)pDir->unk0;
-    f32 invLen = 1.0f / __builtin_sqrtf(dirX * dirX + pDir->x * pDir->x + pDir->y * pDir->y);
-    f32 nx = *(f32 *)pDir->unk0 * invLen;
-    f32 ny = invLen * pDir->x;
-    f32 nz = invLen * pDir->y;
+    f32 dirX = pDir->x;
+    f32 invLen = 1.0f / __builtin_sqrtf(dirX * dirX + pDir->y * pDir->y + pDir->z * pDir->z);
+    f32 nx = pDir->x * invLen;
+    f32 ny = invLen * pDir->y;
+    f32 nz = invLen * pDir->z;
     pPlane->kind = 0;
     pPlane->normalX = nx;
     pPlane->normalY = ny;
@@ -36,10 +36,10 @@ f32 bulletHullPlaneSupport(bulletHullState *pHull, gameVec3Ref *pDir, bulletHull
     f32 normalY = pPlane->normalY;
     f32 normalZ = pPlane->normalZ;
     gameVec3Ref neg;
-    neg.z = 0;
-    *(f32 *)neg.unk0 = -normalX;
-    neg.x = -normalY;
-    neg.y = -normalZ;
+    neg.w = 0;
+    neg.x = -normalX;
+    neg.y = -normalY;
+    neg.z = -normalZ;
     gfdVec3 q = bulletHullSupportValue((gameBulletStepState *)pHull, &neg);
     pPlane->pointX = p.x - q.x;
     pPlane->pointY = p.y - q.y;
@@ -58,9 +58,9 @@ NOINLINE gfdVec3 bulletHullSupportValue(gameBulletStepState *pState, gameVec3Ref
     {
         pFunc = *(void **)(*(u8 **)pObj + (s64)pFunc);
     }
-    f32 dirX = *(f32 *)pDir->unk0;
-    f32 dirY = pDir->x;
-    f32 dirZ = pDir->y;
+    f32 dirX = pDir->x;
+    f32 dirY = pDir->y;
+    f32 dirZ = pDir->z;
     f32 accY = dirY * pState->accY;
     f32 accX = dirX * pState->accX;
     f32 posZ = pState->posZ * dirZ;

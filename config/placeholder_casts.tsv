@@ -58,8 +58,6 @@ _ZN3btl9FormationC1Ev	btl::Formation::m_unk9	u16 *
 _ZN3gfw5Actor17GetAnimationSpeedEv	gfw::Actor::m_bSynchroNodeSubmitted[4]	f32 *
 _ZN3gfw5Actor21GetAnimationBlendRateEv	gfw::Actor::m_bSynchroNodeSubmitted[8]	f32 *
 _ZNK3btl5event19CutsceneCmd_BCDPlay7IsReadyEv	btl::event::CutsceneCmdPackage::m_unk24[4]	const gfw::PointerList<gfw::SmartPointer<btl::Action>> *
-appInputGetBinding	appInputSlotEntry::unk0[24]	u16 *
-appInputSetBinding	appInputSlotEntry::unk0[24]	s16 *
 appKeyHelpWorkInit	appKeyHelpWork_t::unk0	u32 *
 appResrcFieldUpdateObb	appResrcObbNode::bounds	gfdBoundingBox *
 appResrcFieldUpdateObb	appResrcObbNode::bounds[32]	collisOBB_t *
@@ -74,8 +72,6 @@ btlResultGetLvUpState	btlResultWork_t::unkea[2]	sub_677A50_ret_t *
 btlShuffleSlotTable	btlGuiChallengeLayout::unk4c[i]	s32 *
 btlWorkSelectEntry	btlCameraShake::pState	s32 *
 btlWorkSelectEntry	btlCameraShake::pState[4]	f32 *
-bulletHullPlaneSupport	gameVec3Ref::unk0	f32 *
-bulletHullSupportValue	gameVec3Ref::unk0	f32 *
 cmmEventCheckKeyframesDone	cmmEventOpenLongWork::unk5cc	cmmEventKeyframe *
 cmpAnimSyncCampStatus	_cmp_status_draw_type::unk120	_cmpSeqBase_t *
 cmpAnimSyncCampStatus	_cmp_status_draw_type::unk12e[18]	_cmpSeqBase_t *

@@ -116,12 +116,14 @@ OFFSET_ASSERT(appInputSensitivity, sensParamAN, 204);
 /// Size 0x128.
 typedef struct appInputSlotEntry_tag
 {
-    u8 unk0[280]; ///< 0x0
+    u8 unk0[24]; ///< 0x0
+    u16 bindings[128]; ///< 0x18
     s64 pIds; ///< 0x118
     s64 idCount; ///< 0x120
 } appInputSlotEntry;
 SIZE_ASSERT(appInputSlotEntry, 296);
 OFFSET_ASSERT(appInputSlotEntry, unk0, 0);
+OFFSET_ASSERT(appInputSlotEntry, bindings, 24);
 OFFSET_ASSERT(appInputSlotEntry, pIds, 280);
 OFFSET_ASSERT(appInputSlotEntry, idCount, 288);
 
